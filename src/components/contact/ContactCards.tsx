@@ -28,8 +28,7 @@ const CONTACT_CARDS: CarteContact[] = [
     content: (
       <Text variant="small" className="text-white/80 leading-relaxed mt-4 drop-shadow-md font-medium">
         7 rue Montespan<br />
-        91000 Évry-Courcouronnes<br />
-        <span className="text-white/60">Siège social : 74 B boulevard Henri Dunant, 91100 Corbeil-Essonnes</span>
+        91000 Évry-Courcouronnes
       </Text>
     )
   },
