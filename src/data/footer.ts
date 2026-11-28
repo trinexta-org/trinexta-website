@@ -59,5 +59,4 @@ export const PIED_CONTACT = {
   email: "contact@trinexta.fr",
   horaires: "Du lundi au vendredi, 8 h 30-19 h",
   bureau: "7 rue Montespan, 91000 Évry-Courcouronnes",
-  siege: "74 B boulevard Henri Dunant, 91100 Corbeil-Essonnes",
 }

@@ -28,9 +28,10 @@ export const trinextaOrganization = {
   },
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "74 B Boulevard Henri Dunant",
-    "addressLocality": "Corbeil-Essonnes",
-    "postalCode": "91100",
+    "streetAddress": "7 rue Montespan",
+    "addressLocality": "Évry-Courcouronnes",
+    "postalCode": "91000",
+    "addressRegion": "Essonne",
     "addressCountry": "FR"
   },
   "location": { "@id": "https://trinexta.fr/#bureau-evry" },
@@ -42,7 +43,7 @@ export const trinextaOrganization = {
   ]
 };
 
-// Bureau d'activité d'Évry, rattaché à l'Organization (siège social à Corbeil-Essonnes). Pas d'aggregateRating ni de review : les avis
+// Bureau d'activité d'Évry, rattaché à l'Organization. Seule adresse publique hors pages légales (décision du 28/11/2026). Pas d'aggregateRating ni de review : les avis
 // auto-attribués ne sont pas éligibles aux extraits enrichis.
 export const trinextaLocalBusiness = {
   "@context": "https://schema.org",

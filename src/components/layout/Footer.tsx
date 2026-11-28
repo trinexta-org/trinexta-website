@@ -111,7 +111,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Légal, siège, copyright, réseaux */}
+        {/* Légal, copyright, réseaux */}
         <div className="py-5 border-t border-white/10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {PIED_LEGAL.map((item) => (
@@ -138,7 +138,7 @@ export function Footer() {
           </div>
         </div>
         <p className="pb-6 text-[12px] text-white/50">
-          © {currentYear} TRINEXTA, marque de TrusTech IT Support SASU · Siège social : {PIED_CONTACT.siege}
+          © {currentYear} TRINEXTA, marque de TrusTech IT Support SASU
         </p>
       </Container>
     </footer>
