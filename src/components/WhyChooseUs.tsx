@@ -18,7 +18,7 @@ const reasons = [
   {
     id: 2,
     title: "Un technicien titulaire",
-    description: "Il connaît vos locaux, vos postes et vos collaborateurs, et se déplace quand une intervention l'exige. Pas de frais de déplacement pour les interventions programmées dans un rayon de 15 km autour d'Évry ; le temps passé sur site est facturé selon votre contrat.",
+    description: "Il connaît vos locaux, vos postes et vos collaborateurs, et se déplace quand une intervention l'exige, selon les modalités de votre proposition.",
     image: "/images/why-us/sur-mesure.webp",
     alt: "Technicien TRINEXTA configurant un poste de travail dans les locaux d'un client.",
   },

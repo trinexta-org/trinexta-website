@@ -94,7 +94,7 @@ export const caseClients: CaseClient[] = [
         label: "Infogérance",
         href: "/infogerance",
         content:
-          "Support illimité, intervention prioritaire en cas de panne critique, maintenance proactive, surveillance constante et antivirus de nouvelle génération.",
+          "Assistance aux utilisateurs, prise en charge prioritaire des pannes critiques, maintenance préventive, supervision continue et protection EDR.",
       },
     ],
     benefits: [
@@ -154,7 +154,7 @@ export const caseClients: CaseClient[] = [
         label: "Infogérance",
         href: "/infogerance",
         content:
-          "Remplacement des anciens écrans par des moniteurs Dell 27 pouces avec docking intégré, complété par un accompagnement Sérénité avec support illimité, maintenance préventive et pack cybersécurité.",
+          "Remplacement des anciens écrans par des moniteurs Dell 27 pouces avec docking intégré, complété par un accompagnement Sérénité avec assistance aux utilisateurs, maintenance préventive et protection des postes.",
       },
     ],
     benefits: [

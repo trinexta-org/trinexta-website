@@ -201,7 +201,7 @@ export const SA_ETAPES = [
 ]
 
 export const SA_ETAPES_NOTE =
-  "Pas de frais de déplacement pour les interventions programmées dans un rayon de 15 km autour d'Évry ; le temps passé sur site est facturé selon le devis. Au-delà, les conditions sont précisées dans le devis."
+  "Chaque intervention, à distance ou sur site, fait l'objet d'une proposition qui précise son périmètre et ses conditions."
 
 /** Partenaires matériel validés le 23/10/2026. Logos absents : affichage par nom. */
 export const SA_PARTENAIRES: { name: string; role: string; logo?: string }[] = [
@@ -214,8 +214,8 @@ export const SA_PARTENAIRES: { name: string; role: string; logo?: string }[] = [
 
 export const SA_SUIVI = {
   texte:
-    "Si les dépannages se répètent, un contrat est souvent plus simple : supervision des postes, mises à jour, protection EDR et, avec la formule Complète, assistance aux utilisateurs.",
-  lien: { label: "Découvrir les formules Sérénité", href: "/serenite" },
+    "Si les dépannages se répètent, un contrat est souvent plus simple : supervision des postes, mises à jour, protection EDR et sensibilisation de vos équipes, avec l'assistance aux utilisateurs en option.",
+  lien: { label: "Découvrir l'offre Sérénité", href: "/serenite" },
 }
 
 export const SA_FAQ: FaqItem[] = [
@@ -245,6 +245,6 @@ export const SA_FAQ: FaqItem[] = [
   {
     question: "Vous déplacez-vous dans nos locaux ?",
     answer:
-      "Oui. Pas de frais de déplacement pour les interventions programmées dans un rayon de 15 km autour d'Évry ; le temps passé sur site est facturé selon le devis.",
+      "Oui, dans toute l'Île-de-France. Les conditions de l'intervention sur site figurent dans la proposition.",
   },
 ]

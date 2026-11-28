@@ -4,6 +4,7 @@ import { PIED_MARQUES, PIED_RESSOURCES, PIED_SERVICES } from "@/data/footer"
 import { DIAGNOSTIC_LIEN } from "@/data/diagnostic"
 import { BOUTIQUE_LIEN } from "@/data/boutique"
 import { boutiqueVisible } from "@/data/boutique/ouverture"
+import { SERENITE_DEFINITION_SANS_PRIX, SERENITE_EN_OPTION, SERENITE_PILIERS } from "@/data/serenite"
 
 // llms.txt : résumé du site pour les assistants IA (format proposé sur llmstxt.org),
 // généré depuis les mêmes données que les pages pour rester cohérent.
@@ -24,6 +25,13 @@ export function GET() {
     `- Adresse : ${ACCUEIL_ADRESSE.lieu}, ${ACCUEIL_ADRESSE.rue}, ${ACCUEIL_ADRESSE.ville}, France`,
     `- Téléphone : ${ACCUEIL_ADRESSE.telephone}`,
     `- E-mail : ${ACCUEIL_ADRESSE.email}`,
+    "",
+    "## Offre Sérénité",
+    "",
+    `Une offre unique d'infogérance, facturée par poste et par mois : ${SERENITE_DEFINITION_SANS_PRIX} Engagement de 12 mois, préavis de 2 mois. Montant de départ et conditions : ${base}/serenite`,
+    "",
+    ...SERENITE_PILIERS.map((p) => `- ${p.title} : ${p.inclusions.join(", ")}`),
+    `- En option : ${SERENITE_EN_OPTION.join(" ; ")}`,
     "",
     "## Offres et services",
     "",

@@ -1,13 +1,15 @@
 // Offres promues qu'un CTA peut transmettre au formulaire de contact via `?offre=`.
 // Le slug est stocké en base et repris dans l'email : ne pas le renommer sans migrer les données.
-export const OFFRE_SLUGS = ["serenite-essentielle", "serenite-complete"] as const;
+// Depuis le 28/11/2026, une seule offre publique : Sérénité. Les deux anciens slugs restent
+// acceptés (liens déjà diffusés, demandes en base) et s'affichent comme « Sérénité ».
+export const OFFRE_SLUGS = ["serenite", "serenite-essentielle", "serenite-complete"] as const;
 
 export type OffreSlug = (typeof OFFRE_SLUGS)[number];
 
 export const LIBELLES_OFFRES: Record<OffreSlug, string> = {
-  // Slug historique conservé (stocké en base), libellé aligné sur le nom commercial actuel
-  "serenite-essentielle": "Sérénité Essentiel",
-  "serenite-complete": "Sérénité Complète",
+  serenite: "Sérénité",
+  "serenite-essentielle": "Sérénité",
+  "serenite-complete": "Sérénité",
 };
 
 export function isOffreSlug(value: string | null | undefined): value is OffreSlug {
@@ -15,6 +17,6 @@ export function isOffreSlug(value: string | null | undefined): value is OffreSlu
 }
 
 /** Lien du formulaire de contact pré-qualifié pour une offre (demande de devis). */
-export function getOffreContactHref(slug: OffreSlug) {
+export function getOffreContactHref(slug: OffreSlug = "serenite") {
   return `/contact?type=devis&offre=${slug}`;
 }

@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 import { Heading, Text } from "@/components/ui/Typography"
+import { SERENITE_INTRO } from "@/data/serenite"
 
 export function SereniteIntro() {
   const [visible, setVisible] = useState(false)
@@ -57,7 +58,7 @@ export function SereniteIntro() {
           </Text>
 
           <p className="py-6 px-6 italic text-white/90 text-sm leading-relaxed bg-white/[0.02] rounded-2xl">
-            Avec TRINEXTA Sérénité, vos ordinateurs sont protégés, supervisés et entretenus. Pour déléguer davantage, la formule Complète prend aussi en charge l&apos;assistance quotidienne de vos collaborateurs.
+            {SERENITE_INTRO}
           </p>
         </div>
 

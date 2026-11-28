@@ -15,7 +15,7 @@ export const supportInformatiqueData: ServicePageProps = {
     ctaText: "Mettre en place un support pour mon équipe",
     ctaHref: "/contact#formulaire",
     secondaryCta: {
-      text: "Voir les formules",
+      text: "Découvrir l'offre Sérénité",
       href: "/serenite",
     },
   },
@@ -99,7 +99,7 @@ export const supportInformatiqueData: ServicePageProps = {
           "Accès aux dossiers partagés",
           "Coordination avec le fournisseur d'accès ou l'opérateur",
         ],
-        note: "Le périmètre dépend de la formule.",
+        note: "Le périmètre figure dans votre proposition.",
         link: {
           text: "Téléphonie et réseau",
           href: "/solutions-metier",
@@ -118,12 +118,12 @@ export const supportInformatiqueData: ServicePageProps = {
       value: "Notre équipe support interne, qui dispose de la documentation de votre environnement ; votre technicien titulaire intervient sur site quand c'est nécessaire.",
     },
     {
-      label: "Volume",
-      value: "Avec Sérénité Complète, le nombre de demandes couvertes par le contrat n'est pas plafonné.",
+      label: "Dans un contrat",
+      value: "L'assistance aux utilisateurs est une option de Sérénité ; son périmètre figure dans votre proposition.",
     },
     {
       label: "Sans contrat",
-      value: "Une intervention ponctuelle est possible, sur devis.",
+      value: "Une intervention ponctuelle est possible, sur proposition.",
     },
   ],
 
@@ -169,19 +169,19 @@ export const supportInformatiqueData: ServicePageProps = {
     title: "Support compris dans un contrat ou intervention ponctuelle ?",
     items: [
       {
-        badge: "Sérénité Complète",
-        title: "Support permanent",
-        desc: "Pour les entreprises qui veulent un support permanent pour leurs collaborateurs.",
+        badge: "Option Sérénité",
+        title: "Assistance au quotidien",
+        desc: "Pour les entreprises qui veulent que leurs collaborateurs joignent un support qui connaît leur environnement.",
         points: [
-          "Demandes couvertes par le contrat, sans plafond de nombre",
           "Téléphone, e-mail et prise en main à distance",
-          "Historique des demandes et rapport mensuel",
-          "Sans durée minimale, préavis de 2 mois",
-          "Prix par poste et par mois, détaillé sur la page Sérénité",
+          "Du lundi au vendredi, de 8 h 30 à 19 h",
+          "Historique des demandes dans l'espace client et rapport mensuel",
+          "Engagement de 12 mois, préavis de 2 mois",
+          "Périmètre et prix fixés dans votre proposition",
         ],
         cta: {
-          text: "Comparer les formules",
-          href: "/serenite#comparatif",
+          text: "Découvrir l'offre Sérénité",
+          href: "/serenite",
         },
         highlighted: true,
       },
@@ -190,7 +190,7 @@ export const supportInformatiqueData: ServicePageProps = {
         title: "Intervention ponctuelle",
         desc: "Pour un besoin isolé, sans externaliser toute votre informatique.",
         points: [
-          "Périmètre fixé dans le devis",
+          "Périmètre fixé dans la proposition",
           "À distance ou sur site",
           "Compte rendu d'intervention",
           "Aucune durée d'engagement",
@@ -201,7 +201,7 @@ export const supportInformatiqueData: ServicePageProps = {
         },
       },
     ],
-    note: "Sérénité Essentiel ne comprend pas l'assistance aux utilisateurs : elle est chiffrée sur devis. Projets, licences, interventions matérielles et prestations non prévues au contrat sont facturés en complément.",
+    note: "Le socle Sérénité ne comprend pas l'assistance aux utilisateurs : elle s'ajoute en option. Projets, licences, interventions matérielles et prestations non prévues au contrat font l'objet d'une proposition distincte.",
   },
 
   localSeo: {
@@ -220,7 +220,7 @@ export const supportInformatiqueData: ServicePageProps = {
       },
       {
         title: "Déplacement",
-        desc: "Sans frais pour les interventions programmées dans un rayon de 15 km autour d'Évry ; au-delà, selon le devis. Le temps passé sur site est facturé selon le contrat.",
+        desc: "Dans toute l'Île-de-France, quand la situation l'exige. Les modalités figurent dans votre proposition.",
       },
       {
         title: "Télétravail",
@@ -265,9 +265,9 @@ export const supportInformatiqueData: ServicePageProps = {
         "Le support traite les demandes et incidents du quotidien. L'[infogérance](/infogerance) couvre en plus la maintenance, la supervision, la sécurité et le suivi du parc, en continu.",
     },
     {
-      question: "Le support est-il illimité ?",
+      question: "L'assistance est-elle incluse dans Sérénité ?",
       answer:
-        "Avec [Sérénité Complète](/serenite), le nombre de demandes couvertes par le contrat n'est pas plafonné, aux horaires du support. Les exclusions, les équipements couverts et les modalités figurent au contrat.",
+        "Non, elle s'ajoute en option au socle [Sérénité](/serenite). Son périmètre, les équipements couverts et les modalités figurent dans votre proposition.",
     },
     {
       question: "Quels sont vos horaires ?",
@@ -281,17 +281,17 @@ export const supportInformatiqueData: ServicePageProps = {
     {
       question: "Peut-on vous solliciter sans contrat ?",
       answer:
-        "Oui. Une [intervention ponctuelle](/services-annexes) est étudiée et chiffrée sur devis.",
+        "Oui. Une [intervention ponctuelle](/services-annexes) est étudiée et fait l'objet d'une proposition.",
     },
     {
       question: "Vous déplacez-vous dans nos locaux ?",
       answer:
-        "Oui, selon la nature de l'incident. Pas de frais de déplacement pour les interventions programmées dans un rayon de 15 km autour d'Évry ; le temps sur site est facturé selon votre contrat.",
+        "Oui, selon la nature de l'incident. Les modalités figurent dans votre proposition.",
     },
     {
       question: "Comment démarrer ?",
       answer:
-        "Nous échangeons sur le nombre de collaborateurs, les équipements, les logiciels essentiels et les difficultés actuelles, puis nous vous orientons vers une [formule Sérénité](/serenite) ou une intervention adaptée.",
+        "Nous échangeons sur le nombre de collaborateurs, les équipements, les logiciels essentiels et les difficultés actuelles, puis nous vous orientons vers l'[offre Sérénité](/serenite) ou une intervention adaptée.",
     },
   ],
 

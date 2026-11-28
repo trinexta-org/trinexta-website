@@ -18,7 +18,7 @@ const steps = [
   {
     num: "03",
     title: "Proposition écrite",
-    description: "Formule, nombre de postes, options et conditions, avant toute signature.",
+    description: "Nombre de postes, prix, options et conditions, avant toute signature.",
   },
   {
     num: "04",
@@ -28,7 +28,7 @@ const steps = [
   {
     num: "05",
     title: "Suivi",
-    description: "Demandes traitées au quotidien selon votre formule, rapport d'activité trimestriel ou mensuel.",
+    description: "Rapport mensuel, bilan annuel et formations de sensibilisation, suivis dans votre espace client.",
   },
 ]
 

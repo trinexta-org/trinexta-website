@@ -4,7 +4,7 @@ import { ViewportHero } from "@/components/layout/ViewportHero"
 import { Container } from "@/components/layout/Container"
 import { Button } from "@/components/ui/Button"
 import { Heading, Text } from "@/components/ui/Typography"
-import { SERENITE_HERO as hero, SERENITE_OFFRES } from "@/data/serenite"
+import { SERENITE_HERO as hero, SERENITE_PRIX as prix } from "@/data/serenite"
 
 export function SereniteHero() {
   return (
@@ -40,20 +40,14 @@ export function SereniteHero() {
             {hero.description}
           </Text>
 
-          <ul className="mt-8 flex flex-col sm:flex-row gap-3">
-            {SERENITE_OFFRES.map((offre) => (
-              <li
-                key={offre.id}
-                className="rounded-2xl border border-white/20 bg-white/10 px-5 py-3"
-              >
-                <span className="block text-xs font-bold uppercase tracking-widest text-white/70">
-                  {offre.nom}
-                </span>
-                <span className="text-2xl font-black text-white">{offre.prix}</span>{" "}
-                <span className="text-sm text-white/70">{offre.unite}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8 inline-flex flex-col rounded-2xl border border-white/20 bg-white/10 px-5 py-3">
+            <span className="text-xs font-bold uppercase tracking-widest text-white/70">{prix.mention}</span>
+            <span>
+              <span className="text-2xl font-black text-white">{prix.montant}</span>{" "}
+              <span className="text-sm text-white/70">{prix.unite}</span>
+            </span>
+            <span className="mt-1 text-xs text-white/70">Hors assistance aux utilisateurs</span>
+          </div>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Button asChild variant="secondary" size="lg" className="text-white">
