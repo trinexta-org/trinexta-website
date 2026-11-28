@@ -31,8 +31,8 @@ const STEPS = [
         id: "DEP_IDF",
         label: "02",
         title: "Sur site dans toute l'Île-de-France",
-        subtitle: "Sans frais à 15 km d'Évry",
-        text: "Déplacement sans frais pour les interventions programmées dans un rayon de 15 km autour d'Évry ; au-delà, déplacement facturé selon le devis. Le temps passé sur site reste facturé selon votre contrat.",
+        subtitle: "Interventions planifiées avec vous",
+        text: "Nous intervenons dans vos locaux partout en Île-de-France quand la situation l'exige. Les modalités des interventions sur site figurent dans votre proposition.",
     },
     {
         id: "EXP_NAT",

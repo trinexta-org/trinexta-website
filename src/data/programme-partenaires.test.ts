@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { PARTENAIRES_EXEMPLES, PARTENAIRES_PRIX_POSTE, commissionMensuelle, progressionExemple } from "./programme-partenaires"
-import { SERENITE_OFFRES } from "./serenite"
+import { SERENITE_EN_BREF } from "./serenite"
 
 describe("exemples de gains partenaires", () => {
   it("calcule 15 % de 79 € par poste", () => {
@@ -14,7 +14,7 @@ describe("exemples de gains partenaires", () => {
     expect(sophie).toMatchObject({ postesSuivis: 18, commission: 213.3 })
   })
 
-  it("reste aligné sur le prix public de Sérénité Complète", () => {
-    expect(JSON.stringify(SERENITE_OFFRES)).toContain(`${PARTENAIRES_PRIX_POSTE} €`)
+  it("n'expose pas l'abonnement moyen de référence dans l'offre publique", () => {
+    expect(SERENITE_EN_BREF).not.toContain(`${PARTENAIRES_PRIX_POSTE} €`)
   })
 })

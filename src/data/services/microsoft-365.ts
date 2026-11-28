@@ -16,7 +16,7 @@ export const microsoft365Data: ServicePageProps = {
     ctaText: "Faire le point sur mon Microsoft 365",
     ctaHref: "/contact#formulaire",
     secondaryCta: {
-      text: "Voir les formules Sérénité",
+      text: "Découvrir l'offre Sérénité",
       href: "/serenite",
     },
   },
@@ -59,7 +59,7 @@ export const microsoft365Data: ServicePageProps = {
       },
       {
         title: "Gestion courante",
-        desc: "Création et fermeture des comptes, réinitialisation des mots de passe, boîtes partagées, listes de diffusion, questions des utilisateurs sur Outlook, Teams ou OneDrive. Incluse dans Sérénité Complète.",
+        desc: "Création et fermeture des comptes, réinitialisation des mots de passe, boîtes partagées, listes de diffusion, questions des utilisateurs sur Outlook, Teams ou OneDrive. En option de Sérénité.",
       },
     ],
   },
@@ -70,11 +70,11 @@ export const microsoft365Data: ServicePageProps = {
       value: "Messagerie, Teams, OneDrive, SharePoint, comptes et licences.",
     },
     {
-      label: "Dans Sérénité Complète",
-      value: "Gestion courante, arrivées et départs, double authentification, sensibilisation à l'hameçonnage et assistance aux utilisateurs pour les demandes couvertes par le contrat.",
+      label: "Dans Sérénité",
+      value: "Double authentification et sensibilisation à l'hameçonnage dans le socle ; gestion courante, arrivées et départs et assistance aux utilisateurs en option.",
     },
     {
-      label: "Sur devis",
+      label: "Sur proposition",
       value: "Migrations, réorganisation SharePoint, projets Teams. Les licences Microsoft sont facturées à part ; la sauvegarde de Microsoft 365 est une option sur étude, données hébergées en France.",
     },
     {
@@ -84,13 +84,13 @@ export const microsoft365Data: ServicePageProps = {
   ],
 
   formulas: {
-    subtitle: "Inclus ou sur devis",
-    title: "Ce qui est inclus dans Sérénité, ce qui ne l'est pas",
+    subtitle: "Option ou projet",
+    title: "Microsoft 365 au quotidien ou en projet",
     items: [
       {
-        badge: "Sérénité Complète",
+        badge: "Option Sérénité",
         title: "Administration au quotidien",
-        desc: "Sérénité Essentiel ne comprend pas la gestion de Microsoft 365 ; Sérénité Complète la comprend.",
+        desc: "La gestion courante de Microsoft 365 s'ajoute en option au socle Sérénité, qui comprend déjà la double authentification et la sensibilisation.",
         points: [
           "Gestion courante Microsoft 365",
           "Arrivées et départs des collaborateurs",
@@ -99,13 +99,13 @@ export const microsoft365Data: ServicePageProps = {
           "Assistance aux utilisateurs (Outlook, Teams, OneDrive)",
         ],
         cta: {
-          text: "Comparer les formules",
-          href: "/serenite#comparatif",
+          text: "Découvrir l'offre Sérénité",
+          href: "/serenite",
         },
         highlighted: true,
       },
       {
-        badge: "Sur devis",
+        badge: "Sur proposition",
         title: "Projets ponctuels",
         desc: "Avec ou sans contrat Sérénité.",
         points: [
@@ -115,12 +115,12 @@ export const microsoft365Data: ServicePageProps = {
           "Sauvegarde de Microsoft 365, en option sur étude",
         ],
         cta: {
-          text: "Demander un devis",
+          text: "Demander une proposition",
           href: "/services-annexes",
         },
       },
     ],
-    note: "Les prix des formules sont détaillés sur la page Sérénité.",
+    note: "Le prix applicable et les options retenues figurent dans votre proposition.",
   },
 
   process: {
@@ -225,7 +225,7 @@ export const microsoft365Data: ServicePageProps = {
     {
       question: "Comment ajouter ou retirer un collaborateur ?",
       answer:
-        "Avec [Sérénité Complète](/serenite), vous nous prévenez et nous créons ou fermons le compte, la licence, les accès et la boîte mail. Au départ, nous transférons la messagerie et les fichiers à la personne que vous désignez.",
+        "Avec l'option Microsoft 365 de [Sérénité](/serenite), vous nous prévenez et nous créons ou fermons le compte, la licence, les accès et la boîte mail. Au départ, nous transférons la messagerie et les fichiers à la personne que vous désignez.",
     },
     {
       question: "Microsoft 365 aide-t-il à respecter le RGPD ?",

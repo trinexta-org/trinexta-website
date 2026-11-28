@@ -1,209 +1,170 @@
 import { getOffreContactHref } from "@/data/offres";
 
-// Contenu de la page /serenite : grille tarifaire, comparatif, piliers, étapes, options et FAQ.
-// Les prix affichés ici alimentent aussi le JSON-LD Offer de la page : une seule source.
+// Contenu de la page /serenite : offre unique, piliers, options, engagements, étapes et FAQ.
+// Règle commerciale (28/11/2026) : le seul montant public est « à partir de 37 € HT par poste
+// et par mois », et uniquement sur /serenite. Le prix applicable est fixé dans la proposition.
 
-export const SERENITE_DEVIS_HREF = "/contact?type=devis";
+export const SERENITE_DEVIS_HREF = getOffreContactHref("serenite");
 
-export const SERENITE_HERO = {
-  titlePart1: "Vos équipes travaillent,",
-  titlePart2: "nous gérons votre informatique.",
-  accroche: "Infogérance par poste : un technicien qui répond, des postes protégés, un prix fixe.",
-  description:
-    "Sérénité Essentiel protège et entretient vos postes. Sérénité Complète y ajoute l'assistance de vos collaborateurs dès la signature. Prix fixes, hors taxes, par poste et par mois, sans frais de mise en service. Les 3 premiers mois, vous arrêtez quand vous voulez.",
-  baseline: "L'humain avant les tickets.",
-  ctaPrimary: { label: "Comparer les deux formules", href: "#comparatif" },
-  ctaSecondary: { label: "Demander une proposition", href: SERENITE_DEVIS_HREF },
+export const SERENITE_PRIX = {
+  mention: "À partir de",
+  montant: "37 €",
+  unite: "HT par poste et par mois",
+  conditions: "Hors assistance aux utilisateurs. Engagement 12 mois, préavis 2 mois. Le prix applicable et les options figurent dans votre proposition.",
 } as const;
 
-// Bloc « En bref » : réponse directe, reprise telle quelle par les moteurs et assistants IA.
-export const SERENITE_EN_BREF =
-  "TRINEXTA Sérénité regroupe deux formules facturées par poste et par mois. Essentiel (39,99 € HT) : protection EDR SentinelOne, supervision NinjaOne, mises à jour de sécurité, maintenance préventive automatisée, inventaire et rapport trimestriel ; assistance aux utilisateurs non incluse ; engagement de 12 mois. Complète (79 € HT) : le socle Essentiel, plus l'assistance aux utilisateurs pour les demandes couvertes par le contrat, du lundi au vendredi de 8 h 30 à 19 h, la double authentification, la sensibilisation à l'hameçonnage, la réponse à incident cyber et un rapport mensuel ; assistance active dès la signature ; sans durée minimale, préavis de 2 mois. Les 3 premiers mois, les deux formules s'arrêtent sans préavis. Frais de mise en service : 0 €. État des lieux du parc offert. Licences, sauvegarde (option, données hébergées en France), serveurs, NAS, réseau, projets et matériel sont hors forfait.";
+// Définition de référence, reprise mot pour mot par le bloc « En bref » et la description du JSON-LD.
+export const SERENITE_DEFINITION =
+  "L'offre Sérénité de TRINEXTA est un service d'infogérance préventive et de cybersécurité pour les TPE et PME, à partir de 37 € HT par poste et par mois. Elle associe la supervision et la maintenance préventive des postes, la protection par EDR, la sensibilisation des collaborateurs et un espace client pour suivre le parc.";
 
-export interface SereniteOffre {
-  id: "essentiel" | "complete";
-  nom: string;
-  accroche: string;
-  prix: string;
-  // Valeur numérique publiée dans le JSON-LD Offer (point décimal)
-  prixSchema: string;
-  unite: string;
-  pitch: string;
-  points: string[];
-  conditions: string[];
-  pourQui: string;
-  cta: { label: string; href: string };
-  highlighted?: boolean;
-}
+// Variante sans montant : JSON-LD et toute reprise hors du corps de la page.
+export const SERENITE_DEFINITION_SANS_PRIX =
+  "Service d'infogérance préventive et de cybersécurité pour les TPE et PME : supervision et maintenance préventive des postes, protection par EDR, sensibilisation des collaborateurs et espace client pour suivre le parc.";
 
-export const SERENITE_OFFRES: SereniteOffre[] = [
-  {
-    id: "essentiel",
-    nom: "Sérénité Essentiel",
-    accroche: "Pour protéger et entretenir vos postes.",
-    prix: "39,99 €",
-    prixSchema: "39.99",
-    unite: "HT / poste / mois",
-    pitch: "Protection EDR, supervision et maintenance préventive automatisée. Assistance aux utilisateurs et interventions non incluses, sur devis.",
-    points: [
-      "Protection EDR SentinelOne : analyse des comportements suspects, blocage ou isolement d'un poste selon sa configuration",
-      "Supervision RMM NinjaOne des postes, alertes traitées par un technicien",
-      "Suivi des mises à jour de sécurité Windows",
-      "Maintenance préventive automatisée",
-      "Inventaire des postes couverts",
-      "Rapport trimestriel d'activité et de sécurité",
-    ],
-    conditions: [
-      "Engagement de 12 mois, arrêt sans préavis possible les 3 premiers mois",
-      "0 € de mise en service",
-      "Assistance aux utilisateurs sur devis",
-    ],
-    pourQui: "Un indépendant ou une petite équipe qui veut des postes protégés, supervisés et à jour, et qui gère seule les demandes du quotidien ou les fait chiffrer au cas par cas.",
-    cta: { label: "Choisir Sérénité Essentiel", href: getOffreContactHref("serenite-essentielle") },
-  },
-  {
-    id: "complete",
-    nom: "Sérénité Complète",
-    accroche: "Pour déléguer votre informatique au quotidien.",
-    prix: "79 €",
-    prixSchema: "79",
-    unite: "HT / poste / mois",
-    pitch: "Le socle Essentiel et l'assistance aux utilisateurs pour les demandes couvertes par le contrat. Support du lundi au vendredi, de 8 h 30 à 19 h.",
-    points: [
-      "Tout le socle Essentiel",
-      "Assistance illimitée aux utilisateurs dans le périmètre du contrat* : téléphone, e-mail, prise en main à distance",
-      "Dépannage Windows et logiciels courants",
-      "Microsoft 365 au quotidien : Outlook, Teams, OneDrive, comptes",
-      "Arrivées et départs de collaborateurs",
-      "Coordination avec les éditeurs de vos logiciels",
-      "Double authentification (MFA) sur les comptes et sensibilisation de vos équipes à l'hameçonnage",
-      "Réponse à incident cyber sur les postes et comptes couverts par le contrat",
-      "Rapport mensuel d'activité et de sécurité",
-    ],
-    conditions: [
-      "Assistance active dès la signature",
-      "Sans durée minimale, préavis de 2 mois (aucun préavis les 3 premiers mois)",
-      "0 € de mise en service",
-      "Interventions sur site selon le contrat",
-    ],
-    pourQui: "Un cabinet, une agence, une entreprise du bâtiment ou une PME de services qui veut que ses collaborateurs appellent un support, et non un collègue, quand quelque chose bloque.",
-    cta: { label: "Choisir Sérénité Complète", href: getOffreContactHref("serenite-complete") },
-    highlighted: true,
-  },
-];
+export const SERENITE_HERO = {
+  titlePart1: "Sérénité :",
+  titlePart2: "entretenir, protéger et suivre votre informatique",
+  accroche: "Vos postes surveillés et entretenus, vos équipes sensibilisées, votre parc suivi dans un espace client.",
+  description:
+    "Une offre unique pour les TPE et PME, à partir du premier poste. L'assistance aux utilisateurs, Microsoft 365 au quotidien, la sauvegarde et les interventions sur site s'ajoutent en option, selon vos besoins.",
+  baseline: "L'humain avant les tickets.",
+  ctaPrimary: { label: "Demander ma proposition Sérénité", href: SERENITE_DEVIS_HREF },
+  ctaSecondary: { label: "Voir le contenu de l'offre", href: "#offres" },
+} as const;
 
-export const SERENITE_OFFRES_NOTE =
-  "* Le nombre de demandes couvertes par le contrat n'est pas plafonné. Projets, licences, interventions matérielles et prestations non prévues au contrat sont facturés en complément. Les délais de prise en charge suivent nos niveaux de service. Licences, sauvegarde, serveurs, NAS, réseau, projets et matériel ne sont pas inclus dans le forfait standard ; les interventions hors forfait font l'objet d'un devis. Pas de frais de déplacement pour les interventions programmées dans un rayon de 15 km autour d'Évry ; la main-d'œuvre sur site reste facturée selon le contrat. Tarifs HT.";
+export const SERENITE_EN_BREF = `${SERENITE_DEFINITION} ${SERENITE_PRIX.conditions}`;
 
-// Éléments identiques dans les deux formules : affichés une fois, au-dessus du comparatif.
-export const SERENITE_SOCLE = [
-  "Protection EDR SentinelOne",
-  "Supervision NinjaOne, alertes traitées par un technicien",
-  "Inventaire du parc",
-  "0 € de mise en service",
-  "Déplacement sans frais dans 15 km autour d'Évry (main-d'œuvre selon le contrat)",
-] as const;
+export const SERENITE_INTRO =
+  "Avec TRINEXTA Sérénité, vos ordinateurs sont supervisés, entretenus et protégés, vos collaborateurs apprennent les bons réflexes et vous suivez votre parc dans votre espace client. Pour déléguer aussi l'assistance du quotidien, ajoutez-la en option.";
 
-// Seules les différences entre Essentiel et Complète.
-export const SERENITE_COMPARATIF: { critere: string; detail?: string; essentiel: string; complete: string }[] = [
-  { critere: "Prix par poste et par mois", essentiel: "39,99 € HT", complete: "79 € HT" },
-  { critere: "Durée d'engagement", essentiel: "12 mois minimum", complete: "Aucune durée minimale, préavis de 2 mois" },
-  { critere: "Les 3 premiers mois", essentiel: "Arrêt sans préavis", complete: "Arrêt sans préavis" },
-  { critere: "Maintenance préventive", essentiel: "Automatisée", complete: "Socle automatisé et assistance couverte" },
-  { critere: "Correctifs", essentiel: "Sécurité Windows", complete: "Mises à jour de sécurité ; périmètre logiciel défini au contrat" },
-  {
-    critere: "Assistance aux utilisateurs",
-    detail: "Téléphone, e-mail et prise en main à distance",
-    essentiel: "sur-devis",
-    complete: "Incluse, demandes couvertes par le contrat",
-  },
-  { critere: "Microsoft 365 courant, arrivées et départs", essentiel: "sur-devis", complete: "inclus" },
-  { critere: "Coordination avec les éditeurs", essentiel: "sur-devis", complete: "inclus" },
-  { critere: "Double authentification (MFA)", essentiel: "Non incluse", complete: "inclus" },
-  { critere: "Sensibilisation à l'hameçonnage", essentiel: "Non incluse", complete: "inclus" },
-  { critere: "Réponse à incident cyber", essentiel: "Non incluse", complete: "inclus" },
-  { critere: "Conseils sur le parc", essentiel: "Sur demande", complete: "inclus" },
-  { critere: "Rapport d'activité et de sécurité", essentiel: "Trimestriel", complete: "Mensuel" },
-  { critere: "Intervention sur site", essentiel: "sur-devis", complete: "Selon le contrat" },
-];
-
+// Les quatre piliers : source unique, reprise par la carte d'offre et la section piliers.
 export const SERENITE_PILIERS = [
   {
-    num: "Protection",
-    title: "EDR professionnel avec SentinelOne",
-    desc: "Vos postes compatibles sont protégés par l'EDR SentinelOne. Il analyse les comportements suspects et peut bloquer ou isoler un poste selon sa configuration ; il complète les autres mesures de sécurité.",
-    inclusions: ["Analyse des comportements suspects", "Blocage ou isolement selon la configuration", "Alertes traitées par un technicien", "Correctifs de sécurité suivis"],
+    num: "01",
+    title: "Surveiller et entretenir",
+    desc: "Un ordinateur montre souvent des signes de faiblesse avant de tomber en panne. La supervision NinjaOne suit vos postes en continu et la maintenance préventive traite ce qui peut l'être avant l'incident.",
+    inclusions: [
+      "Supervision automatisée en continu",
+      "Inventaire matériel et logiciel",
+      "Maintenance préventive",
+      "Suivi des mises à jour",
+      "Suivi des performances des postes",
+    ],
+    note: "La supervision fonctionne en continu ; les alertes sont traitées par un technicien aux horaires du support.",
+    image: "/images/nos-offres/pilier_maintenance.jpg",
+  },
+  {
+    num: "02",
+    title: "Protéger",
+    desc: "L'EDR SentinelOne analyse les comportements suspects sur chaque poste compatible et peut bloquer ou isoler un poste selon sa configuration. Nous vérifions aussi les réglages qui ferment les portes les plus courantes.",
+    inclusions: [
+      "EDR SentinelOne",
+      "Alertes traitées pendant les horaires du support",
+      "Contrôle des réglages de sécurité et du chiffrement",
+      "Détection des logiciels obsolètes",
+      "Double authentification",
+    ],
     note: "Une protection qui réduit les risques, sans promettre une sécurité absolue.",
     image: "/images/nos-offres/pilier-cyber.jpg",
   },
   {
-    num: "Supervision",
-    title: "Supervision proactive avec NinjaOne",
-    desc: "Un ordinateur montre souvent des signes de faiblesse avant de tomber en panne. NinjaOne suit les indicateurs techniques et nous remonte les alertes, traitées par un technicien aux horaires du support.",
-    inclusions: ["État des postes", "Suivi des mises à jour", "Alertes automatiques", "Inventaire du parc"],
-    note: "La supervision est automatisée et fonctionne en continu ; les alertes sont traitées par un technicien aux horaires du support.",
-    image: "/images/nos-offres/pilier_maintenance.jpg",
-  },
-  {
-    num: "Maintenance",
-    title: "Une maintenance adaptée à votre formule",
-    desc: "Essentiel automatise la maintenance préventive. Complète ajoute le diagnostic des incidents et l'assistance aux utilisateurs pour les demandes couvertes par le contrat.",
-    inclusions: ["Opérations préventives automatisées", "Correctifs de sécurité Windows", "Assistance aux utilisateurs (Complète)", "Conseils sur le parc (Complète)"],
-    note: "Prévenir les problèmes évitables, traiter les autres avec méthode.",
-    image: "/images/nos-offres/serenite.jpg",
-  },
-  {
-    num: "Relation",
-    title: "Un interlocuteur humain",
-    desc: "Avec Complète, vos collaborateurs expliquent leur problème à des techniciens qui connaissent votre environnement, vos logiciels et vos contraintes métier.",
-    inclusions: ["Téléphone et e-mail", "Prise en main à distance", "Suivi des demandes", "Explications sans jargon"],
-    note: "L'humain avant les tickets.",
+    num: "03",
+    title: "Former et sensibiliser",
+    desc: "La plupart des attaques commencent par un message piégé. Vos collaborateurs suivent de courtes formations dans l'espace client et repartent avec les bons réflexes.",
+    inclusions: [
+      "Vidéos d'environ 15 minutes",
+      "Quiz dans l'espace client",
+      "Attestation de sensibilisation individuelle",
+      "Attestation collective de l'entreprise, vérifiable en ligne et valable 12 mois",
+    ],
+    note: "Une sensibilisation pratique, sans valeur de qualification réglementaire.",
     image: "/images/nos-offres/pilier-support.jpg",
   },
-];
+  {
+    num: "04",
+    title: "Piloter et rendre compte",
+    desc: "Vous voyez ce que nous faisons. Votre espace client réunit l'état du parc, les interventions et les rapports, pour décider avec des faits.",
+    inclusions: [
+      "Espace client",
+      "Suivi des interventions",
+      "Rapport mensuel",
+      "Bilan annuel avec recommandations",
+    ],
+    note: "Le suivi des interventions ne vaut pas inclusion de l'assistance, proposée en option.",
+    image: "/images/nos-offres/serenite.jpg",
+  },
+] as const;
+
+// Engagements de l'offre (carte tarifaire et FAQ).
+export const SERENITE_ENGAGEMENTS = [
+  { title: "État des lieux offert", desc: "Nous examinons votre parc avant toute proposition." },
+  { title: "0 € de mise en service", desc: "Aucun frais pour déployer les outils sur vos postes." },
+  { title: "Premier mois remboursé", desc: "Résiliation écrite dans les 30 jours suivant la mise en service : le premier mois est remboursé et le contrat s'arrête sans préavis." },
+  { title: "Réversibilité", desc: "En fin de contrat, nous vous remettons l'inventaire, la documentation et les accès." },
+] as const;
+
+// Inclus dans le socle / disponibles en option : remplace l'ancien comparatif de formules.
+export const SERENITE_SOCLE = [
+  "Supervision et maintenance préventive des postes",
+  "Protection EDR SentinelOne",
+  "Contrôle des réglages de sécurité et double authentification",
+  "Formations de sensibilisation et attestations",
+  "Espace client, rapport mensuel et bilan annuel",
+] as const;
+
+export const SERENITE_EN_OPTION = [
+  "Assistance aux utilisateurs : téléphone, e-mail, prise en main à distance",
+  "Microsoft 365 au quotidien : comptes, messagerie, Teams, OneDrive",
+  "Coordination avec les éditeurs de vos logiciels métier",
+  "Sauvegarde, données hébergées en France",
+  "Interventions sur site",
+] as const;
+
+export const SERENITE_OFFRE_NOTE =
+  "Le prix applicable dépend du nombre de postes et des options retenues ; il figure dans votre proposition écrite. Licences, serveurs, NAS, réseau, projets et matériel ne font pas partie du socle et font l'objet d'une proposition distincte. Tarifs HT.";
 
 export const SERENITE_SUPPORT = {
-  title: "L'assistance de Complète, en *clair*",
+  title: "L'assistance aux utilisateurs, *en option*",
   intro:
-    "Un ordinateur qui ralentit, une application métier qui refuse de démarrer, un accès Outlook qui ne répond plus : les collaborateurs couverts sollicitent le support pour les incidents prévus au contrat, du lundi au vendredi de 8 h 30 à 19 h.",
+    "Un ordinateur qui ralentit, une application métier qui refuse de démarrer, un accès Outlook qui ne répond plus : avec l'option assistance, vos collaborateurs joignent des techniciens qui connaissent votre environnement, du lundi au vendredi de 8 h 30 à 19 h.",
   items: [
     {
       label: "Une assistance pour le quotidien",
-      desc: "Les demandes de vos collaborateurs couverts par le contrat, sans plafond de nombre, par téléphone, e-mail et prise en main à distance.",
+      desc: "Les demandes de vos collaborateurs couverts, par téléphone, e-mail et prise en main à distance. Le périmètre est fixé dans votre proposition.",
     },
     {
       label: "Des demandes suivies",
-      desc: "Chaque incident est centralisé. L'historique aide à repérer les problèmes récurrents et à orienter les prochains diagnostics.",
+      desc: "Chaque demande est centralisée et visible dans votre espace client. L'historique aide à repérer les problèmes récurrents.",
     },
     {
       label: "Microsoft 365 et logiciels métier",
-      desc: "Accompagnement courant sur Outlook, Teams et OneDrive, et coordination avec l'éditeur quand le problème vient de son logiciel. Les licences et les migrations restent hors abonnement.",
+      desc: "Accompagnement courant sur Outlook, Teams et OneDrive, et coordination avec l'éditeur quand le problème vient de son logiciel. Deux options à ajouter selon vos besoins ; les licences et les migrations restent à part.",
     },
     {
-      label: "Sécurité des comptes et réponse à incident",
-      desc: "Mise en place de la double authentification, sensibilisation de vos équipes à l'hameçonnage et réponse à incident cyber sur les postes et comptes couverts par le contrat.",
+      label: "Arrivées et départs de collaborateurs",
+      desc: "Création et fermeture des comptes, des accès et des postes, pour préparer l'arrivée d'un collaborateur et fermer ses accès à son départ.",
     },
   ],
-  note: "La supervision est automatisée et fonctionne en continu. Dans les deux formules, les alertes sont traitées par un technicien aux horaires du support. Pour un incident critique signalé pendant les heures d'ouverture, notre objectif est une prise en charge sous 30 minutes : il s'agit du début du traitement, pas d'un délai de résolution. Les délais de prise en charge suivent nos niveaux de service.",
-  link: { label: "Découvrir le support informatique TRINEXTA", href: "/support-informatique" },
+  note: "La supervision est automatisée et fonctionne en continu ; les alertes sont traitées par un technicien aux horaires du support. Pour un incident critique signalé pendant les heures d'ouverture, notre objectif est une prise en charge sous 30 minutes : il s'agit du début du traitement, pas d'un délai de résolution.",
+  link: { label: "Découvrir l'assistance informatique TRINEXTA", href: "/support-informatique" },
 } as const;
 
 export const SERENITE_RAPPORTS = [
   {
-    formule: "Sérénité Essentiel",
-    frequence: "Rapport trimestriel",
-    desc: "Tous les trois mois, une synthèse de l'état du parc supervisé, des alertes significatives, des mises à jour suivies et des recommandations prioritaires.",
+    formule: "Chaque mois",
+    frequence: "Rapport mensuel",
+    desc: "L'état du parc supervisé, les alertes significatives, les mises à jour suivies, les interventions réalisées et les points à traiter.",
   },
   {
-    formule: "Sérénité Complète",
-    frequence: "Rapport mensuel",
-    desc: "Chaque mois, les indicateurs de supervision, les demandes traitées, les interventions réalisées et les recommandations. Un support clair pour vos décisions.",
+    formule: "Chaque année",
+    frequence: "Bilan annuel",
+    desc: "Une vue d'ensemble de l'année, l'évolution du parc et nos recommandations pour l'année suivante : renouvellements, sécurité, usages.",
   },
 ] as const;
 
 export const SERENITE_POUR_QUI = {
-  essentiel: "Essentiel convient à un indépendant ou à une petite équipe qui veut des postes protégés, supervisés et à jour. Plusieurs sites, serveurs ou applications spécifiques : nous étudions l'environnement et établissons une proposition sur mesure.",
-  complete: "Complète convient à un cabinet, une agence, une entreprise du bâtiment ou une PME de services qui veut que ses collaborateurs appellent un support, et non un collègue, quand quelque chose bloque.",
+  essentiel: "Le socle Sérénité convient à une entreprise qui veut des postes surveillés, protégés et à jour, des équipes sensibilisées et un suivi clair, et qui gère elle-même les demandes du quotidien.",
+  complete: "Avec l'assistance en option, il convient à un cabinet, une agence, une entreprise du bâtiment ou une PME de services qui veut que ses collaborateurs appellent un support, et non un collègue, quand quelque chose bloque.",
 } as const;
 
 // Preuves : interventions réelles, anonymisées (secteur et taille seulement, aucun nom
@@ -223,41 +184,41 @@ export const SERENITE_PREUVES = {
 } as const
 
 export const SERENITE_LOCAL =
-  "TRINEXTA est installée au 7 rue Montespan, 91000 Évry-Courcouronnes. Nous accompagnons les entreprises à partir du premier poste, sans plafond, dans les entreprises du Grand Paris Sud, de l'Essonne et d'Île-de-France. La supervision et l'assistance à distance suivent vos postes où qu'ils soient, sous réserve de compatibilité et d'autorisation.";
+  "TRINEXTA est installée au 7 rue Montespan, 91000 Évry-Courcouronnes. Nous accompagnons les entreprises à partir du premier poste, sans plafond, dans le Grand Paris Sud, l'Essonne et toute l'Île-de-France. La supervision suit vos postes où qu'ils soient, sous réserve de compatibilité et d'autorisation.";
 
 export const SERENITE_ETAPES = [
-  { title: "Échange et état des lieux, offert", desc: "Nombre de postes, environnement technique, prestations recherchées." },
+  { title: "Échange et état des lieux, offert", desc: "Nombre de postes, environnement technique, options utiles." },
   { title: "Proposition écrite", desc: "Postes, prix, options et conditions." },
-  { title: "Signature : l'assistance démarre", desc: "Avec Complète, vos collaborateurs peuvent nous appeler dès la signature : téléphone, e-mail et prise en main à distance." },
-  { title: "Installation des outils", desc: "Nous déployons la protection et la supervision sur les postes compatibles, à des créneaux choisis avec vous pour ne pas gêner le travail." },
-  { title: "Rapports et suivi", desc: "Trimestriel pour Essentiel, mensuel pour Complète." },
+  { title: "Signature", desc: "Engagement de 12 mois. Si l'assistance est retenue, vos collaborateurs peuvent nous joindre dès la signature." },
+  { title: "Mise en service", desc: "Nous déployons la supervision et la protection sur les postes compatibles et ouvrons l'espace client, à des créneaux choisis avec vous." },
+  { title: "Suivi", desc: "Formations de sensibilisation, rapport mensuel et bilan annuel." },
 ];
 
 export const SERENITE_OPTIONS = [
   {
     title: "Sauvegarde des données",
     price: "Sur étude",
-    desc: "Les formules standard n'incluent pas la sauvegarde. Nous la proposons en option, après étude de vos données et de votre activité ; les données sauvegardées sont hébergées en France.",
+    desc: "Le socle n'inclut pas la sauvegarde. Nous la proposons en option, après étude de vos données et de votre activité ; les données sauvegardées sont hébergées en France.",
   },
   {
     title: "Serveurs, NAS et réseau",
-    price: "Sur devis",
-    desc: "Les formules par poste ne couvrent pas l'administration complète de l'infrastructure. Nous la chiffrons à part.",
+    price: "Sur proposition",
+    desc: "L'offre par poste ne couvre pas l'administration complète de l'infrastructure. Nous l'étudions à part.",
   },
   {
     title: "Projets, licences et matériel",
-    price: "Sur devis",
-    desc: "Migration Microsoft 365, renouvellement du parc, nouveaux équipements : devis distinct. Licences Microsoft 365 et logiciels non incluses ; leur gestion courante l'est dans Complète.",
+    price: "Sur proposition",
+    desc: "Migration Microsoft 365, renouvellement du parc, nouveaux équipements : proposition distincte. Les licences Microsoft 365 et logiciels ne sont pas incluses.",
   },
 ];
 
 export const SERENITE_CTA = {
-  line1: "Recevez une",
-  line2: "proposition pour",
-  line3: "votre parc",
+  line1: "Recevez votre",
+  line2: "proposition",
+  line3: "Sérénité",
   description:
-    "Indiquez votre nombre de postes et la formule qui vous intéresse : nous revenons vers vous avec une proposition écrite. Téléphone : 09 78 25 07 46, du lundi au vendredi, de 8 h 30 à 19 h.",
-  ctaLabel: "Demander une proposition",
+    "Indiquez votre nombre de postes et les options qui vous intéressent : nous revenons vers vous avec une proposition écrite. Téléphone : 09 78 25 07 46, du lundi au vendredi, de 8 h 30 à 19 h.",
+  ctaLabel: "Demander ma proposition Sérénité",
   ctaHref: SERENITE_DEVIS_HREF,
 } as const;
 
@@ -265,42 +226,42 @@ export const SERENITE_FAQ: { question: string; answer: string }[] = [
   {
     question: "Combien coûte TRINEXTA Sérénité ?",
     answer:
-      "Sérénité Essentiel coûte 39,99 € HT par poste et par mois, avec un engagement de 12 mois. Sérénité Complète coûte 79 € HT par poste et par mois, sans durée minimale, avec un préavis de 2 mois. Aucun frais de mise en service. Licences, sauvegarde, serveurs, NAS, réseau, projets et matériel sont chiffrés à part.",
+      "Sérénité démarre à 37 € HT par poste et par mois, hors assistance aux utilisateurs. Le prix applicable dépend du nombre de postes et des options retenues ; il figure dans votre proposition écrite. Aucun frais de mise en service.",
   },
   {
-    question: "Quelle différence entre Essentiel et Complète ?",
+    question: "Que comprend le socle Sérénité ?",
     answer:
-      "Essentiel couvre la protection EDR, la supervision, les mises à jour de sécurité, la maintenance préventive automatisée, l'inventaire et un rapport trimestriel. Complète ajoute l'assistance de vos collaborateurs pour les demandes couvertes par le contrat, le Microsoft 365 courant, les arrivées et départs, la coordination avec vos éditeurs, la double authentification, la sensibilisation à l'hameçonnage, la réponse à incident cyber et un rapport mensuel.",
+      "Quatre piliers. Surveiller et entretenir : supervision automatisée en continu, inventaire, maintenance préventive, mises à jour. Protéger : EDR SentinelOne, contrôle des réglages de sécurité et du chiffrement, détection des logiciels obsolètes, double authentification. Former et sensibiliser : vidéos d'environ 15 minutes, quiz et attestations. Piloter et rendre compte : espace client, suivi des interventions, rapport mensuel et bilan annuel.",
   },
   {
-    question: "L'assistance aux utilisateurs est-elle incluse dans Essentiel ?",
+    question: "Quels services sont en option ?",
     answer:
-      "Non. Essentiel couvre la supervision, la protection et les opérations automatisées ; les alertes sont traitées par un technicien. L'assistance aux utilisateurs et le dépannage font l'objet d'un devis.",
+      "L'assistance aux utilisateurs, Microsoft 365 au quotidien, la coordination avec les éditeurs de logiciels métier, la sauvegarde hébergée en France et les interventions sur site. Vous choisissez les options utiles ; elles figurent dans votre proposition.",
   },
   {
-    question: "Pourquoi 12 mois d'engagement pour Essentiel ?",
+    question: "L'assistance aux utilisateurs est-elle incluse ?",
     answer:
-      "Essentiel repose sur la mise en place d'outils de protection et de supervision sur chaque poste, pensée pour durer. Pendant les 3 premiers mois, vous pouvez toutefois arrêter sans préavis. Les modalités de renouvellement et de résiliation figurent au contrat.",
+      "Non, elle est en option. Sans elle, la supervision, la protection et la maintenance préventive fonctionnent, et les alertes sont traitées par un technicien. Avec elle, vos collaborateurs nous joignent par téléphone, e-mail ou prise en main à distance, du lundi au vendredi de 8 h 30 à 19 h.",
+  },
+  {
+    question: "Comment fonctionnent l'engagement et le préavis ?",
+    answer:
+      "Le contrat est conclu pour 12 mois, puis renouvelé par périodes de 12 mois. Pour y mettre fin, il suffit de nous prévenir par écrit 2 mois avant l'échéance.",
   },
   {
     question: "Et si je ne suis pas satisfait ?",
     answer:
-      "Les 3 premiers mois suivant la signature, vous pouvez arrêter Essentiel comme Complète sans préavis ni durée minimale à respecter. Les prestations déjà réalisées et les éventuels achats de matériel ou de licences restent dus.",
+      "Si vous résiliez par écrit dans les 30 jours qui suivent la mise en service, nous remboursons le premier mois et le contrat s'arrête sans préavis. Les achats de matériel ou de licences restent dus.",
   },
   {
-    question: "Quand l'assistance commence-t-elle ?",
+    question: "Que se passe-t-il à la fin du contrat ?",
     answer:
-      "Avec Sérénité Complète, vos collaborateurs peuvent joindre le support dès la signature. L'installation des outils de protection et de supervision se fait ensuite sur les postes compatibles, à des créneaux convenus avec vous.",
+      "Nous vous remettons l'inventaire de votre parc, la documentation et les accès, pour que vous ou un autre prestataire repreniez la main sans perte d'information.",
   },
   {
-    question: "Sérénité Complète est-elle sans engagement ?",
+    question: "Que sont les formations de sensibilisation ?",
     answer:
-      "Complète n'a pas de durée minimale. Vous pouvez y mettre fin avec un préavis de 2 mois, et sans préavis pendant les 3 premiers mois, selon les conditions contractuelles.",
-  },
-  {
-    question: "Que veut dire « assistance illimitée » ?",
-    answer:
-      "Le nombre de demandes couvertes par le contrat n'est pas plafonné, aux horaires du support (lundi au vendredi, 8 h 30 à 19 h). Les projets, licences, interventions matérielles et prestations non prévues sont facturés en complément. Les délais de prise en charge suivent nos niveaux de service.",
+      "De courtes vidéos d'environ 15 minutes dans votre espace client, suivies d'un quiz. Chaque collaborateur reçoit une attestation de sensibilisation, et l'entreprise une attestation collective vérifiable en ligne, valable 12 mois.",
   },
   {
     question: "EDR, RMM, MDR : que couvre Sérénité ?",
@@ -310,17 +271,17 @@ export const SERENITE_FAQ: { question: string; answer: string }[] = [
   {
     question: "Les licences Microsoft 365 sont-elles incluses ?",
     answer:
-      "Non. Les licences sont facturées à part. La gestion courante de Microsoft 365 (comptes, messagerie, Teams, OneDrive) est incluse dans Complète.",
+      "Non. Les licences sont facturées à part. La gestion courante de Microsoft 365 (comptes, messagerie, Teams, OneDrive) est disponible en option.",
   },
   {
     question: "Mes fichiers sont-ils sauvegardés ?",
     answer:
-      "La sauvegarde n'est pas incluse dans les formules standard. Nous la proposons en option, après étude de vos données et de votre activité. Les données sauvegardées sont hébergées en France.",
+      "La sauvegarde n'est pas dans le socle. Nous la proposons en option, après étude de vos données et de votre activité. Les données sauvegardées sont hébergées en France.",
   },
   {
     question: "Intervenez-vous sur site ?",
     answer:
-      "Oui, dans toute l'Île-de-France. Les interventions sur site sont planifiées avec vous, et leurs modalités sont précisées dans votre proposition. Avec Essentiel, les interventions sont sur devis.",
+      "Oui, dans toute l'Île-de-France, en option. Les interventions sur site sont planifiées avec vous et leurs modalités figurent dans votre proposition.",
   },
   {
     question: "Quelles entreprises peuvent souscrire ?",
@@ -328,14 +289,8 @@ export const SERENITE_FAQ: { question: string; answer: string }[] = [
       "Indépendants, TPE, cabinets, commerces et PME, à partir du premier poste et sans plafond. Les PC Windows et les Mac sont pris en charge ; nous vérifions avant le déploiement que vos postes sont compatibles avec nos outils.",
   },
   {
-    question: "Peut-on passer d'Essentiel à Complète ?",
-    answer:
-      "Demandez une proposition de changement de formule. Elle précisera la date de bascule et le traitement de l'engagement en cours.",
-  },
-  {
     question: "Comment obtenir une proposition ?",
     answer:
-      "Appelez le 09 78 25 07 46 ou remplissez le formulaire de contact. Nous étudions le nombre de postes, leur compatibilité et le niveau de service attendu, puis vous envoyons une proposition écrite.",
+      "Appelez le 09 78 25 07 46 ou remplissez le formulaire de contact. Nous faisons l'état des lieux de votre parc, offert, puis vous envoyons une proposition écrite.",
   },
 ];
-

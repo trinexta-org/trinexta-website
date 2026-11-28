@@ -57,23 +57,23 @@ export const cybersecuriteData: ServicePageProps = {
     features: [
       {
         title: "EDR SentinelOne sur chaque poste",
-        desc: "L'EDR analyse le comportement des programmes : un logiciel qui chiffre des fichiers en série peut être bloqué même s'il est inconnu, et le poste peut être isolé du réseau selon la configuration retenue avec vous. Inclus dans les deux formules Sérénité.",
+        desc: "L'EDR analyse le comportement des programmes : un logiciel qui chiffre des fichiers en série peut être bloqué même s'il est inconnu, et le poste peut être isolé du réseau selon la configuration retenue avec vous. Inclus dans le socle Sérénité.",
       },
       {
         title: "Mises à jour et inventaire du parc",
-        desc: "Les correctifs de sécurité sont suivis par notre supervision, et la liste de vos postes et de leurs protections reste à jour. Un poste oublié est repéré avant d'être exploité. Inclus dans les deux formules Sérénité.",
+        desc: "Les correctifs de sécurité sont suivis par notre supervision, et la liste de vos postes et de leurs protections reste à jour. Un poste oublié est repéré avant d'être exploité. Inclus dans le socle Sérénité.",
       },
       {
         title: "Double authentification",
-        desc: "Sur Microsoft 365 et les comptes administrateurs : un mot de passe volé ne suffit plus pour se connecter. C'est la mesure qui bloque la plupart des prises de contrôle de messagerie. Incluse dans Sérénité Complète.",
+        desc: "Sur Microsoft 365 et les comptes administrateurs : un mot de passe volé ne suffit plus pour se connecter. C'est la mesure qui bloque la plupart des prises de contrôle de messagerie. Incluse dans le socle Sérénité.",
       },
       {
         title: "Sensibilisation à l'hameçonnage",
-        desc: "Les bons réflexes expliqués à vos équipes : reconnaître un faux message, vérifier une demande de changement de RIB, savoir qui prévenir. Incluse dans Sérénité Complète.",
+        desc: "Les bons réflexes expliqués à vos équipes : reconnaître un faux message, vérifier une demande de changement de RIB, savoir qui prévenir. Des vidéos d'environ 15 minutes et un quiz dans l'espace client, avec une attestation de sensibilisation. Incluse dans le socle Sérénité.",
       },
       {
         title: "Réponse à incident cyber",
-        desc: "Si une attaque survient, nous suivons un plan en 8 étapes, de la détection au retour d'expérience. Incluse dans Sérénité Complète. La sauvegarde, qui prépare la reprise des données hébergées en France, est une option sur étude.",
+        desc: "Si une attaque survient, nous suivons un plan en 8 étapes, de la détection au retour d'expérience. Sa prise en charge est précisée dans votre proposition. La sauvegarde, qui prépare la reprise des données hébergées en France, est une option sur étude.",
       },
     ],
   },
@@ -88,8 +88,8 @@ export const cybersecuriteData: ServicePageProps = {
       value: "Détection automatisée et continue ; analyse des alertes par nos techniciens du lundi au vendredi, de 8 h 30 à 19 h.",
     },
     {
-      label: "Dans les formules",
-      value: "L'EDR est inclus dans les deux formules Sérénité ; double authentification, sensibilisation et réponse à incident dans Sérénité Complète.",
+      label: "Dans Sérénité",
+      value: "EDR, double authentification, contrôle des réglages de sécurité et sensibilisation sont dans le socle Sérénité ; la réponse à incident est précisée dans votre proposition.",
     },
     {
       label: "Zone",
@@ -98,43 +98,43 @@ export const cybersecuriteData: ServicePageProps = {
   ],
 
   formulas: {
-    subtitle: "Dans les formules Sérénité",
-    title: "Ce que comprend chaque formule",
+    subtitle: "Dans l'offre Sérénité",
+    title: "Ce que comprend Sérénité, ce qui s'ajoute",
     items: [
       {
-        badge: "Sérénité Essentiel",
-        title: "Protéger et surveiller",
-        desc: "Surveillance et sécurité des postes, sans assistance aux utilisateurs.",
+        badge: "Socle Sérénité",
+        title: "Protéger et sensibiliser",
+        desc: "Les mesures qui ferment les portes les plus courantes et préparent vos équipes.",
         points: [
-          "EDR SentinelOne",
-          "Mises à jour de sécurité suivies",
-          "Inventaire du parc",
-          "Alertes traitées par un technicien",
-        ],
-        cta: {
-          text: "Voir le détail et les prix",
-          href: "/serenite#comparatif",
-        },
-      },
-      {
-        badge: "Sérénité Complète",
-        title: "Protéger, accompagner, réagir",
-        desc: "Tout Essentiel, plus les mesures qui protègent les comptes et préparent l'incident.",
-        points: [
-          "Tout ce qui est dans Essentiel",
+          "EDR SentinelOne, alertes traitées par un technicien",
+          "Contrôle des réglages de sécurité et du chiffrement",
+          "Détection des logiciels obsolètes",
           "Double authentification",
-          "Sensibilisation à l'hameçonnage",
-          "Réponse à incident cyber",
-          "Assistance de vos utilisateurs",
+          "Formations de sensibilisation et attestations",
         ],
         cta: {
-          text: "Comparer les formules",
-          href: "/serenite#comparatif",
+          text: "Découvrir l'offre Sérénité",
+          href: "/serenite",
         },
         highlighted: true,
       },
+      {
+        badge: "En option",
+        title: "Accompagner et sauvegarder",
+        desc: "Ce que vous ajoutez selon votre activité.",
+        points: [
+          "Assistance de vos utilisateurs",
+          "Sauvegarde, données hébergées en France",
+          "Interventions sur site",
+          "Audit de sécurité approfondi, sur proposition",
+        ],
+        cta: {
+          text: "Demander une proposition",
+          href: "/contact?type=devis&offre=serenite",
+        },
+      },
     ],
-    note: "La sauvegarde est une option hors forfait, sur étude, avec des données hébergées en France. Les prix des formules sont sur la page Sérénité.",
+    note: "Le prix applicable et les options retenues figurent dans votre proposition.",
   },
 
   process: {
@@ -174,7 +174,7 @@ export const cybersecuriteData: ServicePageProps = {
     subtitle: "Audit de cybersécurité",
     title: "Faire le point avant l'incident",
     description:
-      "Le point de sécurité que nous menons dans les entreprises de l'Essonne et d'Île-de-France répond à des questions simples. Il est offert : vous recevez une liste de corrections classées par priorité, en distinguant ce qui relève de [Sérénité](/serenite) et ce qui demande un devis.",
+      "Le point de sécurité que nous menons dans les entreprises de l'Essonne et d'Île-de-France répond à des questions simples. Il est offert : vous recevez une liste de corrections classées par priorité, en distinguant ce qui relève de [Sérénité](/serenite) et ce qui demande une proposition distincte.",
     items: [
       {
         title: "Postes",
@@ -325,7 +325,7 @@ export const cybersecuriteData: ServicePageProps = {
     {
       question: "La double authentification est-elle comprise dans Sérénité ?",
       answer:
-        "Oui, dans [Sérénité Complète](/serenite), avec la sensibilisation de vos équipes à l'hameçonnage et la réponse à incident cyber. Elle n'est pas comprise dans Sérénité Essentiel, qui couvre la protection EDR, la supervision et la maintenance préventive automatisée.",
+        "Oui. Elle fait partie du socle [Sérénité](/serenite), avec la protection EDR, le contrôle des réglages de sécurité et la sensibilisation de vos équipes à l'hameçonnage.",
     },
   ],
 

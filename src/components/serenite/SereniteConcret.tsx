@@ -6,7 +6,7 @@ import Link from "next/link"
 import { Heading } from "@/components/ui/Typography"
 import { SERENITE_SUPPORT as support } from "@/data/serenite"
 
-// Fonctionnement du support illimité de Sérénité Complète
+// Assistance aux utilisateurs, proposée en option de Sérénité
 export function SereniteConcret() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0)
 

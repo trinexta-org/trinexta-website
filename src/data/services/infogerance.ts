@@ -12,7 +12,7 @@ export const infogeranceData: ServicePageProps = {
     ctaText: "Demander un état des lieux de mon parc",
     ctaHref: "/contact#formulaire",
     secondaryCta: {
-      text: "Voir les formules et les prix",
+      text: "Découvrir l'offre Sérénité",
       href: "/serenite",
     },
   },
@@ -42,7 +42,7 @@ export const infogeranceData: ServicePageProps = {
     },
     title: "Ce que comprend notre infogérance",
     description:
-      "Le contenu exact dépend de la formule : le support des utilisateurs, la double authentification, la sensibilisation à l'hameçonnage et la réponse à incident cyber sont inclus dans Sérénité Complète ; avec Sérénité Essentiel, les alertes sont traitées par un technicien et l'assistance aux utilisateurs est sur devis.",
+      "Le socle Sérénité couvre la supervision, la maintenance préventive, la protection EDR, la double authentification, la sensibilisation de vos équipes et le suivi dans votre espace client. L'assistance aux utilisateurs, Microsoft 365 au quotidien, la sauvegarde et les interventions sur site s'ajoutent en option.",
     details: [
       {
         title: "Support et assistance utilisateurs",
@@ -64,7 +64,7 @@ export const infogeranceData: ServicePageProps = {
       {
         title: "Supervision et maintenance préventive",
         intro:
-          "Espace disque qui se réduit, mises à jour en échec, matériel instable : certains signes annoncent une panne. La maintenance préventive, réalisée avec NinjaOne, consiste à les repérer et à agir avant qu'ils n'arrêtent vos équipes. Elle est incluse dans Sérénité Essentiel et Sérénité Complète.",
+          "Espace disque qui se réduit, mises à jour en échec, matériel instable : certains signes annoncent une panne. La maintenance préventive, réalisée avec NinjaOne, consiste à les repérer et à agir avant qu'ils n'arrêtent vos équipes. Elle fait partie du socle Sérénité.",
         items: [
           "Supervision de l'état des postes : disque, mémoire, processeur, mises à jour",
           "Correctifs Windows et logiciels compatibles déployés à distance",
@@ -89,8 +89,8 @@ export const infogeranceData: ServicePageProps = {
           "Alertes de sécurité des postes couverts suivies par un technicien",
           "Gestion des correctifs de sécurité",
           "Sécurisation des accès professionnels",
-          "Double authentification et sensibilisation à l'hameçonnage (Sérénité Complète)",
-          "Réponse à incident cyber sur les postes et comptes couverts (Sérénité Complète)",
+          "Double authentification et contrôle des réglages de sécurité",
+          "Formations de sensibilisation à l'hameçonnage, avec attestations",
         ],
         link: {
           text: "Découvrir nos solutions de cybersécurité",
@@ -138,7 +138,7 @@ export const infogeranceData: ServicePageProps = {
           "Données hébergées en France",
           "Préparation de leur reprise en cas d'incident",
         ],
-        note: "Option hors forfait Sérénité, chiffrée selon votre environnement.",
+        note: "Option de Sérénité, étudiée selon votre environnement.",
         link: {
           text: "Découvrir nos solutions Cloud et Sauvegarde",
           href: "/cloud-sauvegarde",
@@ -162,7 +162,7 @@ export const infogeranceData: ServicePageProps = {
     },
     {
       label: "Maintenance préventive",
-      value: "Automatisée et incluse dans les deux formules Sérénité.",
+      value: "Automatisée et incluse dans le socle Sérénité.",
     },
   ],
 
@@ -173,14 +173,14 @@ export const infogeranceData: ServicePageProps = {
       {
         badge: "Offre packagée",
         title: "TRINEXTA Sérénité",
-        desc: "Supervision, maintenance préventive, protection des postes et, selon la formule, assistance aux utilisateurs. Deux formules facturées par poste et par mois.",
+        desc: "Surveiller et entretenir, protéger, former et sensibiliser, piloter et rendre compte : une offre unique facturée par poste et par mois, l'assistance aux utilisateurs en option.",
         points: [
-          "Sérénité Essentiel : engagement de 12 mois, rapport trimestriel",
-          "Sérénité Complète : sans durée minimale, préavis de 2 mois, rapport mensuel",
-          "Aucun frais de mise en service",
+          "Engagement de 12 mois, préavis de 2 mois",
+          "Premier mois remboursé si vous résiliez dans les 30 jours suivant la mise en service",
+          "Aucun frais de mise en service, état des lieux offert",
         ],
         cta: {
-          text: "Comparer les offres TRINEXTA Sérénité",
+          text: "Découvrir l'offre Sérénité",
           href: "/serenite",
         },
         highlighted: true,
@@ -201,7 +201,7 @@ export const infogeranceData: ServicePageProps = {
         },
       },
     ],
-    note: "Les tarifs, prestations incluses et conditions d'engagement sont détaillés sur la page [de l'offre Sérénité](/serenite).",
+    note: "Le contenu de l'offre et les conditions d'engagement sont détaillés sur la page [de l'offre Sérénité](/serenite).",
   },
 
   process: {
@@ -237,7 +237,7 @@ export const infogeranceData: ServicePageProps = {
     subtitle: "Proximité en Essonne",
     title: "Infogérance à Évry-Courcouronnes et dans l'agglomération Grand Paris Sud",
     description:
-      "Notre bureau est au 7 rue Montespan, à Évry-Courcouronnes. Interventions sur site dans toute l'Île-de-France. Déplacement sans frais pour les interventions programmées dans un rayon de 15 km autour d'Évry ; au-delà, déplacement facturé selon le devis. Le temps passé sur site reste facturé selon le contrat.\n\nPour les incidents du quotidien, notre [support informatique](/support-informatique) complète votre contrat d'infogérance.",
+      "Notre bureau est au 7 rue Montespan, à Évry-Courcouronnes. Interventions sur site dans toute l'Île-de-France. Les modalités des interventions sur site figurent dans votre proposition.\n\nPour les incidents du quotidien, notre [support informatique](/support-informatique) complète votre contrat d'infogérance.",
     items: [
       {
         title: "Communes couvertes",
@@ -270,7 +270,7 @@ export const infogeranceData: ServicePageProps = {
     items: [
       {
         title: "Facturation et durée",
-        desc: "Par poste et par mois, prix détaillés sur la page Sérénité, sans frais de mise en service. Sérénité Complète sans durée minimale, préavis de 2 mois ; Sérénité Essentiel, engagement de 12 mois. Rapport trimestriel (Essentiel) ou mensuel (Complète). Arrêt sans préavis possible les 3 premiers mois.",
+        desc: "Par poste et par mois, prix fixé dans votre proposition, sans frais de mise en service. Engagement de 12 mois, préavis de 2 mois. Premier mois remboursé en cas de résiliation écrite dans les 30 jours suivant la mise en service. Rapport mensuel et bilan annuel.",
       },
       {
         title: "Horaires et délais",
@@ -278,11 +278,11 @@ export const infogeranceData: ServicePageProps = {
       },
       {
         title: "Hors forfait",
-        desc: "Licences, sauvegarde (option, données hébergées en France), serveurs, NAS, réseau, projets et matériel, sur devis. Environnements plus complexes (plusieurs sites, serveurs, applications spécifiques) : proposition établie après analyse.",
+        desc: "Licences, serveurs, NAS, réseau, projets et matériel, sur proposition. Assistance aux utilisateurs, Microsoft 365, sauvegarde (données hébergées en France) et interventions sur site en option. Environnements plus complexes (plusieurs sites, serveurs, applications spécifiques) : proposition établie après analyse.",
       },
       {
         title: "Sur site",
-        desc: "Pas de frais de déplacement dans un rayon de 15 km autour d'Évry ; le temps passé sur site est facturé selon le contrat.",
+        desc: "Interventions sur site dans toute l'Île-de-France, en option ; modalités précisées dans votre proposition.",
       },
     ],
   },
@@ -301,17 +301,17 @@ export const infogeranceData: ServicePageProps = {
     {
       question: "Infogérance, contrat de maintenance, dépannage : que choisir ?",
       answer:
-        "Le dépannage ponctuel intervient quand quelque chose casse, à l'intervention et sur devis : ce sont nos [interventions sur devis](/services-annexes). Le contrat de maintenance suit vos postes de façon planifiée, par poste et par mois : c'est Sérénité Essentiel. L'infogérance suit en continu votre parc et vos demandes, par poste et par mois : c'est Sérénité Complète.",
+        "Le dépannage ponctuel intervient quand quelque chose casse, à l'intervention et sur devis : ce sont nos [interventions sur devis](/services-annexes). L'infogérance suit votre parc en continu, par poste et par mois : c'est Sérénité, avec l'assistance aux demandes de vos collaborateurs en option.",
     },
     {
       question: "Combien coûte une prestation d'infogérance pour une PME ?",
       answer:
-        "Le prix dépend du nombre de postes et du niveau de service. Nos deux formules sont facturées par poste et par mois ; leurs prix et ce qu'elles couvrent sont détaillés sur la page Sérénité. Pour un environnement spécifique, nous établissons une proposition.\n\n[Consulter les offres Sérénité](/serenite)",
+        "Le prix dépend du nombre de postes et des options retenues. Sérénité est facturée par poste et par mois ; le prix applicable figure dans votre proposition écrite.\n\n[Découvrir l'offre Sérénité](/serenite)",
     },
     {
       question: "Faut-il s'engager sur une durée minimale ?",
       answer:
-        "Sérénité Complète est sans durée minimale, avec un préavis de 2 mois. Sérénité Essentiel demande un engagement de 12 mois.",
+        "Oui, 12 mois, avec un préavis de 2 mois. Si vous résiliez par écrit dans les 30 jours qui suivent la mise en service, le premier mois est remboursé.",
     },
     {
       question: "L'infogérance est-elle adaptée à une entreprise de moins de 10 salariés ?",
@@ -326,7 +326,7 @@ export const infogeranceData: ServicePageProps = {
     {
       question: "Intervenez-vous directement dans les locaux des entreprises ?",
       answer:
-        "Oui. Votre technicien titulaire se déplace quand une intervention l'exige. Pas de frais de déplacement pour les interventions programmées dans un rayon de 15 km autour d'Évry ; le temps sur site est facturé selon votre contrat.",
+        "Oui. Votre technicien titulaire se déplace quand une intervention l'exige. Les modalités figurent dans votre proposition.",
     },
     {
       question: "Pouvez-vous reprendre un parc déjà géré par un autre prestataire ?",
