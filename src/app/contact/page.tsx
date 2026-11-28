@@ -123,10 +123,10 @@ export default function ContactPage() {
 
       {/* CTA FINAL */}
       <FinalCTA
-        line1="Nos formules"
-        line2="et leurs"
-        line3="prix"
-        description="Sérénité Essentiel et Sérénité Complète, facturées par poste et par mois : comparez ce qu'elles couvrent. Téléphone : 09 78 25 07 46, du lundi au vendredi, de 8 h 30 à 19 h."
+        line1="Découvrez"
+        line2="l'offre"
+        line3="Sérénité"
+        description="Surveiller, protéger, sensibiliser et rendre compte : une offre unique, avec l'assistance aux utilisateurs en option. Téléphone : 09 78 25 07 46, du lundi au vendredi, de 8 h 30 à 19 h."
         ctaLabel="Voir l'offre Sérénité"
         ctaHref="/serenite"
       />
@@ -146,7 +146,7 @@ export default function ContactPage() {
             {" · "}
             <Link href="/nous-rejoindre" className="text-secondary-soft font-bold hover:underline">Nous rejoindre</Link>
             {" · "}
-            <Link href="/serenite" className="text-secondary-soft font-bold hover:underline">Nos formules et leurs prix</Link>
+            <Link href="/serenite" className="text-secondary-soft font-bold hover:underline">L&apos;offre Sérénité</Link>
           </Text>
         </Container>
       </Section>

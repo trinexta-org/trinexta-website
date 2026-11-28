@@ -283,14 +283,13 @@ export const charteAssistanceData: LegalData = {
             modalités figurent dans nos <Interne href="/niveau-de-service">niveaux de service</Interne>.
           </p>
           <p>
-            Pour nos clients Sérénité Complète, la réponse à incident cyber est comprise dans le contrat. Avec
-            Sérénité Essentiel, elle n&apos;est pas incluse : l&apos;intervention fait l&apos;objet d&apos;un devis.
-            Voir les <Interne href="/serenite">formules Sérénité</Interne>.
+            Pour nos clients, la prise en charge d&apos;un incident cyber suit les conditions de leur contrat. Pour
+            une entreprise sans contrat, l&apos;intervention fait l&apos;objet d&apos;une proposition.
+            Voir l&apos;<Interne href="/serenite">offre Sérénité</Interne>.
           </p>
           <p>
-            Interventions sur site dans toute l&apos;Île-de-France. Pas de frais de déplacement pour les interventions
-            programmées dans un rayon de 15 km autour d&apos;Évry ; au-delà, le déplacement est facturé selon le
-            devis. Le temps passé sur site reste facturé selon le contrat.
+            Interventions sur site dans toute l&apos;Île-de-France, selon les conditions de votre contrat ou de la
+            proposition.
           </p>
           <p>
             <Interne href="/cas-clients/piratage-sites-wordpress-ecommerce">

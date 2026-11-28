@@ -6,11 +6,11 @@ export const ACCUEIL_IDENTITE =
   "TRINEXTA est un prestataire d'infogérance et de support informatique pour les TPE et PME, basé à Évry-Courcouronnes (Essonne), qui intervient à distance et sur site dans toute l'Île-de-France."
 
 export const ACCUEIL_FAITS: { label: string; valeur: string }[] = [
-  { label: "Ce que nous faisons", valeur: "Assistance aux collaborateurs, maintenance et supervision des postes, cybersécurité, Microsoft 365, sauvegarde" },
+  { label: "Ce que nous faisons", valeur: "Supervision et maintenance des postes, cybersécurité, sensibilisation des équipes ; assistance aux collaborateurs, Microsoft 365 et sauvegarde en option" },
   { label: "Pour qui", valeur: "Entreprises sans service informatique interne, à partir du premier poste, sans plafond" },
-  { label: "Formules", valeur: "Sérénité Essentiel et Sérénité Complète, facturées par poste et par mois" },
+  { label: "Offre", valeur: "Sérénité, facturée par poste et par mois, prix fixé dans la proposition" },
   { label: "Horaires", valeur: "Support humain du lundi au vendredi, de 8 h 30 à 19 h ; supervision automatisée en continu" },
-  { label: "Zone", valeur: "Toute l'Île-de-France ; déplacement sans frais pour les interventions programmées à moins de 15 km d'Évry" },
+  { label: "Zone", valeur: "Toute l'Île-de-France ; ailleurs en France sur demande" },
 ]
 
 export const ACCUEIL_ADRESSE = {
@@ -56,18 +56,23 @@ export const VIDEO_TRINEXTA_JSONLD = {
 }
 
 export const ACCUEIL_OFFRES = {
-  title: "Deux formules selon ce que vous voulez déléguer",
+  title: "Une offre, quatre piliers",
   description:
-    "Sérénité Essentiel protège et entretient vos postes : EDR SentinelOne, supervision NinjaOne, maintenance préventive automatisée, rapport trimestriel, engagement de 12 mois. Sérénité Complète y ajoute l'assistance de vos collaborateurs, Microsoft 365 au quotidien et un rapport mensuel, sans durée minimale avec un préavis de 2 mois. Licences, sauvegarde, serveurs, NAS, réseau, projets et matériel sont chiffrés à part.",
-  ctaLabel: "Voir les prix et comparer les formules",
+    "Sérénité surveille et entretient vos postes, les protège avec l'EDR SentinelOne, forme vos collaborateurs aux bons réflexes et vous rend compte dans votre espace client, avec un rapport mensuel. L'assistance aux utilisateurs, Microsoft 365 au quotidien, la sauvegarde et les interventions sur site s'ajoutent en option.",
+  ctaLabel: "Découvrir l'offre Sérénité",
   ctaHref: "/serenite",
 } as const
 
 export const ACCUEIL_FAQ: { question: string; answer: string }[] = [
   {
-    question: "Combien coûte l'infogérance pour une PME ?",
+    question: "Que fait TRINEXTA pour une petite entreprise ?",
     answer:
-      "Nos formules sont facturées par poste et par mois. Les prix et ce qu'ils couvrent sont détaillés sur la page Sérénité. Licences, sauvegarde, serveurs et projets sont chiffrés à part.",
+      "Nous surveillons et entretenons vos postes, les protégeons, sensibilisons vos collaborateurs aux risques et vous rendons compte de l'état de votre parc. Vous gardez un interlocuteur qui connaît votre environnement, à Évry-Courcouronnes.",
+  },
+  {
+    question: "L'assistance aux utilisateurs est-elle incluse dans Sérénité ?",
+    answer:
+      "Non, elle est proposée en option. Le socle Sérénité couvre la supervision, la maintenance préventive, la protection, la sensibilisation et le suivi. Avec l'option, vos collaborateurs nous joignent du lundi au vendredi, de 8 h 30 à 19 h.",
   },
   {
     question: "Êtes-vous joignables le soir et le week-end ?",
@@ -77,12 +82,12 @@ export const ACCUEIL_FAQ: { question: string; answer: string }[] = [
   {
     question: "Intervenez-vous dans nos locaux ?",
     answer:
-      "Oui, dans toute l'Île-de-France. Pas de frais de déplacement pour les interventions programmées dans un rayon de 15 km autour d'Évry ; au-delà, le déplacement est facturé selon le devis. Le temps passé sur site est facturé selon votre contrat.",
+      "Oui, dans toute l'Île-de-France, et ailleurs en France sur demande. Les modalités des interventions sur site figurent dans votre proposition.",
   },
   {
     question: "Faut-il s'engager sur une longue durée ?",
     answer:
-      "Sérénité Complète est sans durée minimale, avec un préavis de 2 mois. Sérénité Essentiel demande un engagement de 12 mois.",
+      "Le contrat Sérénité est conclu pour 12 mois, avec un préavis de 2 mois. Si vous résiliez par écrit dans les 30 jours qui suivent la mise en service, le premier mois est remboursé.",
   },
 ]
 
@@ -91,7 +96,7 @@ export const ACCUEIL_CTA = {
   line2: "votre",
   line3: "informatique",
   description:
-    "Un premier échange suffit pour savoir si nous pouvons vous aider, et avec quelle formule. Téléphone : 09 78 25 07 46, du lundi au vendredi, de 8 h 30 à 19 h.",
+    "Un premier échange suffit pour savoir si nous pouvons vous aider. L'état des lieux de votre parc est offert. Téléphone : 09 78 25 07 46, du lundi au vendredi, de 8 h 30 à 19 h.",
   ctaLabel: "Être rappelé",
   ctaHref: "/contact#formulaire",
 } as const

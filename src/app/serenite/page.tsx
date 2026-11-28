@@ -22,17 +22,16 @@ import { WaveDivider } from "@/components/ui/WaveDivider";
 import { FinalCTA } from "@/components/FinalCTA";
 import {
   SERENITE_CTA,
+  SERENITE_DEFINITION_SANS_PRIX,
   SERENITE_DEVIS_HREF,
   SERENITE_EN_BREF,
   SERENITE_FAQ,
-  SERENITE_HERO,
   SERENITE_LOCAL,
-  SERENITE_OFFRES,
 } from "@/data/serenite";
 
-const TITLE = "Infogérance PME : 39,99 € ou 79 € HT par poste | TRINEXTA";
+const TITLE = "Sérénité : suivi informatique des TPE et PME | TRINEXTA";
 const DESCRIPTION =
-  "Essentiel à 39,99 € HT par poste et par mois (protection, supervision, sans assistance) ou Complète à 79 € HT (assistance incluse, sans durée minimale).";
+  "Sérénité dès 37 € HT/poste/mois : maintenance, EDR et sensibilisation. Assistance en option. Engagement 12 mois, préavis 2 mois.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -73,25 +72,22 @@ const serviceJsonLd = {
   "@type": "Service",
   name: "TRINEXTA Sérénité",
   serviceType: "Infogérance informatique",
-  description: SERENITE_HERO.description,
+  description: SERENITE_DEFINITION_SANS_PRIX,
   url: "https://trinexta.fr/serenite",
   provider: { "@id": "https://trinexta.fr/#organization" },
   areaServed: ["Essonne", "Île-de-France"],
-  offers: SERENITE_OFFRES.map((offre) => ({
-    "@type": "Offer",
-    name: offre.nom,
-    description: `${offre.pitch} ${offre.prix} HT par poste et par mois.`,
-    price: offre.prixSchema,
-    priceCurrency: "EUR",
-    url: "https://trinexta.fr/serenite",
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: offre.prixSchema,
-      priceCurrency: "EUR",
-      unitText: "poste par mois",
-      valueAddedTaxIncluded: false,
-    },
-  })),
+  // Pas de prix fixe en Offer : le prix applicable est fixé dans la proposition.
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Options Sérénité",
+    itemListElement: [
+      "Assistance aux utilisateurs",
+      "Microsoft 365 au quotidien",
+      "Coordination avec les éditeurs de logiciels métier",
+      "Sauvegarde hébergée en France",
+      "Interventions sur site",
+    ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+  },
 };
 
 /*
@@ -156,14 +152,14 @@ export default function SerenitePage() {
 
       <section className="relative bg-surface">
         <div id="offres" className="scroll-mt-32 pt-4">
-          <TransitionTitle surtitle="Tarifs" line1="Deux formules" line2="pour votre entreprise" />
+          <TransitionTitle surtitle="L'offre" line1="Une offre," line2="quatre piliers" />
           <Section container={false} className="pt-0 md:pt-0 lg:pt-0 pb-16 md:pb-20 lg:pb-20">
             <Container className="max-w-[1400px] space-y-12 md:space-y-16">
               <SereniteOffres />
               <SereniteComparatif />
               <div className="flex justify-center">
                 <Button asChild variant="secondary" size="lg" className="text-white">
-                  <Link href={SERENITE_DEVIS_HREF}>Demander une proposition</Link>
+                  <Link href={SERENITE_DEVIS_HREF}>Demander ma proposition Sérénité</Link>
                 </Button>
               </div>
             </Container>
@@ -175,24 +171,24 @@ export default function SerenitePage() {
             <SerenitePreuves />
           </Bloc>
 
-          <Bloc surtitle="Pourquoi Sérénité" title="Pourquoi choisir TRINEXTA *Sérénité* ?">
+          <Bloc surtitle="Les quatre piliers" title="Ce que *Sérénité* fait pour vous">
             <SerenitePillars />
           </Bloc>
 
           <SereniteConcret />
 
-          <Bloc surtitle="Rapports" title="Des rapports pour *piloter* votre informatique">
+          <Bloc surtitle="Piloter et rendre compte" title="Des rapports pour *piloter* votre informatique">
             <SereniteRapports />
           </Bloc>
 
-          <Bloc surtitle="Pour qui" title="Quelle formule *choisir* ?" intro={SERENITE_LOCAL}>
+          <Bloc surtitle="Pour qui" title="Pour quelles *entreprises* ?" intro={SERENITE_LOCAL}>
             <SereniteTargets />
           </Bloc>
 
           <Bloc surtitle="Mise en place" title="Comment démarrer avec *Sérénité* ?">
             <SereniteEtapes />
             <Text className="mt-10 text-center text-primary/75 text-base md:text-lg leading-relaxed">
-              Nos conditions sont écrites : horaires, périmètre, objectifs de délai et conditions de résiliation sont publiés avant toute signature.{" "}
+              Nos conditions sont écrites : horaires, périmètre, objectifs de prise en charge et conditions de résiliation sont publiés avant toute signature.{" "}
               <Link href="/niveau-de-service" className="text-primary font-bold underline decoration-secondary underline-offset-4">Nos niveaux de service</Link>
               {" · "}
               <Link href="/cgv" className="text-primary font-bold underline decoration-secondary underline-offset-4">Conditions générales de vente</Link>
@@ -201,12 +197,12 @@ export default function SerenitePage() {
             </Text>
           </Bloc>
 
-          <Bloc surtitle="Hors forfait" title="Ce qui n'est pas dans le *forfait*">
+          <Bloc surtitle="Hors socle" title="Ce qui n'est pas dans le *socle*">
             <div className="space-y-10">
               <SereniteOptions />
               <div className="flex justify-center">
                 <Button asChild variant="outline" size="lg">
-                  <Link href={SERENITE_DEVIS_HREF}>Demander une proposition</Link>
+                  <Link href={SERENITE_DEVIS_HREF}>Demander ma proposition Sérénité</Link>
                 </Button>
               </div>
             </div>
@@ -225,7 +221,7 @@ export default function SerenitePage() {
 
       <div className="bg-primary pt-12 pb-24 text-center px-6">
         <Heading as="h2" className="text-white">
-          Questions fréquentes sur les offres *Sérénité*
+          Questions fréquentes sur l&apos;offre *Sérénité*
         </Heading>
       </div>
       <FaqSection faqs={SERENITE_FAQ} />

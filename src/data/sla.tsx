@@ -152,7 +152,7 @@ export const slaData: LegalData = {
     {
       title: "Article 5 - Interventions sur site",
       paragraphs: [
-        "Lorsque nécessaire, TRINEXTA peut intervenir sur site. Demi-journée : selon devis. Journée complète : selon devis. Toute intervention urgente peut faire l'objet d'une majoration spécifique. Les frais de déplacement peuvent être facturés séparément.",
+        "Lorsque nécessaire, TRINEXTA intervient sur site, dans toute l'Île-de-France. Les interventions sur site sont une option de l'offre Sérénité : leurs modalités et leur prix figurent dans la proposition ou le devis du Client.",
       ],
     },
     {

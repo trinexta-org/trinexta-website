@@ -193,7 +193,7 @@ export default function ContactForm() {
           href="/serenite"
           className="w-fit border-b border-primary pb-1 font-bold text-primary hover:border-secondary-strong hover:text-secondary-strong"
         >
-          En attendant, voir nos formules <span aria-hidden="true">→</span>
+          En attendant, découvrir l&apos;offre Sérénité <span aria-hidden="true">→</span>
         </Link>
       </div>
     );

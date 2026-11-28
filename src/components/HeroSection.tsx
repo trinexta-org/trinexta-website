@@ -133,7 +133,7 @@ export function HeroSection() {
               size="lg"
               className="w-full sm:w-auto text-center text-white border-white hover:bg-white/10"
             >
-              <Link href="/serenite#comparatif">Comparer les formules</Link>
+              <Link href="/serenite">Découvrir l&apos;offre Sérénité</Link>
             </Button>
           </div>
 

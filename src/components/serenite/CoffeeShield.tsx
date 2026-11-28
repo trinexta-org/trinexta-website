@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { cn } from "@/lib/utils"
 
-// Tasse dont la vapeur dessine un bouclier : visuel de l'offre Sérénité Essentielle.
+// Tasse dont la vapeur dessine un bouclier : visuel de l'offre Sérénité.
 // Pensé pour un fond sombre (bg-primary, hero vidéo). Décoratif : le texte voisin porte le message.
 // Image détourée (fond transparent) ; seul le halo derrière est animé.
 export function CoffeeShield({ className }: { className?: string }) {
