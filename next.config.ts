@@ -106,6 +106,9 @@ const nextConfig: NextConfig = {
         destination: "/technicien-sous-regie",
         statusCode: 301,
       },
+      // Ancienne page « Infogérance PME » : encore affichée en lien annexe dans Google
+      // et page d'arrivée de l'ancienne campagne Ads (404 depuis la refonte).
+      { source: "/infogerance/:page", destination: "/infogerance", statusCode: 301 },
       // Anciennes URL /nos-offres/<service> encore crawlées par Google (404 en Search Console).
       ...["cybersecurite", "cloud-sauvegarde", "infogerance", "support-informatique", "microsoft-365", "solutions-metier", "serenite", "services-annexes"].map((service) => ({
         source: `/nos-offres/${service}`,
