@@ -7,7 +7,7 @@ import { Section } from "@/components/layout/Section";
 import { SectionFade } from "@/components/ui/SectionFade";
 import { Container } from "@/components/layout/Container";
 import { Heading } from "@/components/ui/Typography";
-import { pushGtmEvent } from "@/lib/gtm";
+import { trackEvent } from "@/lib/mesure";
 import { useInView } from "@/hooks/useInView";
 import { SectionBackground } from "@/components/ui/SectionBackground";
 import { WaveDivider } from "@/components/ui/WaveDivider";
@@ -165,7 +165,7 @@ export function FinalCTA({
               <Link
                 href={ctaHref}
                 onClick={() => {
-                  pushGtmEvent("cta_click", {
+                  trackEvent("cta_click", {
                     cta_name: ctaLabel,
                     cta_url: ctaHref,
                   });

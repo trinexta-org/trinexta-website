@@ -7,7 +7,7 @@ import { Container } from "@/components/layout/Container";
 import { Heading, Text } from "@/components/ui/Typography";
 import { reviews as allReviews, Review } from "@/data/reviews";
 import { AVIS_EXCLUS, GOOGLE_NOTE, formatAuteurAvis } from "@/data/accueil";
-import { pushGtmEvent } from "@/lib/gtm";
+import { trackEvent } from "@/lib/mesure";
 import { SectionBackground } from "@/components/ui/SectionBackground"
 
 
@@ -193,7 +193,7 @@ export function CustomerReviews() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => {
-              pushGtmEvent('cta_click', {
+              trackEvent('cta_click', {
                 cta_name: "Voir tous nos avis sur Google",
                 cta_url: googleReviewsUrl
               });

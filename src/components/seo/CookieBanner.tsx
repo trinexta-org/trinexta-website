@@ -9,16 +9,13 @@ import {
   GA_MEASUREMENT_ID,
 } from "@/data/mesure-audience";
 
+// Seul service soumis à consentement : Google Analytics 4. Google Ads et Google Tag
+// Manager ont été retirés le 29/11/2026 (plus de campagnes Ads, et GTM doublait GA4).
 export function CookieBanner() {
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
-  const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
-  const enhancedConversions =
-    process.env.NEXT_PUBLIC_ADS_ENHANCED_CONVERSIONS === "true";
-
   // Google Analytics : production uniquement, pour ne pas mêler les visites de staging.
   const gaId = isIndexable ? GA_MEASUREMENT_ID : undefined;
 
-  if (process.env.NODE_ENV !== "production" || (!gtmId && !adsId && !gaId)) {
+  if (process.env.NODE_ENV !== "production" || !gaId) {
     return null;
   }
 
@@ -33,21 +30,19 @@ export function CookieBanner() {
           window.tarteaucitronForceExpire = CONSENT_DUREE_JOURS;
 
           // Consent Mode basique : aucune balise Google avant accord ni apres
-          // refus. En mode avance, tarteaucitron appelle le "fallback" des
-          // services gtag et googleads tant que le visiteur n'a pas repondu ou
-          // s'il refuse, et ce fallback charge le tag Google. On le vide des que
-          // les services sont declares ("tac.root_available" part juste avant
-          // le traitement des jobs). Les signaux de consentement (refus par
+          // refus. En mode avance, tarteaucitron appelle le "fallback" du
+          // service gtag tant que le visiteur n'a pas repondu ou s'il refuse,
+          // et ce fallback charge le tag Google. On le vide des que les
+          // services sont declares ("tac.root_available" part juste avant le
+          // traitement des jobs). Les signaux de consentement (refus par
           // defaut, accord apres clic) restent envoyes a Google par
           // googleConsentMode, mais seulement une fois le tag charge, donc
           // apres accord.
           window.addEventListener(
             "tac.root_available",
             () => {
-              const services = window.tarteaucitron?.services;
-              for (const key of ["gtag", "googleads"]) {
-                if (services?.[key]) services[key].fallback = () => {};
-              }
+              const gtag = window.tarteaucitron?.services?.gtag;
+              if (gtag) gtag.fallback = () => {};
             },
             { once: true },
           );
@@ -81,44 +76,18 @@ export function CookieBanner() {
 
           window.tarteaucitron.job = window.tarteaucitron.job || [];
 
-          if (gtmId) {
-            window.tarteaucitron.user.googletagmanagerId = gtmId;
-            window.tarteaucitron.job.push('googletagmanager');
-          }
-
-          if (gaId) {
-            // Service "gtag" de tarteaucitron = Google Analytics (type "analytic") :
-            // chargé seulement après accord, cookies limités à 13 mois, sans signaux
-            // Google ni personnalisation publicitaire.
-            window.tarteaucitron.user.gtagUa = gaId;
-            window.tarteaucitron.user.gtagMore = () => {
-              window.gtag?.("config", gaId, {
-                cookie_expires: GA_COOKIE_EXPIRES,
-                allow_google_signals: false,
-                allow_ad_personalization_signals: false,
-              });
-            };
-            window.tarteaucitron.job.push("gtag");
-          }
-
-          if (adsId) {
-            // Service "googleads" et non "gtag" : dans tarteaucitron, "gtag" est
-            // le service Google Analytics (type "analytic") et n'accorde que
-            // analytics_storage. Seul "googleads" (type "ads") accorde
-            // ad_storage sur l'evenement googleads_allowed, sans lequel aucune
-            // conversion ne serait attribuee sous Consent Mode.
-            window.tarteaucitron.user.googleadsId = adsId;
-
-            if (enhancedConversions) {
-              window.tarteaucitron.user.googleadsMore = () => {
-                window.gtag?.('config', adsId, {
-                  allow_enhanced_conversions: true,
-                });
-              };
-            }
-
-            window.tarteaucitron.job.push('googleads');
-          }
+          // Service "gtag" de tarteaucitron = Google Analytics (type "analytic") :
+          // chargé seulement après accord, cookies limités à 13 mois, sans signaux
+          // Google ni personnalisation publicitaire.
+          window.tarteaucitron.user.gtagUa = gaId;
+          window.tarteaucitron.user.gtagMore = () => {
+            window.gtag?.("config", gaId, {
+              cookie_expires: GA_COOKIE_EXPIRES,
+              allow_google_signals: false,
+              allow_ad_personalization_signals: false,
+            });
+          };
+          window.tarteaucitron.job.push("gtag");
 
           // next/script charge tarteaucitron apres l'evenement window "load".
           // init() attache alors son listener "load" a une cible qui ne se

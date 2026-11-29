@@ -4,7 +4,7 @@ import { CONSENT_COOKIE } from "./mesure-audience"
 
 interface TraceurSite {
   nom: string
-  categorie: "Nécessaire" | "Mesure d'audience" | "Publicité"
+  categorie: "Nécessaire" | "Mesure d'audience"
   emetteur: string
   finalite: string
   duree: string
@@ -46,13 +46,6 @@ const TRACEURS_SITE: TraceurSite[] = [
     categorie: "Mesure d'audience",
     emetteur: "Google Analytics (Google Ireland Ltd)",
     finalite: "Distinguer les visiteurs et mesurer la fréquentation des pages",
-    duree: "13 mois au plus",
-  },
-  {
-    nom: "_gcl_au",
-    categorie: "Publicité",
-    emetteur: "Google Ads (Google Ireland Ltd)",
-    finalite: "Rattacher une demande de contact à l'annonce cliquée (mesure des conversions)",
     duree: "13 mois au plus",
   },
 ]
@@ -99,10 +92,6 @@ export const cookiesData: LegalData = {
               cat: "3.2 Mesure d'audience",
               desc: "Google Analytics nous indique quelles pages sont lues et comment le site est parcouru, pour l'améliorer. Ces cookies ne sont déposés qu'avec votre accord.",
             },
-            {
-              cat: "3.3 Publicité",
-              desc: "Google Ads mesure quelles annonces amènent des demandes de contact. Ces cookies ne sont déposés qu'avec votre accord.",
-            },
           ].map(({ cat, desc }) => (
             <div key={cat}>
               <p className="text-primary font-semibold mb-1">{cat}</p>
@@ -141,30 +130,24 @@ export const cookiesData: LegalData = {
               </tbody>
             </table>
           </div>
-          <p className="text-sm text-primary/70">
-            Lorsqu&apos;il est utilisé, le gestionnaire de balises Google Tag Manager
-            ne se charge lui aussi qu&apos;après votre accord.
-          </p>
         </div>
       ),
     },
     {
-      title: "Article 5 - Mode consentement Google et mesure des conversions",
+      title: "Article 5 - Mode consentement Google",
       content: (
         <div className="space-y-3 text-sm text-primary/70">
           <p>
             Le site applique le mode consentement de Google (Consent Mode v2) dans
-            sa version de base : par défaut, la mesure d&apos;audience et la
-            publicité sont refusées, et aucune balise Google n&apos;est chargée.
+            sa version de base : par défaut, la mesure d&apos;audience est
+            refusée et aucune balise Google n&apos;est chargée.
           </p>
           <p>
             <span className="text-primary font-semibold">Si vous acceptez</span>{" "}
             la mesure d&apos;audience, Google Analytics est chargé ; ses cookies
             sont limités à 13 mois, les signaux Google et la personnalisation
-            publicitaire sont désactivés. Si vous acceptez la publicité, un cookie
-            Google Ads permet de rattacher votre éventuelle demande de contact à
-            l&apos;annonce sur laquelle vous avez cliqué, pour évaluer
-            l&apos;efficacité de nos campagnes.
+            publicitaire sont désactivés. Le site ne diffuse pas de publicité et
+            n&apos;utilise aucun cookie publicitaire.
           </p>
           <p>
             <span className="text-primary font-semibold">Si vous refusez</span>{" "}
@@ -173,15 +156,13 @@ export const cookiesData: LegalData = {
             lit ni ne reçoit aucune information depuis votre terminal.
           </p>
           <p>
-            <span className="text-primary font-semibold">Conversions
-            améliorées</span> : lorsque cette fonctionnalité est activée et que
-            vous avez consenti, l&apos;adresse e-mail et le numéro de téléphone que
-            vous avez saisis dans un formulaire sont transformés dans votre
-            navigateur en une empreinte irréversible (SHA-256) avant transmission
-            à Google. Google ne reçoit jamais ces données en clair.
+            Lorsque vous envoyez un formulaire, Google Analytics reçoit seulement
+            l&apos;information qu&apos;une demande a été envoyée et depuis quel
+            formulaire. Ni votre nom, ni votre adresse e-mail, ni votre numéro
+            de téléphone, ni votre message ne lui sont transmis.
           </p>
           <p>
-            Ces traitements impliquent un transfert de données vers Google LLC
+            Ce traitement implique un transfert de données vers Google LLC
             aux États-Unis, encadré par la décision d&apos;adéquation du 10 juillet
             2023 relative au cadre de protection des données UE - États-Unis
             (Data Privacy Framework).

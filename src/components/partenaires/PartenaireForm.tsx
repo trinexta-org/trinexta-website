@@ -12,7 +12,7 @@ import {
   type PartenaireFormData,
   type PartenaireFormInput,
 } from "@/lib/validations/partenaire"
-import { pushGtmEvent } from "@/lib/gtm"
+import { trackEvent } from "@/lib/mesure"
 
 const fieldClass =
   "h-13 w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/30 aria-[invalid=true]:border-red-600"
@@ -65,7 +65,7 @@ export function PartenaireForm() {
         setErreurServeur(json.error ?? "L'envoi n'a pas abouti.")
         return
       }
-      pushGtmEvent("form_submit", { form_id: "partenaires", source: data.source })
+      trackEvent("form_submit", { form_id: "partenaires", source: data.source })
       setSucces(json.message)
     } catch {
       setErreurServeur("L'envoi n'a pas abouti.")
