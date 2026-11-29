@@ -6,15 +6,14 @@ const sanityProjectId =
   process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? "93ztl6y7";
 
 /**
- * Origines vers lesquelles Google Ads emet les conversions. Verifie
- * empiriquement : sans elles, la CSP bloque les trois canaux d'envoi.
+ * Domaines de Google Analytics 4, d'après la documentation CSP de Google
+ * (developers.google.com/tag-platform/security/guides/csp). GA4 envoie ses
+ * mesures vers des sous-domaines régionaux (ex. region1.google-analytics.com) :
+ * sans les jokers, la CSP rejette ces envois sans erreur visible.
  */
-const GOOGLE_ADS_ORIGINS = [
-  "www.googleadservices.com",
-  "googleads.g.doubleclick.net",
-  "pagead2.googlesyndication.com",
-  "www.google.com",
-] as const;
+const GA4_SCRIPT = "https://*.googletagmanager.com";
+const GA4_CONNECT = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+const GA4_IMG = "https://*.google-analytics.com https://*.googletagmanager.com";
 
 /**
  * Photos de la boutique : servies par l'API de l'espace client (ADR EC-0007), en trois largeurs.
@@ -47,28 +46,13 @@ const nextConfig: NextConfig = {
               "base-uri 'self'",
               "form-action 'self'",
               "object-src 'none'",
-              // Google Ads envoie la conversion sur trois canaux selon le
-              // navigateur : fetch vers googleadservices.com et
-              // www.google.com, et un pixel de repli sur googleadservices.com.
-              // Les trois doivent etre autorises, sinon la conversion est
-              // rejetee par la CSP sans erreur visible cote utilisateur : le
-              // tag se charge, le page_view passe par googletagmanager.com qui
-              // est autorise, et seules les conversions disparaissent.
-              GOOGLE_ADS_ORIGINS.reduce(
-                (directive, origin) => `${directive} ${origin}`,
-                "img-src 'self' cdn.sanity.io data:",
-              ),
-              GOOGLE_ADS_ORIGINS.reduce(
-                (directive, origin) => `${directive} ${origin}`,
-                "script-src 'self' 'unsafe-inline' cdn.jsdelivr.net www.googletagmanager.com leadsynch-api.onrender.com",
-              ),
+              `img-src 'self' cdn.sanity.io data: ${GA4_IMG}`,
+              `script-src 'self' 'unsafe-inline' cdn.jsdelivr.net ${GA4_SCRIPT} leadsynch-api.onrender.com`,
               "style-src 'self' 'unsafe-inline' cdn.jsdelivr.net",
               "font-src 'self'",
-              "frame-src 'self' www.google.com www.googletagmanager.com leadsynch-api.onrender.com",
-              GOOGLE_ADS_ORIGINS.reduce(
-                (directive, origin) => `${directive} ${origin}`,
-                "connect-src 'self' www.google-analytics.com analytics.google.com www.googletagmanager.com leadsynch-api.onrender.com",
-              ),
+              // www.google.com : carte Google Maps de la page contact.
+              "frame-src 'self' www.google.com leadsynch-api.onrender.com",
+              `connect-src 'self' ${GA4_CONNECT} leadsynch-api.onrender.com`,
             ].join("; "),
           },
           {
@@ -122,6 +106,12 @@ const nextConfig: NextConfig = {
         destination: "/technicien-sous-regie",
         statusCode: 301,
       },
+      // Anciennes URL /nos-offres/<service> encore crawlées par Google (404 en Search Console).
+      ...["cybersecurite", "cloud-sauvegarde", "infogerance", "support-informatique", "microsoft-365", "solutions-metier", "serenite", "services-annexes"].map((service) => ({
+        source: `/nos-offres/${service}`,
+        destination: `/${service}`,
+        statusCode: 301 as const,
+      })),
 
       {
         source: "/offre-essentielle",

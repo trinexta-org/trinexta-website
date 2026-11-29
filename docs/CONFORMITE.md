@@ -57,7 +57,6 @@ Source : `src/data/cookies.tsx` et `src/components/seo/CookieBanner.tsx` (tartea
 | `trinexta_boutique_panier` (stockage local) | TRINEXTA | Panier de la boutique : slugs, codes de variante, quantités ; aucune donnée personnelle ni prix | 30 jours sans modification (effacé à la lecture), ou effacement du navigateur | Non (nécessaire au service demandé) | Oui, normal (écrit seulement au premier ajout) |
 | `trinexta_newsletter_seen` (stockage local) | TRINEXTA | Ne pas réafficher la fenêtre newsletter | Jusqu'à effacement | Non (fonctionnel) | Oui, normal |
 | `_ga`, `_ga_*` | Google Analytics 4 | Mesure d'audience | 13 mois au plus | Oui | **Non** depuis #356 (Consent Mode de base) ; contrôle navigateur T11 à faire |
-| `_gcl_au` | Google Ads | Mesure des conversions | 13 mois au plus | Oui | **Non** depuis #356 ; contrôle T11 à faire |
 
 ## 5. Sous-traitants et transferts
 
@@ -66,7 +65,7 @@ Source : `src/data/cookies.tsx` et `src/components/seo/CookieBanner.tsx` (tartea
 | OVH | Hébergement du site et des bases | Toutes | France | Sans objet |
 | Microsoft (Microsoft 365) | Envoi des e-mails | Coordonnées, contenu des demandes | Union européenne (non vérifié) | Sans objet si UE |
 | Sanity | Contenus et images du blog | Aucune donnée de visiteur | Norvège et États-Unis (non vérifié) | Non vérifiée |
-| Google | Mesure d'audience et publicité, avec accord | Identifiants de navigation | Irlande et États-Unis | Data Privacy Framework |
+| Google | Mesure d'audience (GA4), avec accord ; Google Ads et Google Tag Manager retirés le 29/11/2026 | Identifiants de navigation | Irlande et États-Unis | Data Privacy Framework |
 | Anthropic | Analyse IA de la description du simulateur | Texte saisi | États-Unis | Clauses contractuelles types (à confirmer) |
 | Vercel et Render | Hébergement de l'application LeadSynch | Messages du chat, formulaires capturés | États-Unis | Clauses contractuelles types des accords de traitement (à confirmer) |
 | jsDelivr | Diffusion du script du bandeau cookies | Adresse IP | Réseau mondial | Non vérifiée ; auto-hébergement prévu (E5) |
@@ -173,7 +172,7 @@ Code : `src/lib/boutique/api.ts`. Les pages `/boutique` lisent le catalogue dans
 | T8 | Lighthouse mobile | Manuel | Lighthouse 12, 12 pages | Trimestriel | Moyennes staging : perf 94, accessibilité 95,5, bonnes pratiques 95,5 ; accueil 88 en perf (vidéo du hero) | 25/10/2026 |
 | T9 | Accessibilité axe | Manuel | axe-core, 375 et 1280 px | Trimestriel | 0 violation sur 16 pages (local, après #357) ; /blog non testé faute d'accès Sanity en local | 25/10/2026 |
 | T10 | Liens internes | Manuel | crawl de staging | Trimestriel | 0 lien cassé sur environ 70 URL, redirections 301 directes | 25/10/2026 |
-| T11 | Consentement en navigateur | Manuel | navigation privée, onglet Réseau, avant accord puis après refus : aucune requête vers googletagmanager.com, google-analytics.com, googleadservices.com | Trimestriel et à chaque changement de script | **À faire** après mise en production de #359 | |
+| T11 | Consentement en navigateur | Manuel | navigation privée, onglet Réseau, avant accord puis après refus : aucune requête vers googletagmanager.com ni google-analytics.com ; après accord, `region1.google-analytics.com/g/collect` répond sans blocage CSP | Trimestriel et à chaque changement de script | **À faire** après mise en production de #359 | |
 | T12 | Formulaires : piège, limites, JSON strict | Tests + local | `src/lib/security/anti-abus.test.ts` ; serveur local : `text/plain` → 400, piège → 200 sans traitement, 6e requête même IP → 429 | Chaque changement de route | OK | 25/10/2026 |
 | T13 | Parcours réels | Manuel | contact, inscription newsletter avec confirmation, demande de rappel | Trimestriel | **À faire** après mise en production | |
 | T14 | Clavier et menu mobile | Manuel + Playwright | Tab, Échap, 375 px | Trimestriel | OK (Échap ferme, focus rendu au burger, sous-menus repliés hors tabulation) | 25/10/2026 |

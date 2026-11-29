@@ -63,11 +63,6 @@ const TRAITEMENTS: { finalite: string; base: string; duree: string }[] = [
     base: "Consentement",
     duree: "Cookies : 13 mois au plus",
   },
-  {
-    finalite: "Mesure des campagnes publicitaires (Google Ads)",
-    base: "Consentement",
-    duree: "Cookies : 13 mois au plus",
-  },
 ]
 
 /** Sous-traitants intervenant sur les données du site (article 5). */
@@ -75,7 +70,7 @@ const SOUS_TRAITANTS: { nom: string; role: string; pays: string }[] = [
   { nom: "OVH", role: "Hébergement du site et des bases de données", pays: "France" },
   { nom: "Microsoft (Microsoft 365)", role: "Envoi des e-mails et messagerie", pays: "Union européenne" },
   { nom: "Sanity", role: "Contenus et images du blog", pays: "Norvège et États-Unis" },
-  { nom: "Google", role: "Mesure d'audience et publicité, uniquement avec votre accord", pays: "Irlande et États-Unis" },
+  { nom: "Google", role: "Mesure d'audience, uniquement avec votre accord", pays: "Irlande et États-Unis" },
   { nom: "Anthropic", role: "Analyse par intelligence artificielle de la description saisie dans le questionnaire /estimation", pays: "États-Unis" },
   { nom: "Vercel et Render", role: "Hébergement de l'application LeadSynch, notre outil de gestion de la relation client", pays: "États-Unis" },
   { nom: "jsDelivr", role: "Diffusion du script du bandeau cookies", pays: "Réseau mondial de serveurs" },
@@ -161,8 +156,8 @@ export const confidentialiteData: LegalData = {
       title: "Article 4 - Destinataires des données",
       paragraphs: [
         "Les données sont accessibles aux collaborateurs habilités de TRINEXTA et aux sous-traitants listés à l'article 5, chacun pour ce qui le concerne, ainsi qu'aux autorités administratives ou judiciaires lorsque la loi l'impose.",
-        "Les informations saisies dans les formulaires du site et dans le chat sont transmises à LeadSynch, notre outil de gestion de la relation client, pour le suivi de votre demande (voir l'article 17).",
-        "Google reçoit des données uniquement si vous l'acceptez dans le bandeau cookies, pour la mesure d'audience (article 15) et la mesure des campagnes publicitaires (article 16). TRINEXTA ne vend jamais les données personnelles à des tiers.",
+        "Les informations saisies dans les formulaires du site et dans le chat sont transmises à LeadSynch, notre outil de gestion de la relation client, pour le suivi de votre demande (voir l'article 16).",
+        "Google reçoit des données uniquement si vous l'acceptez dans le bandeau cookies, pour la mesure d'audience (article 15). TRINEXTA ne vend jamais les données personnelles à des tiers.",
       ],
     },
     {
@@ -295,16 +290,7 @@ export const confidentialiteData: LegalData = {
       ],
     },
     {
-      title: "Article 16 - Mesure des campagnes publicitaires",
-      paragraphs: [
-        "TRINEXTA diffuse des campagnes publicitaires via Google Ads. Pour savoir quelles annonces génèrent réellement des demandes, un identifiant de clic publicitaire fourni par Google est associé, si vous y avez consenti, à la validation d'un de nos formulaires. Ce traitement repose exclusivement sur votre consentement, recueilli via le bandeau de gestion des cookies, et peut être retiré à tout moment sans affecter la licéité du traitement déjà effectué.",
-        "Tant que vous n'avez pas fait de choix, et si vous refusez, aucune balise Google n'est chargée : aucun cookie publicitaire n'est déposé, aucun identifiant de clic n'est associé à votre demande et aucune information n'est transmise à Google. Ce fonctionnement, appelé mode consentement de base, est décrit dans notre Politique de Cookies.",
-        "Si la fonctionnalité de conversions améliorées est activée, votre adresse email et, le cas échéant, votre numéro de téléphone sont transformés dans votre navigateur en une empreinte irréversible (algorithme SHA-256) avant d'être transmis à Google. Google ne reçoit jamais ces informations en clair et TRINEXTA ne lui transmet ni votre nom, ni votre message, ni le contenu de votre demande. Cette empreinte sert uniquement à rattacher une demande à une annonce lorsqu'un même internaute a utilisé plusieurs appareils. Elle n'est jamais utilisée par TRINEXTA à des fins de profilage individuel.",
-        <span key="ads-optout">Vous pouvez à tout moment modifier vos choix via le bandeau de gestion des cookies, consulter notre <a href="/cookies" className="text-secondary-strong hover:underline transition-colors">Politique de Cookies</a>, ou paramétrer la personnalisation publicitaire directement depuis votre compte Google.</span>,
-      ],
-    },
-    {
-      title: "Article 17 - Formulaires, chat et outil de gestion de la relation client",
+      title: "Article 16 - Formulaires, chat et outil de gestion de la relation client",
       paragraphs: [
         "Les informations saisies dans les formulaires du site (contact, devis, estimation, diagnostic de sécurité, newsletter) et les messages échangés dans le chat sont enregistrés dans LeadSynch, notre outil de gestion de la relation client, pour suivre votre demande et vous recontacter à son sujet. Sont concernés, selon le formulaire : nom, prénom, entreprise, adresse e-mail, numéro de téléphone et message.",
         "L'application LeadSynch est hébergée par Vercel Inc. et Render Services Inc. (États-Unis) ; sa base de données est hébergée sur notre serveur OVH en France. Le transfert hors Union européenne est encadré par les clauses contractuelles types de la Commission européenne prévues par les accords de traitement des données de ces hébergeurs.",
@@ -312,13 +298,13 @@ export const confidentialiteData: LegalData = {
       ],
     },
     {
-      title: "Article 18 - Modification de la politique",
+      title: "Article 17 - Modification de la politique",
       paragraphs: [
         "TRINEXTA peut modifier la présente Politique de Confidentialité à tout moment afin de tenir compte des évolutions légales, réglementaires, techniques ou des nouveaux services proposés. Toute nouvelle version sera publiée sur le site.",
       ],
     },
     {
-      title: "Article 19 - Contact",
+      title: "Article 18 - Contact",
       paragraphs: [
         "Téléphone : 09 78 25 07 46",
         <span key="email"><a href="mailto:contact@trinexta.fr" className="text-secondary-strong hover:underline transition-colors">contact@trinexta.fr</a></span>,

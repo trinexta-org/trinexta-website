@@ -9,6 +9,9 @@ export function JsonLd({ data }: { data: { [key: string]: JsonLdValue } }) {
   )
 }
 
+/** Fiche d'établissement Google (Maps), identifiant CID de la fiche TRINEXTA d'Évry. */
+const FICHE_GOOGLE = "https://www.google.com/maps?cid=5876428121985597266";
+
 export const trinextaOrganization = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -36,6 +39,7 @@ export const trinextaOrganization = {
   },
   "location": { "@id": "https://trinexta.fr/#bureau-evry" },
   "sameAs": [
+    FICHE_GOOGLE,
     "https://www.linkedin.com/company/trinexta",
     "https://www.instagram.com/trinexta/",
     "https://www.tiktok.com/@trinexta",
@@ -63,6 +67,14 @@ export const trinextaLocalBusiness = {
     "addressRegion": "Essonne",
     "addressCountry": "FR"
   },
+  // Coordonnées et lien repris de la fiche Google, pour que Google rattache le site à la fiche.
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 48.632716,
+    "longitude": 2.435814
+  },
+  "hasMap": FICHE_GOOGLE,
+  "sameAs": [FICHE_GOOGLE],
   "areaServed": ["Évry-Courcouronnes", "Essonne", "Île-de-France"],
   "knowsAbout": ["Infogérance", "Support informatique", "Maintenance informatique", "Cybersécurité des postes", "Microsoft 365"],
   "openingHoursSpecification": [

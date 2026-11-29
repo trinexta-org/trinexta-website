@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { pushGtmEvent } from "@/lib/gtm"; 
+import { trackEvent } from "@/lib/mesure"; 
 
 export function CtaAudit() {
   return (
@@ -18,7 +18,7 @@ export function CtaAudit() {
         <Link
           href="/contact"
           onClick={() => {
-            pushGtmEvent('cta_click', {
+            trackEvent('cta_click', {
               cta_name: "Être rappelé",
               cta_url: "/contact"
             });
