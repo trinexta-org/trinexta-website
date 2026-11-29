@@ -15,7 +15,7 @@ import {
   VERIFICATIONS,
   type StatutDiagnostic,
 } from "@/data/diagnostic"
-import { trackLeadConversion } from "@/lib/gtm"
+import { trackLead } from "@/lib/mesure"
 import { cn } from "@/lib/utils"
 
 interface Resultat {
@@ -140,7 +140,7 @@ export function DiagnosticOutil({ entete }: { entete: ReactNode }) {
       })
       const json = await res.json().catch(() => null)
       if (!res.ok) throw new Error(json?.error ?? "L'envoi a échoué. Réessayez.")
-      await trackLeadConversion({ form_id: "diagnostic_securite" }, { email: email.trim() })
+      trackLead({ form_id: "diagnostic_securite" })
       setEnvoi("envoye")
     } catch (err) {
       setErreurRapport(

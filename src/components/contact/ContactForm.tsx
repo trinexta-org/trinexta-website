@@ -22,7 +22,7 @@ import {
 } from "@/data/contact-trinexta";
 import { isOffreSlug, LIBELLES_OFFRES } from "@/data/offres";
 import { dernierJourRdv, formaterDateRdv, formaterSiret, formaterTelephone, premierJourRdv } from "@/lib/contact/rdv";
-import { pushGtmEvent, trackLeadConversion } from "@/lib/gtm";
+import { trackEvent, trackLead } from "@/lib/mesure";
 
 const fieldClass =
   "h-13 w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/30 aria-[invalid=true]:border-red-600";
@@ -172,11 +172,8 @@ export default function ContactForm() {
         setServerError(json.error ?? "L'envoi n'a pas abouti.");
         return;
       }
-      pushGtmEvent("form_submit", { form_id: "contact_principal", besoin: data.besoin, suite: data.suite, offre: data.offre });
-      await trackLeadConversion(
-        { form_id: "contact_principal", besoin: data.besoin, suite: data.suite },
-        { email: data.email, telephone: data.telephone }
-      );
+      trackEvent("form_submit", { form_id: "contact_principal", besoin: data.besoin, suite: data.suite, offre: data.offre });
+      trackLead({ form_id: "contact_principal", besoin: data.besoin, suite: data.suite });
       setServerMessage(json.message);
     } catch {
       setServerError("L'envoi n'a pas abouti.");

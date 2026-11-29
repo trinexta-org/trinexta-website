@@ -5,7 +5,7 @@ import { ChampPiege } from "@/components/shared/ChampPiege";
 import { CHAMP_PIEGE } from "@/data/anti-abus";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { trackLeadConversion } from "@/lib/gtm";
+import { trackLead } from "@/lib/mesure";
 
 interface LeadCaptureProps {
   estimateId: string | null;
@@ -60,10 +60,7 @@ export function LeadCapture({ estimateId }: LeadCaptureProps) {
         throw new Error(json?.error ?? "L'envoi a échoué.");
       }
       const json = await res.json().catch(() => null);
-      await trackLeadConversion(
-        { form_id: "estimation_lead" },
-        { email: email.trim(), telephone: telephone.trim() },
-      );
+      trackLead({ form_id: "estimation_lead" });
       setEmailSent(json?.emailSent !== false);
       setSent(true);
     } catch (err) {
