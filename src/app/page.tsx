@@ -24,6 +24,7 @@ import { FaqSection } from "@/components/shared/FaqSection"
 import { Heading } from "@/components/ui/Typography"
 import { Button } from "@/components/ui/Button"
 import { WaveDivider } from "@/components/ui/WaveDivider"
+import { InterventionMap } from "@/components/InterventionMap"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const title = "Prestataire informatique à Évry pour TPE et PME | TRINEXTA";
@@ -154,6 +155,9 @@ export default function Home() {
       <CustomerReviews />
 
       <WaveDivider from="surface" to="primary" amplitude="low" crossing={3} />
+
+      {/* Zone d'intervention : Évry, l'Essonne et l'Île-de-France, sans page de ville (pas de contenu dupliqué). */}
+      <InterventionMap />
 
       <div className="bg-primary pt-12 pb-24 text-center px-6">
         <Heading as="h2" className="text-white">
