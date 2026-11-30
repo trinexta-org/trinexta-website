@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "./Container";
 import { FooterNewsletter } from "@/components/shared/FooterNewsletter";
 import { SOCIAL_LINKS } from "@/data/social-links";
 import {
   PIED_CONTACT,
+  PIED_LABELS,
   PIED_LEGAL,
   PIED_MARQUES,
   PIED_RESSOURCES,
@@ -104,6 +106,30 @@ export function Footer() {
                       {marque.name} <span aria-hidden="true">↗</span>
                     </span>
                     {marque.desc && <span className="block text-white/60 text-[13px]">{marque.desc}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <span className={`${titre} mt-8`}>Labels</span>
+            <ul className="flex flex-wrap gap-3">
+              {PIED_LABELS.map((label) => (
+                <li key={label.href}>
+                  <a
+                    href={label.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`${label.name} : voir la fiche de TRINEXTA sur francenum.gouv.fr`}
+                    className="block rounded-xl bg-white p-2 ring-1 ring-white/10 hover:ring-secondary transition"
+                  >
+                    <Image
+                      src={label.image}
+                      alt={`TRINEXTA, ${label.name}`}
+                      width={label.largeur}
+                      height={label.hauteur}
+                      sizes="96px"
+                      className="w-24 h-auto"
+                    />
                   </a>
                 </li>
               ))}
