@@ -44,6 +44,17 @@ export const PIED_MARQUES: LienPied[] = [
   { name: "LeadSynch", href: "https://leadsynch.com", desc: "CRM et prospection commerciale" },
 ]
 
+/** Labels officiels affichés dans le pied de page, chacun lié à sa fiche publique. */
+export const PIED_LABELS = [
+  {
+    name: "Activateur France Num",
+    href: "https://www.francenum.gouv.fr/activateurs/trinexta",
+    image: "/images/certifications/activateur-france-num.webp",
+    largeur: 440,
+    hauteur: 401,
+  },
+] as const
+
 export const PIED_LEGAL: LienPied[] = [
   { name: "Mentions légales", href: "/mentions-legales" },
   { name: "CGV", href: "/cgv" },
