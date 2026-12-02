@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { Section } from "@/components/layout/Section"
 import { FilAriane } from "@/components/boutique/FilAriane"
 import { BlocPrix } from "@/components/boutique/BlocPrix"
+import { InfoLivraison } from "@/components/boutique/InfoLivraison"
 import { MosaiqueKit } from "@/components/boutique/MosaiqueKit"
 import { photosKit } from "@/lib/boutique/kits"
 import { Disponibilite } from "@/components/boutique/Disponibilite"
@@ -135,6 +136,7 @@ export default async function KitPage({ params, searchParams }: Props) {
                 <p className="font-bold text-primary">{variante.nom}</p>
                 <Disponibilite valeur={variante.disponibilite} />
                 <BlocPrix prix={variante.prix} taille="fiche" />
+                <InfoLivraison className="mt-2" />
                 {variante.remisePourcent > 0 && (
                   <p className="text-sm text-muted-foreground">
                     Valeur des articles achetés séparément : {euros(variante.valeur.ttc)} TTC. Remise du kit :{" "}

@@ -213,6 +213,7 @@ Code : `src/lib/boutique/api.ts`. Les pages `/boutique` lisent le catalogue dans
 | 25/10/2026 | SEO, accessibilité, charte | PR #357, mise en production par #359 |
 | 25/10/2026 | Forme sociale SASU, ligne particuliers des CGV, création de ce dossier | PR #359 et suivante |
 | 27/10/2026 | CGV Sérénité : période d'essai de 3 mois (résiliation sans préavis, durée minimale d'Essentiel non opposable), rapports trimestriel (Essentiel) et mensuel (Complète). Page /serenite : cas clients réels anonymisés (secteur et taille, aucun nom), situations types présentées comme telles | PR feat/serenite-offre-hormozi |
+| 02/12/2026 | Boutique : frais de livraison annoncés sur la fiche, le panier et les questions fréquentes, lus dans l'API de l'espace client (`GET /livraison`, lecture seule, aucune donnée personnelle) ; texte sans montant si l'API ne répond pas | PR feat/boutique-frais-livraison |
 | 17/11/2026 | CGV : article 23 pour les acheteurs non professionnels de la boutique (rétractation, garanties légales, livraison, réclamations), articles 2 et 14 alignés | PR feat/cgv-particuliers |
 | 16/11/2026 | Boutique : panier dans le navigateur (`trinexta_boutique_panier`, ajouté à la politique cookies), page `/boutique/panier` non indexée, commande transmise à boutique.trinexta.fr | PR feat/boutique-panier |
 | 16/11/2026 | Boutique de matériel (lot 4B) : pages `/boutique` en lecture de l'API de l'espace client, aucune donnée stockée, besoin « Commander du matériel » au formulaire de contact | PR feat/boutique-catalogue |

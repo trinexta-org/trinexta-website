@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Section } from "@/components/layout/Section"
 import { FilAriane } from "@/components/boutique/FilAriane"
 import { ContenuPanier } from "@/components/boutique/ContenuPanier"
+import { InfoLivraison } from "@/components/boutique/InfoLivraison"
 import { PANIER_TEXTES } from "@/data/boutique"
 import { ETAPE_ACCUEIL, ETAPE_BOUTIQUE } from "@/lib/boutique/site"
 
@@ -20,6 +21,7 @@ export default function PanierPage() {
         <FilAriane etapes={[ETAPE_ACCUEIL, ETAPE_BOUTIQUE, { nom: "Panier", url: "/boutique/panier" }]} />
         <h1 className="text-3xl font-black text-primary md:text-4xl">{PANIER_TEXTES.titre}</h1>
         <ContenuPanier />
+        <InfoLivraison />
       </div>
     </Section>
   )
