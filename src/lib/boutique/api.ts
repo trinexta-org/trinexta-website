@@ -4,6 +4,7 @@ import type {
   Kit,
   ReponseCatalogue,
   ReponseKits,
+  ReponseLivraison,
   ReponsePlan,
 } from "./types"
 import { simulation } from "./simulation"
@@ -100,6 +101,10 @@ export function creerClient(options: OptionsClient = {}) {
       if (!slugValide(slug)) return Promise.resolve({ ok: false, raison: "introuvable" })
       if (simuler) return Promise.resolve(simulation.kit(slug))
       return lire<Kit>(`/kits/${encodeURIComponent(slug)}`)
+    },
+    livraison(): Promise<Resultat<ReponseLivraison>> {
+      if (simuler) return Promise.resolve({ ok: true, data: simulation.livraison() })
+      return lire<ReponseLivraison>("/livraison")
     },
     plan(): Promise<Resultat<ReponsePlan>> {
       if (simuler) return Promise.resolve({ ok: true, data: simulation.plan() })

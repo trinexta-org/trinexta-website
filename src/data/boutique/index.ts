@@ -144,7 +144,7 @@ export const CONTENU_CATEGORIES: Record<CodeCategorie, ContenuCategorie> = {
     description:
       "Stations d'accueil USB-C, sacoches, câbles et accessoires pour postes professionnels : prix HT et TTC.",
     intro:
-      "La station d'accueil transforme un portable en poste de bureau complet : un seul câble pour l'écran, le réseau, le clavier et la charge.",
+      "La station d'accueil transforme un portable en poste de bureau complet : un seul câble pour l'écran, le réseau, le clavier et la charge. Ajoutez vos accessoires à votre commande de PC : ils partent dans le même colis, et la livraison est comptée une seule fois, sur le poids total de la commande.",
     questions: [
       {
         question: "Quelle station d'accueil choisir ?",
@@ -263,6 +263,15 @@ export const BOUTIQUE_QUESTIONS = [
       "Dans votre espace client, rubrique Achats : vous y commandez avec vos conditions et votre code d'achat.",
   },
 ] as const
+
+/** Frais de livraison annoncés avant le panier (montants lus dans l'API, voir src/lib/boutique/livraison.ts). */
+export const LIVRAISON_TEXTES = {
+  avecMinimum: (minimumHt: string) =>
+    `Livraison au prix coûtant de notre distributeur, selon le poids total : à partir de ${minimumHt} HT par commande. Un seul envoi pour toute la commande ; le montant exact est affiché avant le paiement.`,
+  sansMinimum:
+    "Livraison au prix coûtant de notre distributeur, selon le poids total, une seule fois par commande ; le montant exact est affiché avant le paiement.",
+  question: "Combien coûte la livraison ?",
+}
 
 export const BOUTIQUE_REPLI = {
   titre: "La boutique est momentanément indisponible",

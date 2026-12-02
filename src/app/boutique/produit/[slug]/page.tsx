@@ -5,6 +5,7 @@ import { Section } from "@/components/layout/Section"
 import { Container } from "@/components/layout/Container"
 import { FilAriane } from "@/components/boutique/FilAriane"
 import { BlocPrix } from "@/components/boutique/BlocPrix"
+import { InfoLivraison } from "@/components/boutique/InfoLivraison"
 import { Disponibilite } from "@/components/boutique/Disponibilite"
 import { Galerie } from "@/components/boutique/Galerie"
 import { ImageProduit } from "@/components/boutique/ImageProduit"
@@ -131,6 +132,7 @@ export default async function ProduitPage({ params }: Props) {
               </div>
               <Disponibilite valeur={a.disponibilite} />
               <BlocPrix prix={a.prix} taille="fiche" />
+              <InfoLivraison className="mt-2" />
               <div className="flex flex-col gap-3 rounded-2xl border border-border bg-white p-5">
                 <BoutonAjouterPanier cible={{ type: "article", slug: a.slug }} />
                 <p className="text-sm leading-relaxed text-muted-foreground">
