@@ -9,9 +9,10 @@ import { Reassurance } from "@/components/boutique/Reassurance"
 import { Questions } from "@/components/boutique/Questions"
 import { Repli } from "@/components/boutique/Repli"
 import { JsonLd } from "@/components/seo/JsonLd"
-import { BOUTIQUE_HERO, BOUTIQUE_QUESTIONS, CATEGORIES_BOUTIQUE, CONTENU_CATEGORIES, KITS_CONTENU } from "@/data/boutique"
+import { BOUTIQUE_HERO, BOUTIQUE_QUESTIONS, LIVRAISON_TEXTES, CATEGORIES_BOUTIQUE, CONTENU_CATEGORIES, KITS_CONTENU } from "@/data/boutique"
 import { boutique } from "@/lib/boutique/api"
 import { kitsAvecPhotos } from "@/lib/boutique/kits"
+import { reponseLivraison } from "@/lib/boutique/livraison"
 import { elementsListe, listeJsonLd } from "@/lib/boutique/seo"
 import { ETAPE_ACCUEIL, ETAPE_BOUTIQUE, SITE_URL } from "@/lib/boutique/site"
 import { BoutiqueBientot } from "@/components/boutique/BoutiqueBientot"
@@ -40,7 +41,10 @@ export const metadata: Metadata = {
 export default async function BoutiquePage() {
   if (!boutiqueVisible) return <BoutiqueBientot />
   const api = boutique()
-  const [catalogue, kits] = await Promise.all([api.catalogue({ tri: "nouveautes", parPage: 8 }), api.kits()])
+  const [catalogue, kits, livraison] = await Promise.all([api.catalogue({ tri: "nouveautes", parPage: 8 }), api.kits(), api.livraison()])
+  const questions = livraison.ok
+    ? [...BOUTIQUE_QUESTIONS, { question: LIVRAISON_TEXTES.question, reponse: reponseLivraison(livraison.data) }]
+    : [...BOUTIQUE_QUESTIONS]
   const kitsVitrine = kits.ok ? await kitsAvecPhotos(api, kits.data.kits.slice(0, 3)) : []
   const etapes = [ETAPE_ACCUEIL, ETAPE_BOUTIQUE]
 
@@ -129,7 +133,7 @@ export default async function BoutiquePage() {
       <Section>
         <div className="flex flex-col gap-12">
           <Reassurance />
-          <Questions titre="Questions fréquentes" questions={BOUTIQUE_QUESTIONS} />
+          <Questions titre="Questions fréquentes" questions={questions} />
         </div>
       </Section>
     </div>

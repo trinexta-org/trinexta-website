@@ -9,6 +9,7 @@ import type {
   Prix,
   ReponseCatalogue,
   ReponseKits,
+  ReponseLivraison,
   ReponsePlan,
 } from "./types"
 
@@ -206,6 +207,17 @@ export const simulation = {
   },
   kit(slug: string): { ok: true; data: Kit } | { ok: false; raison: "introuvable" } {
     return slug === KIT.slug ? { ok: true, data: KIT } : { ok: false, raison: "introuvable" }
+  },
+  livraison(): ReponseLivraison {
+    return {
+      devise: "EUR",
+      mode: "directe",
+      tranches: [
+        { jusquaGrammes: 10_000, prixHtCentimes: 2190 },
+        { jusquaGrammes: 25_000, prixHtCentimes: 3100 },
+        { jusquaGrammes: null, prixHtCentimes: 3500 },
+      ],
+    }
   },
   plan(): ReponsePlan {
     return {

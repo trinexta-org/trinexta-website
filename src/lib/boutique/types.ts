@@ -186,3 +186,10 @@ export interface CriteresCatalogue {
   page?: number
   parPage?: number
 }
+
+/** Frais de livraison directe par tranche de poids, prix coûtant (GET /livraison, contrat docs/api-boutique.md de l'espace client). */
+export interface ReponseLivraison {
+  devise: "EUR"
+  mode: "directe"
+  tranches: { jusquaGrammes: number | null; prixHtCentimes: number }[]
+}
