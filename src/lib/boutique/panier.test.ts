@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest"
 import {
   ajouter,
   changerQuantite,
+  comparerPrix,
+  decoderPrixVus,
   decoderStocke,
   DUREE_PANIER_MS,
   encoderPanier,
@@ -56,7 +58,7 @@ describe("panier de la boutique", () => {
     expect(p).toHaveLength(LIGNES_MAX)
   })
 
-  it("relit le stockage et efface un panier de plus de 30 jours ou illisible", () => {
+  it("relit le stockage et efface un panier de plus de 24 heures ou illisible", () => {
     const brut = encoderStocke([A, K], 1000)
     expect(decoderStocke(brut, 2000)).toEqual([A, K])
     expect(decoderStocke(brut, 1000 + DUREE_PANIER_MS + 1)).toEqual([])
@@ -98,5 +100,23 @@ describe("panier de la boutique", () => {
     expect(totaux([d(A, "ok"), d(K, "ok"), d({ ...A, slug: "x" }, "introuvable")])).toEqual({
       ht: 30000, ttc: 36000, ecoHt: 150, ecoTtc: 180, totalHt: 30150, totalTtc: 36180,
     })
+  })
+
+  it("signale une hausse ou une baisse de prix depuis la dernière visite, puis retient les nouveaux prix", () => {
+    const prix = (ttc: number) => ({ devise: "EUR" as const, tauxTva: 20, ht: ttc, ttc, barreHt: null, barreTtc: null, promotion: null, pourcentage: null, finPromotion: null, operation: null, avantages: [], ecoParticipationHt: 0, ecoParticipationTtc: 0 })
+    const d = (cle: string, ttc: number | null, statut: LigneDetaillee["statut"] = "ok"): LigneDetaillee => ({
+      cle, ligne: A, statut, nom: `Produit ${cle}`, variante: null, href: "", image: null, categorie: "autre", prix: ttc === null ? null : prix(ttc), disponibilite: null,
+    })
+    const r = comparerPrix({ a: 10000, b: 5000, c: 2000 }, [d("a", 9000), d("b", 5500), d("c", 2000), d("n", 100), d("x", null, "introuvable")])
+    expect(r.changements).toEqual([
+      { cle: "a", nom: "Produit a", avant: 10000, apres: 9000 },
+      { cle: "b", nom: "Produit b", avant: 5000, apres: 5500 },
+    ])
+    expect(r.prix).toEqual({ a: 9000, b: 5500, c: 2000, n: 100 })
+    // Prix vus expirés avec le panier (24 heures) ou illisibles : aucun signalement.
+    const brut = JSON.stringify({ v: 1, maj: 1000, prix: { a: 1 } })
+    expect(decoderPrixVus(brut, 1000 + 60_000)).toEqual({ a: 1 })
+    expect(decoderPrixVus(brut, 1000 + DUREE_PANIER_MS + 1)).toEqual({})
+    expect(decoderPrixVus("{", 0)).toEqual({})
   })
 })

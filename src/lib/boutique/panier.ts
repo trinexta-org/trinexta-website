@@ -6,8 +6,13 @@ import type { CodeCategorie, CodeVariante, Disponibilite, Prix } from "./types"
 // Fonctions pures, testées dans panier.test.ts ; l'accès au navigateur est isolé en bas du fichier.
 
 export const CLE_PANIER = "trinexta_boutique_panier"
-/** Un panier oublié s'efface au bout de 30 jours. */
-export const DUREE_PANIER_MS = 30 * 24 * 60 * 60 * 1000
+/**
+ * Un panier sans compte s'efface 24 heures après sa dernière modification (décision de Valoux du 03/12/2026 : aucun
+ * panier gardé plus longtemps sans compte). Le panier d'un client connecté vit dans son compte de la boutique.
+ */
+export const DUREE_PANIER_MS = 24 * 60 * 60 * 1000
+/** Prix TTC vus par le visiteur, par ligne : signale une hausse ou une baisse au retour sur le panier. Aucune donnée personnelle. */
+export const CLE_PRIX_VUS = "trinexta_boutique_prix_vus"
 /** Bornes du contrat `docs/boutique-panier.md` (espace client) : 1 à 500 par ligne, 50 lignes au plus. */
 export const QUANTITE_MAX = 500
 export const LIGNES_MAX = 50
@@ -119,6 +124,39 @@ export function urlCommande(base: string, lignes: LignePanier[]): string {
   return u.toString()
 }
 
+/** Changement de prix d'une ligne depuis la dernière visite du panier. */
+export interface ChangementPrix {
+  cle: string
+  nom: string
+  avant: number
+  apres: number
+}
+
+/** Prix vus (JSON illisible ou expiré : aucun). Même durée que le panier. */
+export function decoderPrixVus(brut: string | null, maintenant: number): Record<string, number> {
+  if (!brut) return {}
+  try {
+    const s = JSON.parse(brut) as { v?: number; maj?: number; prix?: Record<string, unknown> }
+    if (s.v !== 1 || typeof s.maj !== "number" || maintenant - s.maj > DUREE_PANIER_MS || !s.prix || typeof s.prix !== "object") return {}
+    return Object.fromEntries(Object.entries(s.prix).filter((e): e is [string, number] => typeof e[1] === "number" && Number.isFinite(e[1])))
+  } catch {
+    return {}
+  }
+}
+
+/** Compare les prix TTC unitaires affichés à ceux vus la dernière fois ; renvoie les changements et les prix à retenir. */
+export function comparerPrix(vus: Record<string, number>, details: LigneDetaillee[]): { changements: ChangementPrix[]; prix: Record<string, number> } {
+  const changements: ChangementPrix[] = []
+  const prix: Record<string, number> = {}
+  for (const d of details) {
+    if (d.statut !== "ok" || !d.prix) continue
+    prix[d.cle] = d.prix.ttc
+    const avant = vus[d.cle]
+    if (avant !== undefined && avant !== d.prix.ttc) changements.push({ cle: d.cle, nom: d.variante ? `${d.nom} (${d.variante})` : d.nom, avant, apres: d.prix.ttc })
+  }
+  return { changements, prix }
+}
+
 // ── Accès au navigateur ─────────────────────────────────────────────────────────────────────────
 
 export const EVENEMENT_PANIER = "trinexta:panier"
@@ -144,6 +182,23 @@ export function ecrirePanier(lignes: LignePanier[]): void {
     // Stockage indisponible (navigation privée stricte, quota) : le panier n'est pas conservé.
   }
   window.dispatchEvent(new Event(EVENEMENT_PANIER))
+}
+
+export function lirePrixVus(): Record<string, number> {
+  try {
+    return decoderPrixVus(window.localStorage.getItem(CLE_PRIX_VUS), Date.now())
+  } catch {
+    return {}
+  }
+}
+
+export function ecrirePrixVus(prix: Record<string, number>): void {
+  try {
+    if (Object.keys(prix).length === 0) window.localStorage.removeItem(CLE_PRIX_VUS)
+    else window.localStorage.setItem(CLE_PRIX_VUS, JSON.stringify({ v: 1, maj: Date.now(), prix }))
+  } catch {
+    // Stockage indisponible : pas de signalement de prix.
+  }
 }
 
 // ── Affichage du panier ─────────────────────────────────────────────────────────────────────────
