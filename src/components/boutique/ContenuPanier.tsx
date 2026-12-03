@@ -11,11 +11,15 @@ import { euros } from "@/lib/boutique/format"
 import {
   changerQuantite,
   cleLigne,
+  comparerPrix,
+  ecrirePrixVus,
+  lirePrixVus,
   nombreArticles,
   QUANTITE_MAX,
   retirer,
   totaux,
   urlCommande,
+  type ChangementPrix,
   type LigneDetaillee,
 } from "@/lib/boutique/panier"
 
@@ -25,6 +29,7 @@ export function ContenuPanier() {
   const [details, setDetails] = useState<Map<string, LigneDetaillee>>(new Map())
   const [chargement, demarrer] = useTransition()
   const [erreur, setErreur] = useState(false)
+  const [changements, setChangements] = useState<ChangementPrix[]>([])
   // Vrai côté navigateur seulement : le panier n'existe pas au rendu serveur.
   const pret = useSyncExternalStore(
     () => () => {},
@@ -40,6 +45,10 @@ export function ContenuPanier() {
       try {
         const res = await chargerPanier(lignes)
         setDetails(new Map(res.map((d) => [d.cle, d])))
+        // Hausse ou baisse depuis la dernière visite : signalée une fois, puis les nouveaux prix sont retenus.
+        const { changements: c, prix } = comparerPrix(lirePrixVus(), res)
+        if (c.length > 0) setChangements(c)
+        ecrirePrixVus(prix)
         setErreur(false)
       } catch {
         setErreur(true)
@@ -73,6 +82,18 @@ export function ContenuPanier() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+      {changements.length > 0 && (
+        <div role="status" className="rounded-2xl border-2 border-secondary bg-white p-4 lg:col-span-2">
+          <p className="font-bold text-primary">{PANIER_TEXTES.prixChanges}</p>
+          <ul className="mt-2 flex flex-col gap-1 text-sm text-primary">
+            {changements.map((c) => (
+              <li key={c.cle}>
+                {c.nom} : {c.apres < c.avant ? "baisse" : "hausse"} de {euros(c.avant)} à {euros(c.apres)} TTC
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <ul className="flex flex-col divide-y divide-border rounded-2xl border border-border bg-white">
         {lignes.map((l, i) => {
           const v = vues[i]
@@ -169,6 +190,7 @@ export function ContenuPanier() {
           </div>
         </dl>
         <p className="text-xs leading-relaxed text-muted-foreground">{sansPrix ? PANIER_TEXTES.horsLigne : PANIER_TEXTES.indicatif}</p>
+        <p className="text-xs leading-relaxed text-muted-foreground">{PANIER_TEXTES.conservation}</p>
         {bloquantes ? (
           <p className="rounded-xl bg-accent p-3 text-sm font-semibold text-primary">{PANIER_TEXTES.indisponible}</p>
         ) : (
