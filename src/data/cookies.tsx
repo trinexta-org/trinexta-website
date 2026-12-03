@@ -39,7 +39,14 @@ const TRACEURS_SITE: TraceurSite[] = [
     emetteur: "TRINEXTA",
     finalite:
       "Garder le contenu de votre panier de la boutique : références des produits, configurations et quantités, aucune donnée personnelle",
-    duree: "30 jours sans modification du panier, ou jusqu'à effacement des données du navigateur",
+    duree: "24 heures sans modification du panier, ou jusqu'à effacement des données du navigateur",
+  },
+  {
+    nom: "trinexta_boutique_prix_vus (stockage local)",
+    categorie: "Nécessaire",
+    emetteur: "TRINEXTA",
+    finalite: "Vous signaler une hausse ou une baisse de prix d'un produit de votre panier depuis votre dernière visite : prix des produits seulement, aucune donnée personnelle",
+    duree: "24 heures, comme le panier, ou jusqu'à effacement des données du navigateur",
   },
   {
     nom: "_ga, _ga_*",

@@ -18,6 +18,8 @@ export const PANIER_TEXTES = {
   commander: "Passer commande",
   indisponible: "Ce produit n'est plus proposé : retirez-le pour commander.",
   horsLigne: "Les prix ne peuvent pas être affichés pour le moment. Vous pouvez tout de même commander : ils seront calculés à l'étape suivante.",
+  prixChanges: "Des prix ont changé depuis votre dernière visite :",
+  conservation: "Sans compte, votre panier est conservé 24 heures sur cet appareil.",
 }
 
 /** Demande de devis par le formulaire de contact (question sur un produit, besoin particulier). */
