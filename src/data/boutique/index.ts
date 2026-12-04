@@ -220,7 +220,7 @@ export const KITS_CONTENU = {
   titre: "Kits poste de travail",
   seoTitre: "Kits poste de travail pour équiper un collaborateur",
   description:
-    "Kits poste bureautique complets : portable, écran, station d'accueil, clavier, souris et sacoche. Variantes 16 ou 32 Go, un ou deux écrans.",
+    "Kits poste bureautique : portable, écran, station d'accueil, clavier, souris et sacoche, ou PC et écran seuls. Variantes 16 ou 32 Go, un ou deux écrans, et un Pack Entrepreneur avec imprimante.",
   intro:
     "Un nouvel arrivant, un poste à remplacer : le kit réunit tout ce qu'il faut pour un bureau complet, choisi par nos techniciens. Vous choisissez la mémoire et le nombre d'écrans, le reste est prévu.",
 }
@@ -241,6 +241,13 @@ export const AIDE_KIT_PAR_DEFAUT = {
   ],
   ecrans:
     "Deux écrans pour ceux qui comparent, recopient ou contrôlent des données toute la journée : comptabilité, gestion, planification. Un seul pour les autres.",
+}
+
+/** Aide au choix de la formule d'un kit (kit complet ou PC + écran), affichée quand le kit propose les deux. */
+export const AIDE_FORMULE_KIT = {
+  titre: "Kit complet ou PC + écran ?",
+  texte:
+    "Le kit complet équipe un poste de A à Z : clavier, souris, casque, station d'accueil et sacoche compris. PC + écran, c'est l'ordinateur et son ou ses écrans seulement, pour un collaborateur qui a déjà ses accessoires.",
 }
 
 export const BOUTIQUE_QUESTIONS = [

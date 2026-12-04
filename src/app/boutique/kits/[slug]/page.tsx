@@ -12,7 +12,8 @@ import { ImageProduit } from "@/components/boutique/ImageProduit"
 import { Repli } from "@/components/boutique/Repli"
 import { BoutonAjouterPanier } from "@/components/boutique/BoutonAjouterPanier"
 import { JsonLd } from "@/components/seo/JsonLd"
-import { AIDE_KIT_PAR_DEFAUT, KITS_CONTENU, lienCommande } from "@/data/boutique"
+import { AIDE_FORMULE_KIT, AIDE_KIT_PAR_DEFAUT, KITS_CONTENU, lienCommande } from "@/data/boutique"
+import { groupesChoix } from "@/lib/boutique/variantes-kit"
 import { boutique } from "@/lib/boutique/api"
 import { euros, type Params } from "@/lib/boutique/format"
 import { kitJsonLd } from "@/lib/boutique/seo"
@@ -26,7 +27,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const res = await boutique().kit(slug)
   if (!res.ok) return { title: KITS_CONTENU.titre }
   const k = res.data
-  const description = `${k.nom} : ${k.description ?? "poste de travail complet"} À partir de ${euros(k.aPartirDe.ttc)} TTC, variantes 16 ou 32 Go et un ou deux écrans.`
+  const memoires = [...new Set(k.variantes.map((v) => v.memoireGo).filter(Boolean))].sort()
+  const ecrans = [...new Set(k.variantes.map((v) => v.ecrans).filter(Boolean))]
+  const configurations = [
+    memoires.length ? `${memoires.join(" ou ")} Go` : null,
+    ecrans.length > 1 ? "un ou deux écrans" : ecrans.length ? "un écran" : null,
+    k.variantes.some((v) => v.formule === "essentiel") ? "kit complet ou PC + écran" : null,
+  ].filter(Boolean)
+  const description = `${k.nom} : ${k.description ?? "poste de travail complet."} À partir de ${euros(k.aPartirDe.ttc)} TTC${configurations.length ? `, ${configurations.join(", ")}` : ""}.`
   const url = `/boutique/kits/${k.slug}`
   return {
     title: k.nom,
@@ -53,6 +61,10 @@ export default async function KitPage({ params, searchParams }: Props) {
   if (!variante) notFound()
   const aide = k.aide ?? (variante.memoireGo ? AIDE_KIT_PAR_DEFAUT : null)
   const chemin = `/boutique/kits/${k.slug}`
+  const groupes = groupesChoix(k.variantes, variante)
+  const choixMemoire = groupes.some((g) => g.titre === "Mémoire")
+  const choixEcrans = groupes.some((g) => g.titre === "Écrans")
+  const choixFormule = groupes.some((g) => g.titre === "Formule")
 
   return (
     <div>
@@ -77,34 +89,64 @@ export default async function KitPage({ params, searchParams }: Props) {
                 {k.description && <p className="text-lg leading-relaxed text-muted-foreground">{k.description}</p>}
               </div>
 
-              {k.variantes.length > 1 && (
-                <nav aria-label="Choisir la configuration" className="flex flex-col gap-3">
-                  <p className="font-bold text-primary">Configuration</p>
-                  <ul className="grid grid-cols-2 gap-2">
-                    {k.variantes.map((v) => {
-                      const actif = v.code === variante.code
-                      return (
-                        <li key={v.code}>
-                          <Link
-                            href={`${chemin}?variante=${v.code}`}
-                            scroll={false}
-                            rel="nofollow"
-                            aria-current={actif ? "true" : undefined}
-                            className={cn(
-                              "flex flex-col rounded-xl border-2 px-4 py-3 transition-colors",
-                              actif ? "border-primary bg-primary text-white" : "border-border bg-white text-primary hover:border-primary",
-                            )}
-                          >
-                            <span className="font-bold">{v.libelle}</span>
-                            <span className={cn("text-sm", actif ? "text-white/70" : "text-muted-foreground")}>
-                              {euros(v.prix.ttc)} TTC
-                            </span>
-                          </Link>
-                        </li>
-                      )
-                    })}
-                  </ul>
+              {groupes.length > 0 ? (
+                <nav aria-label="Choisir la configuration" className="flex flex-col gap-4">
+                  {groupes.map((g) => (
+                    <div key={g.titre} className="flex flex-col gap-2">
+                      <p className="font-bold text-primary">{g.titre}</p>
+                      <ul className="flex flex-wrap gap-2">
+                        {g.options.map((o) => {
+                          const classe = "flex rounded-xl border-2 px-4 py-2.5 font-bold transition-colors"
+                          return (
+                            <li key={o.libelle}>
+                              {o.actif ? (
+                                <span aria-current="true" className={cn(classe, "border-primary bg-primary text-white")}>
+                                  {o.libelle}
+                                </span>
+                              ) : o.code ? (
+                                <Link href={`${chemin}?variante=${o.code}`} scroll={false} rel="nofollow" className={cn(classe, "border-border bg-white text-primary hover:border-primary")}>
+                                  {o.libelle}
+                                </Link>
+                              ) : (
+                                <span title="Configuration non proposée" className={cn(classe, "border-border bg-white text-muted-foreground")}>
+                                  {o.libelle}
+                                </span>
+                              )}
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
+                  ))}
                 </nav>
+              ) : (
+                k.variantes.length > 1 && (
+                  <nav aria-label="Choisir la configuration" className="flex flex-col gap-3">
+                    <p className="font-bold text-primary">Configuration</p>
+                    <ul className="grid grid-cols-2 gap-2">
+                      {k.variantes.map((v) => {
+                        const actif = v.code === variante.code
+                        return (
+                          <li key={v.code}>
+                            <Link
+                              href={`${chemin}?variante=${v.code}`}
+                              scroll={false}
+                              rel="nofollow"
+                              aria-current={actif ? "true" : undefined}
+                              className={cn(
+                                "flex flex-col rounded-xl border-2 px-4 py-3 transition-colors",
+                                actif ? "border-primary bg-primary text-white" : "border-border bg-white text-primary hover:border-primary",
+                              )}
+                            >
+                              <span className="font-bold">{v.libelle}</span>
+                              <span className={cn("text-sm", actif ? "text-white/70" : "text-muted-foreground")}>{euros(v.prix.ttc)} TTC</span>
+                            </Link>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </nav>
+                )
               )}
 
               <div className="flex flex-col gap-3">
@@ -160,16 +202,23 @@ export default async function KitPage({ params, searchParams }: Props) {
                 </p>
               </div>
 
-              {aide && (
+              {aide && (choixFormule || choixMemoire || choixEcrans) && (
                 <div className="flex flex-col gap-4 rounded-2xl bg-accent p-6">
-                  <h2 className="text-xl font-black text-primary">16 ou 32 Go, un ou deux écrans ?</h2>
-                  {aide.memoire.map((m) => (
-                    <div key={m.titre} className="flex flex-col gap-1">
-                      <h3 className="font-bold text-primary">{m.titre}</h3>
-                      <p className="text-sm leading-relaxed text-muted-foreground">{m.texte}</p>
+                  <h2 className="text-xl font-black text-primary">Quelle configuration choisir ?</h2>
+                  {choixFormule && (
+                    <div className="flex flex-col gap-1">
+                      <h3 className="font-bold text-primary">{AIDE_FORMULE_KIT.titre}</h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{AIDE_FORMULE_KIT.texte}</p>
                     </div>
-                  ))}
-                  {aide.ecrans && <p className="text-sm leading-relaxed text-muted-foreground">{aide.ecrans}</p>}
+                  )}
+                  {choixMemoire &&
+                    aide.memoire.map((m) => (
+                      <div key={m.titre} className="flex flex-col gap-1">
+                        <h3 className="font-bold text-primary">{m.titre}</h3>
+                        <p className="text-sm leading-relaxed text-muted-foreground">{m.texte}</p>
+                      </div>
+                    ))}
+                  {choixEcrans && aide.ecrans && <p className="text-sm leading-relaxed text-muted-foreground">{aide.ecrans}</p>}
                 </div>
               )}
             </div>

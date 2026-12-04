@@ -123,13 +123,28 @@ export interface ReponseCatalogue {
   facettes: Facettes
 }
 
-export type CodeVariante = "16go-1ecran" | "16go-2ecrans" | "32go-1ecran" | "32go-2ecrans" | "unique"
+/** Kit complet (« 16go-1ecran ») ou formule PC + écran sans accessoire (« 16go-1ecran-essentiel »), ou kit seul. */
+export type CodeVariante =
+  | "16go-1ecran"
+  | "16go-2ecrans"
+  | "32go-1ecran"
+  | "32go-2ecrans"
+  | "16go-1ecran-essentiel"
+  | "16go-2ecrans-essentiel"
+  | "32go-1ecran-essentiel"
+  | "32go-2ecrans-essentiel"
+  | "unique"
+
+/** Formule d'une variante : kit complet (poste, écrans, accessoires) ou PC et écrans seuls. null = kit seul. */
+export type FormuleKit = "complet" | "essentiel"
 
 export interface VarianteKit {
   code: CodeVariante
   libelle: string
   memoireGo: number | null
   ecrans: number | null
+  /** Absent dans les réponses antérieures au 04/12/2026 : lu « complet ». */
+  formule?: FormuleKit | null
   nom: string
   prix: Prix
   valeur: { ht: number; ttc: number }
