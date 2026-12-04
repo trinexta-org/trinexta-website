@@ -17,7 +17,17 @@ export const CLE_PRIX_VUS = "trinexta_boutique_prix_vus"
 export const QUANTITE_MAX = 500
 export const LIGNES_MAX = 50
 
-export const VARIANTES: readonly CodeVariante[] = ["16go-1ecran", "16go-2ecrans", "32go-1ecran", "32go-2ecrans", "unique"]
+export const VARIANTES: readonly CodeVariante[] = [
+  "16go-1ecran",
+  "16go-2ecrans",
+  "32go-1ecran",
+  "32go-2ecrans",
+  "16go-1ecran-essentiel",
+  "16go-2ecrans-essentiel",
+  "32go-1ecran-essentiel",
+  "32go-2ecrans-essentiel",
+  "unique",
+]
 
 export type LignePanier =
   | { type: "article"; slug: string; quantite: number }
