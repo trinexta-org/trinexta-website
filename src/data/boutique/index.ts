@@ -279,6 +279,8 @@ export const LIVRAISON_TEXTES = {
     `Livraison au prix coûtant de notre distributeur, selon le poids total : à partir de ${minimumHt} HT par commande. Un seul envoi pour toute la commande ; le montant exact est affiché avant le paiement.`,
   sansMinimum:
     "Livraison au prix coûtant de notre distributeur, selon le poids total, une seule fois par commande ; le montant exact est affiché avant le paiement.",
+  avecSeuil: (c: { minimumCommande: string; seuil: string; sousSeuil: string; auSeuil: string }) =>
+    `Livraison selon le poids total, une seule fois par commande : à partir de ${c.sousSeuil} HT, et ${c.auSeuil} HT dès ${c.seuil} HT d'achat, car nous prenons en charge le supplément de livraison directe. Minimum de commande : ${c.minimumCommande} HT. Le montant exact est affiché avant le paiement.`,
   question: "Combien coûte la livraison ?",
 }
 

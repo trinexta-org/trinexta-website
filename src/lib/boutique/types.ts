@@ -206,5 +206,9 @@ export interface CriteresCatalogue {
 export interface ReponseLivraison {
   devise: "EUR"
   mode: "directe"
-  tranches: { jusquaGrammes: number | null; prixHtCentimes: number }[]
+  /** prixHtCentimes : sous le seuil (barème + supplément) ; prixAuSeuilHtCentimes : à partir du seuil (supplément pris en charge). */
+  tranches: { jusquaGrammes: number | null; prixHtCentimes: number; prixAuSeuilHtCentimes?: number }[]
+  /** Minimum de commande et seuil de livraison, en total des produits HT (absents d'une API antérieure au 06/12/2026). */
+  commandeMinimumHtCentimes?: number
+  seuilLivraisonHtCentimes?: number
 }
