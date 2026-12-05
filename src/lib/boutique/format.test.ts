@@ -43,10 +43,10 @@ describe("dernierJourPromotion", () => {
 })
 
 describe("étiquette de réduction", () => {
-  const prix = (o: Partial<Parameters<typeof etiquetteReduction>[0]>) => ({ barreTtc: 172908, ttc: 160908, pourcentage: 6, typeReduction: null, ...o })
-  it("remise en euros : l'économie TTC, sans centimes quand elle est ronde", () => {
-    expect(etiquetteReduction(prix({ typeReduction: "montant" }))).toBe("-120 €")
-    expect(etiquetteReduction(prix({ typeReduction: "montant", ttc: 160958 }))).toMatch(/^-119,50\s€$/)
+  const prix = (o: Partial<Parameters<typeof etiquetteReduction>[0]>) => ({ barreHt: 144090, ht: 134090, barreTtc: 172908, pourcentage: 6, typeReduction: null, ...o })
+  it("remise en euros : l'économie hors taxes, telle que saisie (100 € → « -100 € HT »)", () => {
+    expect(etiquetteReduction(prix({ typeReduction: "montant" }))).toBe("-100 € HT")
+    expect(etiquetteReduction(prix({ typeReduction: "montant", ht: 134140 }))).toMatch(/^-99,50\s€ HT$/)
   })
   it("remise en pourcentage, ou API sans le champ : le pourcentage", () => {
     expect(etiquetteReduction(prix({ typeReduction: "pourcentage" }))).toBe("-6 %")
