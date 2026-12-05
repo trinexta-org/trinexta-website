@@ -53,6 +53,11 @@ export interface Prix {
   finPromotion: string | null
   /** Nom de l'opération commerciale (badge), null pour une promotion seule. */
   operation: string | null
+  /**
+   * Nature de la remise choisie par l'équipe : « montant » s'affiche en euros (économie TTC), « pourcentage » en %.
+   * Facultatif : absent d'une ancienne réponse de l'API, on garde le pourcentage.
+   */
+  typeReduction?: "montant" | "pourcentage" | null
   avantages: Avantage[]
   ecoParticipationHt: number
   ecoParticipationTtc: number
