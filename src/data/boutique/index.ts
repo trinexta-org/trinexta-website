@@ -4,8 +4,12 @@ import type { CodeCategorie, CodeVariante } from "@/lib/boutique/types"
 // viennent de l'API de l'espace client ; ce fichier ne porte que les textes du site.
 // Règles : TONE.md, aucun délai ni prix inventé, aucune promesse (« garanti », « 24h/24 »...).
 
-/** Commande et paiement : servis par l'espace client sur un hôte dédié (lot 4C). Le panier y est transmis. */
-export const BOUTIQUE_COMMANDE_URL = "https://boutique.trinexta.fr/commande"
+/**
+ * Commande et paiement : servis par l'espace client sur un hôte dédié (lot 4C). Le panier y est transmis.
+ * Réglable par environnement : staging.trinexta.fr ne doit pas envoyer ses paniers de test vers la commande de
+ * production. Lu au build (composant client), référence littérale obligatoire pour que Next.js l'injecte.
+ */
+export const BOUTIQUE_COMMANDE_URL = process.env.NEXT_PUBLIC_BOUTIQUE_COMMANDE_URL?.trim() || "https://boutique.trinexta.fr/commande"
 
 export const MENTION_PROFESSIONNELS = "Boutique réservée aux professionnels"
 
