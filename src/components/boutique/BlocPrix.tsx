@@ -1,5 +1,5 @@
 import { Truck, Wrench } from "lucide-react"
-import { dernierJourPromotion, euros } from "@/lib/boutique/format"
+import { dernierJourPromotion, etiquetteReduction, euros } from "@/lib/boutique/format"
 import type { Avantage, Prix } from "@/lib/boutique/types"
 import { cn } from "@/lib/utils"
 
@@ -19,8 +19,8 @@ export function BlocPrix({ prix, taille = "carte" }: { prix: Prix; taille?: "car
       {barre !== null && (
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {badge && <span className="rounded-full bg-secondary-strong px-2.5 py-0.5 text-xs font-bold text-white">{badge}</span>}
-          {prix.pourcentage !== null && prix.pourcentage > 0 && (
-            <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-black text-white">-{prix.pourcentage} %</span>
+          {etiquetteReduction(prix) && (
+            <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-black text-white">{etiquetteReduction(prix)}</span>
           )}
           <span className="text-muted-foreground">
             Au lieu de <s>{euros(barre)}</s> TTC
@@ -62,3 +62,4 @@ function libelleAvantage(a: Avantage, fiche: boolean): string {
       : "Livraison offerte"
   return fiche ? `${base}, ${a.nom}` : base
 }
+

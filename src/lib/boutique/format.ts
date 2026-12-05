@@ -1,3 +1,4 @@
+import type { Prix } from "./types"
 import { CHEMIN_IMAGES } from "./constantes"
 import { estCodeCategorie, TRIS, type CodeCategorie, type CriteresCatalogue, type Tri } from "./types"
 
@@ -110,4 +111,19 @@ export function lienListe(
 
 export function codeCategorie(v: string): CodeCategorie | null {
   return estCodeCategorie(v) ? v : null
+}
+
+/**
+ * Réduction affichée comme l'équipe l'a choisie : une remise en euros montre l'économie TTC (« -120 € »), une remise en
+ * pourcentage le pourcentage (« -10 % »). L'économie est l'écart entre le prix barré et le prix, tous deux fournis par l'API.
+ */
+export function etiquetteReduction(prix: Pick<Prix, "barreTtc" | "ttc" | "pourcentage" | "typeReduction">): string | null {
+  if (prix.barreTtc === null) return null
+  if (prix.typeReduction === "montant") {
+    const economie = prix.barreTtc - prix.ttc
+    if (economie <= 0) return null
+    // Montant rond (le cas d'une remise de 100 € HT, soit 120 € TTC) : sans centimes, plus lisible.
+    return economie % 100 === 0 ? `-${(economie / 100).toLocaleString("fr-FR")} €` : `-${euros(economie)}`
+  }
+  return prix.pourcentage !== null && prix.pourcentage > 0 ? `-${prix.pourcentage} %` : null
 }

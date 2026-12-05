@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { canonicalListe, dernierJourPromotion, euros, lienListe, lireCriteres, montantSchema, urlImage } from "./format"
+import { canonicalListe, dernierJourPromotion, etiquetteReduction, euros, lienListe, lireCriteres, montantSchema, urlImage } from "./format"
 
 describe("format de la boutique", () => {
   it("affiche les centimes en euros, sans recalcul", () => {
@@ -39,5 +39,20 @@ describe("dernierJourPromotion", () => {
     expect(dernierJourPromotion("2026-07-31T22:00:00.000Z")).toBe("31 juillet")
     expect(dernierJourPromotion(null)).toBeNull()
     expect(dernierJourPromotion("pas une date")).toBeNull()
+  })
+})
+
+describe("étiquette de réduction", () => {
+  const prix = (o: Partial<Parameters<typeof etiquetteReduction>[0]>) => ({ barreTtc: 172908, ttc: 160908, pourcentage: 6, typeReduction: null, ...o })
+  it("remise en euros : l'économie TTC, sans centimes quand elle est ronde", () => {
+    expect(etiquetteReduction(prix({ typeReduction: "montant" }))).toBe("-120 €")
+    expect(etiquetteReduction(prix({ typeReduction: "montant", ttc: 160958 }))).toMatch(/^-119,50\s€$/)
+  })
+  it("remise en pourcentage, ou API sans le champ : le pourcentage", () => {
+    expect(etiquetteReduction(prix({ typeReduction: "pourcentage" }))).toBe("-6 %")
+    expect(etiquetteReduction(prix({}))).toBe("-6 %")
+  })
+  it("sans prix barré : rien", () => {
+    expect(etiquetteReduction(prix({ barreTtc: null, typeReduction: "montant" }))).toBeNull()
   })
 })
