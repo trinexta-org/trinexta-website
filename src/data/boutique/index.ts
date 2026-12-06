@@ -1,4 +1,4 @@
-import type { CodeCategorie, CodeVariante } from "@/lib/boutique/types"
+import type { CodeCategorie, CodeNiveau, CodeVariante } from "@/lib/boutique/types"
 
 // Contenus de la boutique de matériel professionnel (lot 4B). Les produits, prix et disponibilités
 // viennent de l'API de l'espace client ; ce fichier ne porte que les textes du site.
@@ -310,6 +310,40 @@ export const DISPONIBILITE_LIBELLE: Record<"en stock" | "sur commande", string> 
 }
 
 /** Tranches de prix proposées en filtre, en euros HT (le paramètre d'URL est en euros). */
+/**
+ * Comparatif des niveaux de gamme (ordinateurs portables et postes fixes). Les libellés et l'usage conseillé de chaque
+ * article viennent de l'API (espace client, src/lib/niveaux-gamme.ts) ; ici, les repères du comparatif, mêmes règles.
+ */
+export const COMPARATIF_NIVEAUX = {
+  titre: "Choisir le bon niveau",
+  intro:
+    "Chaque ordinateur porte un niveau, calculé à partir de son processeur, de sa mémoire et de sa gamme, jamais de son prix. Du poste bureautique à la configuration la plus puissante, vous choisissez en connaissant l'usage prévu.",
+  niveaux: [
+    {
+      code: "essentiel",
+      libelle: "Essentiel",
+      pourQui: "Bureautique, messagerie, visioconférence et applications web.",
+      repere: "Processeur de classe 3 ou 5 (Core 5, Core Ultra 5, Ryzen 5), 8 à 16 Go de mémoire.",
+    },
+    {
+      code: "performance",
+      libelle: "Performance",
+      pourQui: "Multitâche, gros fichiers, logiciels métier et déplacements fréquents.",
+      repere: "Processeur de classe 7 (Core 7, Core Ultra 7, Ryzen 7) ou 24 Go de mémoire et plus.",
+    },
+    {
+      code: "premium",
+      libelle: "Premium",
+      pourQui: "Direction, création, 3D et CAO, données lourdes, intelligence artificielle sur le poste.",
+      repere: "32 Go de mémoire et plus, processeur de classe 9, station de travail ou gamme haut de gamme du fabricant.",
+    },
+  ] as const satisfies readonly { code: CodeNiveau; libelle: string; pourQui: string; repere: string }[],
+  conseil: "Un doute sur le niveau qu'il vous faut ? Nous vous conseillons gratuitement selon vos logiciels et vos usages.",
+}
+
+/** Catégories qui affichent le comparatif des niveaux. */
+export const CATEGORIES_NIVEAU: readonly CodeCategorie[] = ["portable", "poste"]
+
 export const TRANCHES_PRIX: { libelle: string; min?: number; max?: number }[] = [
   { libelle: "Moins de 100 € HT", max: 100 },
   { libelle: "100 à 500 € HT", min: 100, max: 500 },
