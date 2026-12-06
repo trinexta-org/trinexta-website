@@ -114,16 +114,17 @@ export function codeCategorie(v: string): CodeCategorie | null {
 }
 
 /**
- * Réduction affichée comme l'équipe l'a choisie : une remise en euros montre l'économie TTC (« -120 € »), une remise en
- * pourcentage le pourcentage (« -10 % »). L'économie est l'écart entre le prix barré et le prix, tous deux fournis par l'API.
+ * Réduction affichée comme l'équipe l'a choisie : une remise en euros montre l'économie HORS TAXES, telle que saisie dans
+ * l'espace client (« -100 € HT » pour une remise de 100 €) ; une remise en pourcentage le pourcentage (« -10 % »).
+ * L'économie est l'écart entre le prix barré et le prix HT, tous deux fournis par l'API.
  */
-export function etiquetteReduction(prix: Pick<Prix, "barreTtc" | "ttc" | "pourcentage" | "typeReduction">): string | null {
+export function etiquetteReduction(prix: Pick<Prix, "barreHt" | "ht" | "barreTtc" | "pourcentage" | "typeReduction">): string | null {
   if (prix.barreTtc === null) return null
-  if (prix.typeReduction === "montant") {
-    const economie = prix.barreTtc - prix.ttc
+  if (prix.typeReduction === "montant" && prix.barreHt !== null) {
+    const economie = prix.barreHt - prix.ht
     if (economie <= 0) return null
-    // Montant rond (le cas d'une remise de 100 € HT, soit 120 € TTC) : sans centimes, plus lisible.
-    return economie % 100 === 0 ? `-${(economie / 100).toLocaleString("fr-FR")} €` : `-${euros(economie)}`
+    // Montant rond (une remise de 100 €) : sans centimes, plus lisible.
+    return economie % 100 === 0 ? `-${(economie / 100).toLocaleString("fr-FR")} € HT` : `-${euros(economie)} HT`
   }
   return prix.pourcentage !== null && prix.pourcentage > 0 ? `-${prix.pourcentage} %` : null
 }
