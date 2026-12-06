@@ -70,6 +70,32 @@ export function Filtres({
         </div>
       )}
 
+      {facettes.niveaux && facettes.niveaux.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-strong">Niveau de gamme</h2>
+          <ul className="flex flex-col gap-1">
+            <li>
+              <Link href={lienListe(chemin, criteres, { niveau: null })} className={pastille(!criteres.niveau)} rel="nofollow">
+                <span>Tous les niveaux</span>
+              </Link>
+            </li>
+            {facettes.niveaux.map((n) => (
+              <li key={n.code}>
+                <Link
+                  href={lienListe(chemin, criteres, { niveau: n.code })}
+                  className={pastille(criteres.niveau === n.code)}
+                  aria-current={criteres.niveau === n.code ? "true" : undefined}
+                  rel="nofollow"
+                >
+                  <span>{n.libelle}</span>
+                  <span className={criteres.niveau === n.code ? "text-white/70" : "text-muted-foreground"}>{n.nombre}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <div className="flex flex-col gap-2">
         <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-strong">Prix</h2>
         <ul className="flex flex-col gap-1">

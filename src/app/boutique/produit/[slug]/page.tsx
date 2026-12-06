@@ -13,6 +13,7 @@ import { CarteArticle } from "@/components/boutique/CarteArticle"
 import { Repli } from "@/components/boutique/Repli"
 import { BoutonAjouterPanier } from "@/components/boutique/BoutonAjouterPanier"
 import { JsonLd } from "@/components/seo/JsonLd"
+import { BadgeNiveau } from "@/components/boutique/BadgeNiveau"
 import { CONTENU_CATEGORIES, COTATION_TEXTES, lienCommande } from "@/data/boutique"
 import { CATEGORIES_POSTE } from "@/lib/boutique/cotation"
 import { boutique } from "@/lib/boutique/api"
@@ -109,12 +110,22 @@ export default async function ProduitPage({ params }: Props) {
             )}
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-3">
+                {a.niveau && <BadgeNiveau niveau={a.niveau} />}
                 {a.marque && (
                   <p className="text-sm font-bold uppercase tracking-[0.14em] text-secondary-strong">{a.marque.libelle}</p>
                 )}
                 <h1 className="text-3xl font-black leading-tight text-primary md:text-4xl">{a.nom}</h1>
                 {a.designation && a.designation !== a.nom && (
                   <p className="text-base leading-relaxed text-muted-foreground">{a.designation}</p>
+                )}
+                {a.niveau && (
+                  <p className="text-base leading-relaxed text-primary">
+                    <span className="font-bold">Pour qui : </span>
+                    {a.niveau.pourQui}{" "}
+                    <Link href={`/boutique/${a.categorie.code}#comparatif-niveaux`} className="font-semibold text-secondary-strong underline underline-offset-4">
+                      Comparer les niveaux
+                    </Link>
+                  </p>
                 )}
                 <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
                   {a.referenceFabricant && (

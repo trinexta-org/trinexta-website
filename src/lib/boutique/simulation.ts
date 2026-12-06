@@ -6,12 +6,14 @@ import type {
   Facettes,
   Kit,
   KitResume,
+  Niveau,
   Prix,
   ReponseCatalogue,
   ReponseKits,
   ReponseLivraison,
   ReponsePlan,
 } from "./types"
+import { CODES_NIVEAU } from "./types"
 
 // Réponses simulées, construites sur les exemples du contrat (`docs/api-boutique.md`), pour développer et
 // recetter les pages tant que l'API n'est pas déployée. Utilisées seulement si `BOUTIQUE_SIMULATION=1`
@@ -73,12 +75,22 @@ function marque(libelle: string | null) {
   return libelle ? { code: libelle.toLowerCase(), libelle } : null
 }
 
+/** Niveaux fictifs des ordinateurs de démonstration (mêmes libellés que l'API). */
+const NIVEAUX_DEMO: Record<string, Niveau> = {
+  "lenovo-portable-demo-14-a1": { code: "essentiel", libelle: "Essentiel", pourQui: "Bureautique, messagerie, visioconférence et applications web." },
+  "dell-portable-demo-15-b2": { code: "essentiel", libelle: "Essentiel", pourQui: "Bureautique, messagerie, visioconférence et applications web." },
+  "hp-portable-demo-14-c3": { code: "performance", libelle: "Performance", pourQui: "Multitâche, gros fichiers, logiciels métier et déplacements fréquents." },
+  "asus-portable-demo-16-d4": { code: "premium", libelle: "Premium", pourQui: "Direction, création, 3D et CAO, données lourdes, intelligence artificielle sur le poste." },
+  "dell-fixe-demo-e5": { code: "essentiel", libelle: "Essentiel", pourQui: "Bureautique, messagerie, visioconférence et applications web." },
+}
+
 const RESUMES: ArticleResume[] = BRUTS.map(([slug, nom, m, categorie, p, stock]) => ({
   slug,
   nom,
   designation: `${nom} : désignation technique fictive du fournisseur`,
   marque: marque(m),
   categorie: { code: categorie, libelle: CAT[categorie] },
+  niveau: NIVEAUX_DEMO[slug] ?? null,
   prix: p,
   disponibilite: stock ? "en stock" : "sur commande",
   image: null,
@@ -87,7 +99,7 @@ const RESUMES: ArticleResume[] = BRUTS.map(([slug, nom, m, categorie, p, stock])
 
 const SANS_ACCENTS = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
 
-function facettes(articles: ArticleResume[]): Facettes {
+function facettes(articles: ArticleResume[], categorie?: CodeCategorie): Facettes {
   const cats = new Map<CodeCategorie, number>()
   const marques = new Map<string, { libelle: string; nombre: number }>()
   for (const a of articles) {
@@ -103,6 +115,10 @@ function facettes(articles: ArticleResume[]): Facettes {
   return {
     categories: [...cats].map(([code, nombre]) => ({ code, libelle: CAT[code], nombre })),
     marques: [...marques].map(([code, m]) => ({ code, libelle: m.libelle, nombre: m.nombre })),
+    niveaux: CODES_NIVEAU.map((code) => {
+      const liste = articles.filter((a) => (!categorie || a.categorie.code === categorie) && a.niveau?.code === code)
+      return { code, libelle: liste[0]?.niveau?.libelle ?? "", nombre: liste.length }
+    }).filter((n) => n.nombre > 0),
     prix: articles.length
       ? { minHt: Math.min(...hts), maxHt: Math.max(...hts), minTtc: Math.min(...ttcs), maxTtc: Math.max(...ttcs) }
       : null,
@@ -119,6 +135,7 @@ function catalogue(c: CriteresCatalogue): ReponseCatalogue {
     (a) =>
       (!c.categorie || a.categorie.code === c.categorie) &&
       (!c.marque || a.marque?.code === c.marque) &&
+      (!c.niveau || a.niveau?.code === c.niveau) &&
       (c.prixMin === undefined || a.prix.ht >= c.prixMin) &&
       (c.prixMax === undefined || a.prix.ht <= c.prixMax),
   )
@@ -129,7 +146,7 @@ function catalogue(c: CriteresCatalogue): ReponseCatalogue {
   return {
     articles: liste.slice((page - 1) * parPage, page * parPage),
     pagination: { page, parPage, total: liste.length, pages: Math.max(1, Math.ceil(liste.length / parPage)) },
-    facettes: facettes(parTexte),
+    facettes: facettes(parTexte, c.categorie),
   }
 }
 

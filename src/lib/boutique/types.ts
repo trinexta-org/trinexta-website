@@ -79,6 +79,20 @@ export interface Marque {
   libelle: string
 }
 
+/** Niveau de gamme d'un ordinateur (espace client, src/lib/niveaux-gamme.ts) : calculé ou choisi par l'équipe. */
+export const CODES_NIVEAU = ["essentiel", "performance", "premium"] as const
+export type CodeNiveau = (typeof CODES_NIVEAU)[number]
+export interface Niveau {
+  code: CodeNiveau
+  libelle: string
+  /** Usage conseillé, en clair. */
+  pourQui: string
+}
+
+export function estCodeNiveau(v: unknown): v is CodeNiveau {
+  return typeof v === "string" && (CODES_NIVEAU as readonly string[]).includes(v)
+}
+
 export interface ArticleResume {
   slug: string
   /** Nom commercial (Open Icecat : marque, famille, produit), sinon la désignation. */
@@ -87,6 +101,8 @@ export interface ArticleResume {
   designation: string | null
   marque: Marque | null
   categorie: Categorie
+  /** Ordinateurs seulement ; absent tant que l'API ne le sert pas. */
+  niveau?: Niveau | null
   prix: Prix
   disponibilite: Disponibilite
   image: ImageArticle | null
@@ -119,6 +135,8 @@ export interface Pagination {
 export interface Facettes {
   categories: (Categorie & { nombre: number })[]
   marques: (Marque & { nombre: number })[]
+  /** Niveaux des ordinateurs de la catégorie (Essentiel, Performance, Premium) ; absent tant que l'API ne le sert pas. */
+  niveaux?: { code: CodeNiveau; libelle: string; nombre: number }[]
   prix: { minHt: number; maxHt: number; minTtc: number; maxTtc: number } | null
 }
 
@@ -199,6 +217,7 @@ export type Tri = (typeof TRIS)[number]
 export interface CriteresCatalogue {
   categorie?: CodeCategorie
   marque?: string
+  niveau?: CodeNiveau
   prixMin?: number
   prixMax?: number
   q?: string
