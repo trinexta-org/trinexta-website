@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest"
-import { creerClient, parametresCatalogue, slugValide } from "./api"
+import { aLaFonction, CAPACITES_AUCUNE, creerClient, lireCapacites, parametresCatalogue, slugValide } from "./api"
 
 const ARTICLE = {
   slug: "lenovo-thinkpad-e14-gen-6-21m7001afr",
@@ -91,5 +91,24 @@ describe("réponses simulées", () => {
     const res = await creerClient({ simuler: true }).catalogue({ categorie: "ecran" })
     expect(res.ok).toBe(true)
     if (res.ok) expect(res.data.articles.every((a) => a.categorie.code === "ecran")).toBe(true)
+  })
+})
+
+describe("capacités annoncées par l'espace client", () => {
+  const reponse = (status: number, corps: unknown) => async () => new Response(JSON.stringify(corps), { status, headers: { "content-type": "application/json" } })
+  const CAP = { version: "2026-12-06", fonctions: ["cotation", "niveaux"], cotation: { seuilPostes: 10, categories: ["poste", "portable", "kit"], chemin: "/commande/cotation" }, niveaux: { codes: ["essentiel", "performance", "premium"] } }
+
+  it("lit la réponse conforme et reconnaît chaque fonction", async () => {
+    const c = await creerClient({ base: "https://api.test", simuler: false, fetch: reponse(200, CAP) }).capacites()
+    expect(c).toEqual(CAP)
+    expect(aLaFonction(c, "cotation")).toBe(true)
+    expect(aLaFonction({ ...c, fonctions: ["niveaux"] }, "cotation")).toBe(false)
+  })
+
+  it("route absente, erreur ou réponse non conforme : aucune fonction", async () => {
+    expect(await creerClient({ base: "https://api.test", simuler: false, fetch: reponse(404, {}) }).capacites()).toEqual(CAPACITES_AUCUNE)
+    expect(await creerClient({ base: "https://api.test", simuler: false, fetch: reponse(500, {}) }).capacites()).toEqual(CAPACITES_AUCUNE)
+    expect(await creerClient({ base: "https://api.test", simuler: false, fetch: reponse(200, { ...CAP, cotation: { seuilPostes: "10" } }) }).capacites()).toEqual(CAPACITES_AUCUNE)
+    expect(lireCapacites({ ...CAP, cotation: { ...CAP.cotation, chemin: "https://ailleurs.example/x" } })).toBe(false)
   })
 })
