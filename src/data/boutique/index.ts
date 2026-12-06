@@ -26,6 +26,15 @@ export const PANIER_TEXTES = {
   conservation: "Sans compte, votre panier est conservé 24 heures sur cet appareil.",
 }
 
+/** Cotation à partir de 10 postes (décision de Valoux du 06/12/2026, src/lib/boutique/cotation.ts). */
+export const COTATION_TEXTES = {
+  titre: "10 postes ou plus ?",
+  panier:
+    "Pour une commande de 10 postes ou plus, nous établissons une cotation : prix selon le volume, livraison et installation organisées avec vous.",
+  bouton: "Demander une cotation",
+  fiche: "10 postes ou plus : ajoutez un ou plusieurs modèles au panier, puis demandez une cotation.",
+}
+
 /** Demande de devis par le formulaire de contact (question sur un produit, besoin particulier). */
 export const COMMANDE_BASE = "/contact"
 
