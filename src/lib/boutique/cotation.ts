@@ -36,13 +36,22 @@ export function messageCotation(lignes: LigneDetaillee[]): string {
   const postes = nombrePostes(retenues)
   const entete = `Bonjour, je souhaite une cotation pour ${postes} poste${postes > 1 ? "s" : ""} :`
   const pied = "\nLivraison souhaitée (ville, date) : \nInstallation par TRINEXTA : oui / non"
+  // Place gardée pour signaler une coupe : le total annoncé dans l'en-tête doit rester cohérent avec la liste.
+  const reserve = 120
   let corps = ""
+  let ecrites = 0
   for (const l of retenues) {
     const nom = l.variante ? `${l.nom} (${l.variante})` : l.nom
     const ref = l.ligne.type === "kit" ? `${l.ligne.slug}, configuration ${l.ligne.variante}` : l.ligne.slug
     const ligne = `\n- ${l.ligne.quantite} × ${nom} (réf. boutique ${ref})`
-    if (entete.length + corps.length + ligne.length + pied.length > MESSAGE_MAX) break
+    if (entete.length + corps.length + ligne.length + reserve + pied.length > MESSAGE_MAX) break
     corps += ligne
+    ecrites++
+  }
+  const reste = retenues.length - ecrites
+  if (reste > 0) {
+    const unites = retenues.slice(ecrites).reduce((n, l) => n + l.ligne.quantite, 0)
+    corps += `\n- et ${reste} autre${reste > 1 ? "s" : ""} produit${reste > 1 ? "s" : ""} de mon panier (${unites} unité${unites > 1 ? "s" : ""}), liste à vous transmettre`
   }
   return `${entete}${corps}\n${pied}`
 }

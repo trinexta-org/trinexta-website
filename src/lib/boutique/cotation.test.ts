@@ -52,6 +52,15 @@ describe("cotation de la boutique", () => {
 
   it("reste sous la limite du formulaire de contact, même avec 50 lignes aux noms longs", () => {
     const lignes = Array.from({ length: 50 }, (_, i) => ({ ...article(`modele-${i}`, "portable", 500), nom: "x".repeat(200) }))
-    expect(messageCotation(lignes).length).toBeLessThanOrEqual(5000)
+    const m = messageCotation(lignes)
+    expect(m.length).toBeLessThanOrEqual(5000)
+    // La coupe est signalée avec ce qui manque, pour rester cohérente avec le total annoncé.
+    const ecrites = (m.match(/^- 500 × /gm) ?? []).length
+    expect(ecrites).toBeLessThan(50)
+    expect(m).toContain(`et ${50 - ecrites} autres produits de mon panier (${(50 - ecrites) * 500} unités)`)
+  })
+
+  it("ne signale aucune coupe quand tout tient", () => {
+    expect(messageCotation([article("latitude", "portable", 12)])).not.toContain("autre")
   })
 })
