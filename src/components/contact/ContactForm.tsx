@@ -23,6 +23,7 @@ import {
 import { isOffreSlug, LIBELLES_OFFRES } from "@/data/offres";
 import { dernierJourRdv, formaterDateRdv, formaterSiret, formaterTelephone, premierJourRdv } from "@/lib/contact/rdv";
 import { trackEvent, trackLead } from "@/lib/mesure";
+import { CLE_COTATION } from "@/lib/boutique/cotation";
 
 const fieldClass =
   "h-13 w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/30 aria-[invalid=true]:border-red-600";
@@ -123,6 +124,19 @@ export default function ContactForm() {
       const ref = `réf. boutique ${produit}${variante && /^[a-z0-9-]{1,30}$/.test(variante) ? `, configuration ${variante}` : ""}`
       setValue("besoin", "materiel")
       setValue("message", `Bonjour, je souhaite commander ${params.get("kit") === "1" ? "le kit" : "l'article"} « ${nom} » (${ref}). Quantité : `)
+    }
+    // Boutique, cotation à partir de 10 postes (`?cotation=1`) : la sélection du panier arrive par le stockage de
+    // session (src/lib/boutique/cotation.ts), lue une fois puis effacée. Prérempli, jamais envoyé sans le visiteur.
+    if (params.get("cotation") === "1") {
+      let selection: string | null = null;
+      try {
+        selection = sessionStorage.getItem(CLE_COTATION);
+        sessionStorage.removeItem(CLE_COTATION);
+      } catch {
+        // Stockage indisponible : formulaire sans message prérempli.
+      }
+      setValue("besoin", "materiel");
+      if (selection && !getValues("message")) setValue("message", selection.slice(0, 5000));
     }
     // Calculateur Sérénité : nombre de postes transmis par `?postes=`
     const n = Number(params.get("postes"));
