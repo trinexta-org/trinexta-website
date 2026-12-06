@@ -4,6 +4,8 @@ import { encodeSignatureHeader, SIGNATURE_HEADER_NAME } from "@sanity/webhook";
 const subscriber = vi.hoisted(() => ({ findMany: vi.fn() }));
 const newsletterEnvoi = vi.hoisted(() => ({ create: vi.fn(), update: vi.fn(), delete: vi.fn() }));
 vi.mock("@/lib/db", () => ({ prisma: { subscriber, newsletterEnvoi } }));
+const sanity = vi.hoisted(() => ({ articleEstEnLigne: vi.fn(), articlesMisEnLigneDepuis: vi.fn() }));
+vi.mock("@/lib/newsletter/sanity", () => sanity);
 
 import { POST } from "./route";
 
@@ -36,6 +38,7 @@ beforeEach(() => {
     { email: "a@example.com", token: "t1" },
     { email: "b@example.com", token: "t2" },
   ]);
+  sanity.articleEstEnLigne.mockResolvedValue(true);
   newsletterEnvoi.create.mockResolvedValue({});
   newsletterEnvoi.update.mockResolvedValue({});
   newsletterEnvoi.delete.mockResolvedValue({});
@@ -97,6 +100,15 @@ describe("Annonce d'un article", () => {
     const contenu = JSON.parse(envois()[0][1].body).message.body.content as string;
     expect(contenu).not.toContain("<script>");
     expect(contenu).toContain("&lt;script&gt;");
+  });
+
+  it("n'annonce pas un article programmé avant sa date de publication", async () => {
+    sanity.articleEstEnLigne.mockResolvedValue(false);
+    const res = await POST(request(body, await signer()));
+    expect(res.status).toBe(202);
+    expect(sanity.articleEstEnLigne).toHaveBeenCalledWith("article");
+    expect(newsletterEnvoi.create).not.toHaveBeenCalled();
+    expect(envois()).toHaveLength(0);
   });
 
   it("n'annonce pas deux fois le même article", async () => {
