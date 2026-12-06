@@ -1,6 +1,7 @@
 import type {
   Article,
   ArticleResume,
+  CapacitesBoutique,
   CodeCategorie,
   CriteresCatalogue,
   Facettes,
@@ -216,7 +217,18 @@ function kitResume(k: Kit): KitResume {
   }
 }
 
+/** Capacités simulées : toutes les fonctions, valeurs du contrat. */
+function capacites(): CapacitesBoutique {
+  return {
+    version: "2026-12-06",
+    fonctions: ["cotation", "niveaux"],
+    cotation: { seuilPostes: 10, categories: ["poste", "portable", "kit"], chemin: "/commande/cotation" },
+    niveaux: { codes: [...CODES_NIVEAU] },
+  }
+}
+
 export const simulation = {
+  capacites,
   catalogue,
   article,
   kits(): ReponseKits {

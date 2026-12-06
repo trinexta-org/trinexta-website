@@ -14,7 +14,7 @@ import { BoutonAjouterPanier } from "@/components/boutique/BoutonAjouterPanier"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { AIDE_FORMULE_KIT, AIDE_KIT_PAR_DEFAUT, COTATION_TEXTES, KITS_CONTENU, lienCommande } from "@/data/boutique"
 import { groupesChoix } from "@/lib/boutique/variantes-kit"
-import { boutique } from "@/lib/boutique/api"
+import { aLaFonction, boutique } from "@/lib/boutique/api"
 import { euros, type Params } from "@/lib/boutique/format"
 import { kitJsonLd } from "@/lib/boutique/seo"
 import { ETAPE_ACCUEIL, ETAPE_BOUTIQUE, SITE_URL } from "@/lib/boutique/site"
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function KitPage({ params, searchParams }: Props) {
   const { slug } = await params
-  const res = await boutique().kit(slug)
+  const [res, capacites] = await Promise.all([boutique().kit(slug), boutique().capacites()])
   if (!res.ok && res.raison === "introuvable") notFound()
   if (!res.ok) {
     return (
@@ -200,7 +200,7 @@ export default async function KitPage({ params, searchParams }: Props) {
                     Une question sur ce kit ?
                   </Link>
                 </p>
-                <p className="text-sm font-semibold text-primary">{COTATION_TEXTES.fiche}</p>
+                {aLaFonction(capacites, "cotation") && <p className="text-sm font-semibold text-primary">{COTATION_TEXTES.fiche}</p>}
               </div>
 
               {aide && (choixFormule || choixMemoire || choixEcrans) && (

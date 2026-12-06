@@ -7,7 +7,7 @@ import { Questions } from "@/components/boutique/Questions"
 import { Repli } from "@/components/boutique/Repli"
 import { CATEGORIES_BOUTIQUE, CATEGORIES_NIVEAU, CONTENU_CATEGORIES } from "@/data/boutique"
 import { ComparatifNiveaux } from "@/components/boutique/ComparatifNiveaux"
-import { boutique } from "@/lib/boutique/api"
+import { aLaFonction, boutique } from "@/lib/boutique/api"
 import { canonicalListe, codeCategorie, lireCriteres, type Params } from "@/lib/boutique/format"
 import { ETAPE_ACCUEIL, ETAPE_BOUTIQUE, SITE_URL, etapeCategorie } from "@/lib/boutique/site"
 import type { CodeCategorie } from "@/lib/boutique/types"
@@ -47,7 +47,7 @@ export default async function CategoriePage(props: Props) {
   const contenu = CONTENU_CATEGORIES[code]
   const criteres = lireCriteres(await props.searchParams, code)
   const chemin = `/boutique/${code}`
-  const reponse = await boutique().catalogue(criteres)
+  const [reponse, capacites] = await Promise.all([boutique().catalogue(criteres), boutique().capacites()])
 
   return (
     <div>
@@ -63,7 +63,7 @@ export default async function CategoriePage(props: Props) {
       ) : (
         <Section className="py-10 md:py-14 lg:py-16">
           <div className="flex flex-col gap-16">
-            {CATEGORIES_NIVEAU.includes(code) && <ComparatifNiveaux chemin={chemin} criteres={criteres} facettes={reponse.data.facettes} />}
+            {CATEGORIES_NIVEAU.includes(code) && aLaFonction(capacites, "niveaux") && <ComparatifNiveaux chemin={chemin} criteres={criteres} facettes={reponse.data.facettes} />}
             <ListeArticles chemin={chemin} nom={contenu.titre} criteres={criteres} reponse={reponse.data} site={SITE_URL} />
             <Questions titre={`${contenu.titre} : vos questions`} questions={contenu.questions} />
           </div>
