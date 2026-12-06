@@ -93,6 +93,14 @@ export function estCodeNiveau(v: unknown): v is CodeNiveau {
   return typeof v === "string" && (CODES_NIVEAU as readonly string[]).includes(v)
 }
 
+/** Fonctions annoncées par l'espace client (GET /capacites, contrat docs/api-boutique.md). */
+export interface CapacitesBoutique {
+  version: string
+  fonctions: string[]
+  cotation: { seuilPostes: number; categories: string[]; chemin: string } | null
+  niveaux: { codes: string[] } | null
+}
+
 export interface ArticleResume {
   slug: string
   /** Nom commercial (Open Icecat : marque, famille, produit), sinon la désignation. */

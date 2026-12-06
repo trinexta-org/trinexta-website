@@ -1,4 +1,5 @@
 import type {
+  CapacitesBoutique,
   Article,
   CriteresCatalogue,
   Kit,
@@ -57,6 +58,24 @@ export function parametresCatalogue(c: CriteresCatalogue): URLSearchParams {
   return p
 }
 
+/** Aucune fonction annoncée. */
+export const CAPACITES_AUCUNE: CapacitesBoutique = { version: "", fonctions: [], cotation: null, niveaux: null }
+
+/** Réponse conforme au contrat (sinon traitée comme « aucune fonction »). */
+export function lireCapacites(x: unknown): x is CapacitesBoutique {
+  if (!x || typeof x !== "object") return false
+  const c = x as Record<string, unknown>
+  if (!Array.isArray(c.fonctions) || !c.fonctions.every((f) => typeof f === "string")) return false
+  const cot = c.cotation as Record<string, unknown> | null | undefined
+  if (cot != null && (typeof cot.seuilPostes !== "number" || !Array.isArray(cot.categories) || typeof cot.chemin !== "string" || !cot.chemin.startsWith("/"))) return false
+  return true
+}
+
+/** La fonction est-elle annoncée, avec ses valeurs ? */
+export function aLaFonction(c: CapacitesBoutique, f: "cotation" | "niveaux"): boolean {
+  return c.fonctions.includes(f) && c[f] != null
+}
+
 export function creerClient(options: OptionsClient = {}) {
   const base = (options.base ?? baseApi()).replace(/\/+$/, "")
   const fetcher: Fetch = options.fetch ?? ((url, init) => fetch(url, init))
@@ -106,6 +125,15 @@ export function creerClient(options: OptionsClient = {}) {
     livraison(): Promise<Resultat<ReponseLivraison>> {
       if (simuler) return Promise.resolve({ ok: true, data: simulation.livraison() })
       return lire<ReponseLivraison>("/livraison")
+    },
+    /**
+     * Fonctions en production. Route absente ou API injoignable : aucune fonction (le site cache cotation et
+     * niveaux plutôt que d'afficher un lien vers une page qui n'existe pas encore).
+     */
+    async capacites(): Promise<CapacitesBoutique> {
+      if (simuler) return simulation.capacites()
+      const r = await lire<CapacitesBoutique>("/capacites")
+      return r.ok && lireCapacites(r.data) ? r.data : CAPACITES_AUCUNE
     },
     plan(): Promise<Resultat<ReponsePlan>> {
       if (simuler) return Promise.resolve({ ok: true, data: simulation.plan() })

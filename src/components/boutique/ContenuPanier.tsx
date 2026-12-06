@@ -7,7 +7,7 @@ import { Minus, Package, Plus, Trash2 } from "lucide-react"
 import { usePanier } from "./usePanier"
 import { chargerPanier } from "@/app/boutique/panier/actions"
 import { BOUTIQUE_COMMANDE_URL, COTATION_TEXTES, DISPONIBILITE_LIBELLE, PANIER_TEXTES } from "@/data/boutique"
-import { cotationPossible, urlCotation } from "@/lib/boutique/cotation"
+import { cotationPossible, urlCotation, type ReglesCotation } from "@/lib/boutique/cotation"
 import { euros } from "@/lib/boutique/format"
 import {
   changerQuantite,
@@ -25,7 +25,7 @@ import {
 } from "@/lib/boutique/panier"
 
 /** Contenu de la page panier : lignes du navigateur, complétées par le serveur avec les prix de l'API. */
-export function ContenuPanier() {
+export function ContenuPanier({ cotation: reglesCotation }: { cotation: ReglesCotation | null }) {
   const { lignes, modifier } = usePanier()
   const [details, setDetails] = useState<Map<string, LigneDetaillee>>(new Map())
   const [chargement, demarrer] = useTransition()
@@ -81,7 +81,7 @@ export function ContenuPanier() {
   const sansPrix = erreur || connues.some((v) => v.statut === "indisponible")
   const commandables = lignes.filter((l) => details.get(cleLigne(l))?.statut !== "introuvable")
   // Cotation proposée à partir de 10 postes ; le formulaire et le compte sont sur la boutique (espace client).
-  const cotation = !bloquantes && connues.length === lignes.length && cotationPossible(connues)
+  const cotation = reglesCotation != null && !bloquantes && connues.length === lignes.length && cotationPossible(connues, reglesCotation)
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
@@ -210,7 +210,7 @@ export function ContenuPanier() {
             <p className="font-bold text-primary">{COTATION_TEXTES.titre}</p>
             <p className="text-sm leading-relaxed text-primary">{COTATION_TEXTES.panier}</p>
             <a
-              href={urlCotation(BOUTIQUE_COMMANDE_URL, commandables)}
+              href={reglesCotation ? urlCotation(BOUTIQUE_COMMANDE_URL, reglesCotation, commandables) : undefined}
               className="inline-flex h-12 items-center justify-center rounded-xl border-2 border-primary px-6 font-black text-primary transition-colors hover:bg-primary hover:text-white"
             >
               {COTATION_TEXTES.bouton}

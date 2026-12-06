@@ -15,8 +15,8 @@ import { BoutonAjouterPanier } from "@/components/boutique/BoutonAjouterPanier"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { BadgeNiveau } from "@/components/boutique/BadgeNiveau"
 import { CONTENU_CATEGORIES, COTATION_TEXTES, lienCommande } from "@/data/boutique"
-import { CATEGORIES_POSTE } from "@/lib/boutique/cotation"
-import { boutique } from "@/lib/boutique/api"
+import { categoriePoste } from "@/lib/boutique/cotation"
+import { aLaFonction, boutique } from "@/lib/boutique/api"
 import { baseApi } from "@/lib/boutique/constantes"
 import { urlImage } from "@/lib/boutique/format"
 import { produitJsonLd } from "@/lib/boutique/seo"
@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProduitPage({ params }: Props) {
   const { slug } = await params
-  const res = await boutique().article(slug)
+  const [res, capacites] = await Promise.all([boutique().article(slug), boutique().capacites()])
   if (!res.ok && res.raison === "introuvable") notFound()
   if (!res.ok) {
     return (
@@ -154,7 +154,7 @@ export default async function ProduitPage({ params }: Props) {
                     Une question sur ce produit ?
                   </Link>
                 </p>
-                {CATEGORIES_POSTE.includes(a.categorie.code) && <p className="text-sm font-semibold text-primary">{COTATION_TEXTES.fiche}</p>}
+                {aLaFonction(capacites, "cotation") && categoriePoste(a.categorie.code, capacites.cotation) && <p className="text-sm font-semibold text-primary">{COTATION_TEXTES.fiche}</p>}
               </div>
               {texte && <p className="leading-relaxed text-muted-foreground">{resume(texte, 400)}</p>}
             </div>

@@ -1,34 +1,29 @@
-import type { CodeCategorie } from "./types"
+import type { CapacitesBoutique, CodeCategorie } from "./types"
 import type { LigneDetaillee, LignePanier } from "./panier"
 import { encoderPanier } from "./panier"
 
-// Demande de cotation de la boutique (décision de Valoux du 06/12/2026) : à partir de 10 postes, le panier propose une
-// cotation. Le formulaire complet (entreprise, service achats, livraison) et le compte vivent sur la boutique
-// (boutique.trinexta.fr/commande/cotation, espace client) : le panier y est transmis comme pour la commande, sans
-// donnée personnelle. La commande en ligne au prix du catalogue reste possible.
+// Demande de cotation de la boutique (décision de Valoux du 06/12/2026). Le seuil, les catégories qui comptent comme un
+// poste et le chemin du formulaire viennent de l'espace client (GET /capacites) : le site ne recopie aucune de ces
+// valeurs, et ne propose la cotation que si l'espace client l'annonce. La commande au prix du catalogue reste possible.
 
-/** Nombre de postes à partir duquel la boutique propose une cotation (même seuil que l'espace client). */
-export const SEUIL_COTATION_POSTES = 10
+export type ReglesCotation = NonNullable<CapacitesBoutique["cotation"]>
 
-/** Catégories qui comptent comme un poste : portable, poste fixe, kit poste de travail (un poste par kit). */
-export const CATEGORIES_POSTE: readonly CodeCategorie[] = ["portable", "poste", "kit"]
-
-export function nombrePostes(lignes: Pick<LigneDetaillee, "categorie" | "ligne">[]): number {
-  return lignes.reduce((n, l) => (CATEGORIES_POSTE.includes(l.categorie) ? n + l.ligne.quantite : n), 0)
+export function nombrePostes(lignes: Pick<LigneDetaillee, "categorie" | "ligne">[], categories: readonly string[]): number {
+  return lignes.reduce((n, l) => (categories.includes(l.categorie) ? n + l.ligne.quantite : n), 0)
 }
 
-export function cotationPossible(lignes: Pick<LigneDetaillee, "categorie" | "ligne">[]): boolean {
-  return nombrePostes(lignes) >= SEUIL_COTATION_POSTES
+export function cotationPossible(lignes: Pick<LigneDetaillee, "categorie" | "ligne">[], regles: ReglesCotation | null): boolean {
+  return regles != null && nombrePostes(lignes, regles.categories) >= regles.seuilPostes
 }
 
-/**
- * Adresse du formulaire de cotation : même hôte que la commande (réglable par environnement), chemin /commande/cotation,
- * panier encodé comme pour la commande.
- */
-export function urlCotation(commande: string, lignes: LignePanier[]): string {
-  const u = new URL(commande)
-  u.pathname = `${u.pathname.replace(/\/$/, "")}/cotation`
-  u.search = ""
+/** La catégorie d'une fiche compte-t-elle comme un poste (mention « 10 postes ou plus ») ? */
+export function categoriePoste(categorie: CodeCategorie, regles: ReglesCotation | null): boolean {
+  return regles != null && regles.categories.includes(categorie)
+}
+
+/** Adresse du formulaire de cotation : hôte de la commande (réglable par environnement), chemin annoncé, panier encodé. */
+export function urlCotation(commande: string, regles: ReglesCotation, lignes: LignePanier[]): string {
+  const u = new URL(regles.chemin, commande)
   u.searchParams.set("panier", encoderPanier(lignes))
   return u.toString()
 }
