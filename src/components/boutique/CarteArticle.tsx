@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { BadgeNiveau } from "./BadgeNiveau"
 import { BlocPrix } from "./BlocPrix"
 import { Disponibilite } from "./Disponibilite"
 import { ImageProduit } from "./ImageProduit"
@@ -18,6 +19,7 @@ export function CarteArticle({ article, priorite = false }: { article: ArticleRe
         sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw"
       />
       <div className="flex flex-1 flex-col gap-2">
+        {article.niveau && <BadgeNiveau niveau={article.niveau} />}
         {article.marque && (
           <span className="text-xs font-bold uppercase tracking-[0.14em] text-secondary-strong">{article.marque.libelle}</span>
         )}
@@ -25,6 +27,7 @@ export function CarteArticle({ article, priorite = false }: { article: ArticleRe
         {article.designation && article.designation !== article.nom && (
           <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{article.designation}</p>
         )}
+        {article.niveau && <p className="line-clamp-2 text-xs font-semibold leading-relaxed text-primary">{article.niveau.pourQui}</p>}
         <Disponibilite valeur={article.disponibilite} />
       </div>
       <BlocPrix prix={article.prix} />

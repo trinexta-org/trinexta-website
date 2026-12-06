@@ -64,6 +64,7 @@ describe("client de l'API boutique", () => {
   })
 
   it("transmet les critères du catalogue sans paramètre vide", () => {
+    expect(parametresCatalogue({ categorie: "portable", niveau: "premium" }).toString()).toBe("categorie=portable&niveau=premium")
     const p = parametresCatalogue({ categorie: "portable", marque: "lenovo", prixMin: 50000, tri: "-prix", page: 1, parPage: 24 })
     expect(p.toString()).toBe("categorie=portable&marque=lenovo&prixMin=50000&tri=-prix&parPage=24")
   })

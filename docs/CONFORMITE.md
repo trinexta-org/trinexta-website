@@ -56,7 +56,6 @@ Source : `src/data/cookies.tsx` et `src/components/seo/CookieBanner.tsx` (tartea
 | Stockage de session du chat | LeadSynch | Garder la conversation ouverte | Fermeture de l'onglet | Non (fonctionnel) | Oui, normal |
 | `trinexta_boutique_panier` (stockage local) | TRINEXTA | Panier de la boutique : slugs, codes de variante, quantités ; aucune donnée personnelle ni prix | 24 heures sans modification depuis le 03/12/2026 (effacé à la lecture), ou effacement du navigateur | Non (nécessaire au service demandé) | Oui, normal (écrit seulement au premier ajout) |
 | `trinexta_boutique_prix_vus` (stockage local) | TRINEXTA | Prix TTC unitaires des produits du panier vus à la dernière visite, pour signaler une hausse ou une baisse ; aucune donnée personnelle | 24 heures, comme le panier | Non (nécessaire au service demandé) | Oui, normal (écrit à l'affichage du panier) |
-| `trinexta_boutique_cotation` (stockage de session) | TRINEXTA | Message de demande de cotation (produits et quantités du panier, sans prix) transmis au formulaire de contact ; aucune donnée personnelle | Effacé à l'ouverture du formulaire, ou à la fermeture de l'onglet | Non (nécessaire au service demandé) | Oui, normal (écrit au clic sur « Demander une cotation ») |
 | `trinexta_newsletter_seen` (stockage local) | TRINEXTA | Ne pas réafficher la fenêtre newsletter | Jusqu'à effacement | Non (fonctionnel) | Oui, normal |
 | `_ga`, `_ga_*` | Google Analytics 4 | Mesure d'audience | 13 mois au plus | Oui | **Non** depuis #356 (Consent Mode de base) ; contrôle navigateur T11 à faire |
 
@@ -207,6 +206,7 @@ Code : `src/lib/boutique/api.ts`. Les pages `/boutique` lisent le catalogue dans
 
 | Date | Événement | Lien |
 |---|---|---|
+| 06/12/2026 | Boutique : la demande de cotation passe sur la boutique (boutique.trinexta.fr/commande/cotation, espace client) : formulaire complet et compte obligatoire, traitement décrit dans le dossier de conformité de l'espace client. Le site ne transmet que le panier encodé (aucune donnée personnelle) ; le stockage de session `trinexta_boutique_cotation` et le préremplissage du formulaire de contact sont retirés | PR feat/boutique-cotation-compte |
 | 06/12/2026 | Boutique : demande de cotation à partir de 10 postes. Elle passe par le formulaire de contact existant (même route `POST /api/contact`, mêmes protections et même conservation), le panier y arrive par le stockage de session `trinexta_boutique_cotation` (ajouté à la politique cookies). Aucune nouvelle donnée personnelle | PR feat/boutique-cotation |
 | 03/12/2026 | Boutique : panier sans compte conservé 24 heures (au lieu de 30 jours), signalement des hausses et baisses de prix depuis la dernière visite (`trinexta_boutique_prix_vus`, ajouté à la politique cookies) | PR feat/boutique-panier-24h |
 | 24/11/2026 | Formulaire `/partenaires` exclu de la capture automatique du widget LeadSynch (`data-leadsynch-ignore`) : les candidatures (dont le SIRET) n'étaient pas censées partir dans le CRM et le candidat recevait deux e-mails | PR fix/partenaires-hors-leadsynch |

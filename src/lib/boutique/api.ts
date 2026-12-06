@@ -47,6 +47,7 @@ export function parametresCatalogue(c: CriteresCatalogue): URLSearchParams {
   const p = new URLSearchParams()
   if (c.categorie) p.set("categorie", c.categorie)
   if (c.marque) p.set("marque", c.marque)
+  if (c.niveau) p.set("niveau", c.niveau)
   if (c.prixMin !== undefined) p.set("prixMin", String(c.prixMin))
   if (c.prixMax !== undefined) p.set("prixMax", String(c.prixMax))
   if (c.q) p.set("q", c.q)

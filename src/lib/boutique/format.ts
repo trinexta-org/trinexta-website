@@ -1,6 +1,6 @@
 import type { Prix } from "./types"
 import { CHEMIN_IMAGES } from "./constantes"
-import { estCodeCategorie, TRIS, type CodeCategorie, type CriteresCatalogue, type Tri } from "./types"
+import { estCodeCategorie, estCodeNiveau, TRIS, type CodeCategorie, type CriteresCatalogue, type Tri } from "./types"
 
 // Fonctions pures de la boutique : affichage des montants, adresses, lecture des paramètres d'URL.
 // Aucun prix n'est calculé ici : les montants viennent tels quels de l'API.
@@ -56,6 +56,7 @@ export const PAR_PAGE = 24
  */
 export function lireCriteres(p: Params, categorie?: CodeCategorie): CriteresCatalogue {
   const marque = un(p, "marque")
+  const niveau = un(p, "niveau")
   const q = un(p, "q")?.trim().slice(0, 80)
   const tri = un(p, "tri")
   let prixMin = entier(un(p, "prixMin"), 1_000_000)
@@ -64,6 +65,7 @@ export function lireCriteres(p: Params, categorie?: CodeCategorie): CriteresCata
   return {
     categorie,
     marque: marque && /^[a-z0-9-]{1,60}$/.test(marque) ? marque : undefined,
+    niveau: estCodeNiveau(niveau) ? niveau : undefined,
     q: q || undefined,
     tri: tri && (TRIS as readonly string[]).includes(tri) ? (tri as Tri) : undefined,
     prixMin: prixMin === undefined ? undefined : prixMin * 100,
@@ -75,7 +77,7 @@ export function lireCriteres(p: Params, categorie?: CodeCategorie): CriteresCata
 
 /** Une liste filtrée (marque, prix, recherche) n'a pas d'adresse canonique propre : elle renvoie à sa catégorie. */
 export function estFiltree(c: CriteresCatalogue): boolean {
-  return Boolean(c.marque || c.q || c.prixMin !== undefined || c.prixMax !== undefined)
+  return Boolean(c.marque || c.niveau || c.q || c.prixMin !== undefined || c.prixMax !== undefined)
 }
 
 /**
@@ -91,11 +93,12 @@ export function canonicalListe(chemin: string, c: CriteresCatalogue): string {
 export function lienListe(
   chemin: string,
   c: CriteresCatalogue,
-  modif: Partial<Record<"marque" | "q" | "tri" | "prixMin" | "prixMax" | "page", string | null>> = {},
+  modif: Partial<Record<"marque" | "niveau" | "q" | "tri" | "prixMin" | "prixMax" | "page", string | null>> = {},
 ): string {
   const v: Record<string, string | null | undefined> = {
     q: c.q,
     marque: c.marque,
+    niveau: c.niveau,
     prixMin: c.prixMin === undefined ? undefined : String(c.prixMin / 100),
     prixMax: c.prixMax === undefined ? undefined : String(c.prixMax / 100),
     tri: c.tri,

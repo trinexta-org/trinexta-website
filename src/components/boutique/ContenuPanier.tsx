@@ -7,7 +7,7 @@ import { Minus, Package, Plus, Trash2 } from "lucide-react"
 import { usePanier } from "./usePanier"
 import { chargerPanier } from "@/app/boutique/panier/actions"
 import { BOUTIQUE_COMMANDE_URL, COTATION_TEXTES, DISPONIBILITE_LIBELLE, PANIER_TEXTES } from "@/data/boutique"
-import { CLE_COTATION, cotationPossible, LIEN_COTATION, messageCotation } from "@/lib/boutique/cotation"
+import { cotationPossible, urlCotation } from "@/lib/boutique/cotation"
 import { euros } from "@/lib/boutique/format"
 import {
   changerQuantite,
@@ -80,15 +80,8 @@ export function ContenuPanier() {
   const bloquantes = connues.some((v) => v.statut === "introuvable")
   const sansPrix = erreur || connues.some((v) => v.statut === "indisponible")
   const commandables = lignes.filter((l) => details.get(cleLigne(l))?.statut !== "introuvable")
-  const cotation = connues.length === lignes.length && cotationPossible(connues)
-  // Le message suit vers le formulaire de contact par le stockage de session : rien dans l'adresse.
-  const demanderCotation = () => {
-    try {
-      sessionStorage.setItem(CLE_COTATION, messageCotation(connues))
-    } catch {
-      // Stockage indisponible (navigation privée stricte) : le formulaire s'ouvre sans message prérempli.
-    }
-  }
+  // Cotation proposée à partir de 10 postes ; le formulaire et le compte sont sur la boutique (espace client).
+  const cotation = !bloquantes && connues.length === lignes.length && cotationPossible(connues)
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
@@ -216,13 +209,12 @@ export function ContenuPanier() {
           <div className="flex flex-col gap-3 rounded-xl border-2 border-secondary p-4">
             <p className="font-bold text-primary">{COTATION_TEXTES.titre}</p>
             <p className="text-sm leading-relaxed text-primary">{COTATION_TEXTES.panier}</p>
-            <Link
-              href={LIEN_COTATION}
-              onClick={demanderCotation}
+            <a
+              href={urlCotation(BOUTIQUE_COMMANDE_URL, commandables)}
               className="inline-flex h-12 items-center justify-center rounded-xl border-2 border-primary px-6 font-black text-primary transition-colors hover:bg-primary hover:text-white"
             >
               {COTATION_TEXTES.bouton}
-            </Link>
+            </a>
           </div>
         )}
         <Link href="/boutique" className="text-center text-sm font-bold text-secondary-strong underline underline-offset-4">

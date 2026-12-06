@@ -32,6 +32,18 @@ describe("format de la boutique", () => {
   })
 })
 
+describe("niveau de gamme dans les critères", () => {
+  it("lit un niveau connu, ignore le reste, et le garde dans les liens", () => {
+    expect(lireCriteres({ niveau: "premium" }, "portable").niveau).toBe("premium")
+    expect(lireCriteres({ niveau: "Premium" }, "portable").niveau).toBeUndefined()
+    const c = lireCriteres({ niveau: "performance", marque: "dell" }, "portable")
+    expect(lienListe("/boutique/portable", c, { tri: "prix" })).toBe("/boutique/portable?marque=dell&niveau=performance&tri=prix")
+    expect(lienListe("/boutique/portable", c, { niveau: null })).toBe("/boutique/portable?marque=dell")
+    // Liste filtrée par niveau : pas d'adresse canonique propre.
+    expect(canonicalListe("/boutique/portable", lireCriteres({ niveau: "essentiel", page: "2" }, "portable"))).toBe("/boutique/portable")
+  })
+})
+
 describe("dernierJourPromotion", () => {
   it("affiche le jour qui précède la fin exclue, heure de Paris", () => {
     // 2026-11-30T23:00Z = 1er décembre 0 h à Paris : la promotion court jusqu'au 30 novembre inclus.

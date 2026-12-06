@@ -5,7 +5,8 @@ import { EnteteBoutique } from "@/components/boutique/EnteteBoutique"
 import { ListeArticles } from "@/components/boutique/ListeArticles"
 import { Questions } from "@/components/boutique/Questions"
 import { Repli } from "@/components/boutique/Repli"
-import { CATEGORIES_BOUTIQUE, CONTENU_CATEGORIES } from "@/data/boutique"
+import { CATEGORIES_BOUTIQUE, CATEGORIES_NIVEAU, CONTENU_CATEGORIES } from "@/data/boutique"
+import { ComparatifNiveaux } from "@/components/boutique/ComparatifNiveaux"
 import { boutique } from "@/lib/boutique/api"
 import { canonicalListe, codeCategorie, lireCriteres, type Params } from "@/lib/boutique/format"
 import { ETAPE_ACCUEIL, ETAPE_BOUTIQUE, SITE_URL, etapeCategorie } from "@/lib/boutique/site"
@@ -25,7 +26,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const code = await resoudre(props)
   const contenu = CONTENU_CATEGORIES[code]
   const criteres = lireCriteres(await props.searchParams, code)
-  const page = criteres.page && criteres.page > 1 && !criteres.marque && !criteres.q ? ` (page ${criteres.page})` : ""
+  const page = criteres.page && criteres.page > 1 && !criteres.marque && !criteres.niveau && !criteres.q ? ` (page ${criteres.page})` : ""
   const canonical = canonicalListe(`/boutique/${code}`, criteres)
   return {
     title: `${contenu.seoTitre}${page}`,
@@ -62,6 +63,7 @@ export default async function CategoriePage(props: Props) {
       ) : (
         <Section className="py-10 md:py-14 lg:py-16">
           <div className="flex flex-col gap-16">
+            {CATEGORIES_NIVEAU.includes(code) && <ComparatifNiveaux chemin={chemin} criteres={criteres} facettes={reponse.data.facettes} />}
             <ListeArticles chemin={chemin} nom={contenu.titre} criteres={criteres} reponse={reponse.data} site={SITE_URL} />
             <Questions titre={`${contenu.titre} : vos questions`} questions={contenu.questions} />
           </div>
