@@ -49,13 +49,6 @@ const TRACEURS_SITE: TraceurSite[] = [
     duree: "24 heures, comme le panier, ou jusqu'à effacement des données du navigateur",
   },
   {
-    nom: "trinexta_boutique_cotation (stockage de session)",
-    categorie: "Nécessaire",
-    emetteur: "TRINEXTA",
-    finalite: "Préremplir votre demande de cotation avec les produits et quantités de votre panier : aucune donnée personnelle",
-    duree: "Effacé dès l'ouverture du formulaire de contact, ou à la fermeture de l'onglet",
-  },
-  {
     nom: "_ga, _ga_*",
     categorie: "Mesure d'audience",
     emetteur: "Google Analytics (Google Ireland Ltd)",

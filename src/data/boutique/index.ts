@@ -30,7 +30,7 @@ export const PANIER_TEXTES = {
 export const COTATION_TEXTES = {
   titre: "10 postes ou plus ?",
   panier:
-    "Pour une commande de 10 postes ou plus, nous établissons une cotation : prix selon le volume, livraison et installation organisées avec vous.",
+    "Pour 10 postes ou plus, nous pouvons consulter notre distributeur pour un prix adapté au volume. Vous pouvez aussi commander tout de suite au prix du catalogue.",
   bouton: "Demander une cotation",
   fiche: "10 postes ou plus : ajoutez un ou plusieurs modèles au panier, puis demandez une cotation.",
 }
