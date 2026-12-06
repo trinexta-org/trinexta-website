@@ -12,7 +12,7 @@ import { ImageProduit } from "@/components/boutique/ImageProduit"
 import { Repli } from "@/components/boutique/Repli"
 import { BoutonAjouterPanier } from "@/components/boutique/BoutonAjouterPanier"
 import { JsonLd } from "@/components/seo/JsonLd"
-import { AIDE_FORMULE_KIT, AIDE_KIT_PAR_DEFAUT, KITS_CONTENU, lienCommande } from "@/data/boutique"
+import { AIDE_FORMULE_KIT, AIDE_KIT_PAR_DEFAUT, COTATION_TEXTES, KITS_CONTENU, lienCommande } from "@/data/boutique"
 import { groupesChoix } from "@/lib/boutique/variantes-kit"
 import { boutique } from "@/lib/boutique/api"
 import { euros, type Params } from "@/lib/boutique/format"
@@ -200,6 +200,7 @@ export default async function KitPage({ params, searchParams }: Props) {
                     Une question sur ce kit ?
                   </Link>
                 </p>
+                <p className="text-sm font-semibold text-primary">{COTATION_TEXTES.fiche}</p>
               </div>
 
               {aide && (choixFormule || choixMemoire || choixEcrans) && (

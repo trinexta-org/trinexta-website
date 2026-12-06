@@ -13,7 +13,8 @@ import { CarteArticle } from "@/components/boutique/CarteArticle"
 import { Repli } from "@/components/boutique/Repli"
 import { BoutonAjouterPanier } from "@/components/boutique/BoutonAjouterPanier"
 import { JsonLd } from "@/components/seo/JsonLd"
-import { CONTENU_CATEGORIES, lienCommande } from "@/data/boutique"
+import { CONTENU_CATEGORIES, COTATION_TEXTES, lienCommande } from "@/data/boutique"
+import { CATEGORIES_POSTE } from "@/lib/boutique/cotation"
 import { boutique } from "@/lib/boutique/api"
 import { baseApi } from "@/lib/boutique/constantes"
 import { urlImage } from "@/lib/boutique/format"
@@ -142,6 +143,7 @@ export default async function ProduitPage({ params }: Props) {
                     Une question sur ce produit ?
                   </Link>
                 </p>
+                {CATEGORIES_POSTE.includes(a.categorie.code) && <p className="text-sm font-semibold text-primary">{COTATION_TEXTES.fiche}</p>}
               </div>
               {texte && <p className="leading-relaxed text-muted-foreground">{resume(texte, 400)}</p>}
             </div>
