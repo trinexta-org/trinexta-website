@@ -528,30 +528,36 @@ describe("expressions régulières : pas de temps quadratique (ReDoS)", () => {
     "a",
   ].map(hostile);
 
-  const chrono = (f: () => unknown) => {
-    const debut = performance.now();
-    f();
-    return performance.now() - debut;
-  };
+  // Un motif quadratique met des minutes sur 2 Mo : le seuil vise cet écart d'ordre de grandeur,
+  // pas la vitesse du runner. Meilleur de 3 essais pour écarter les à-coups de la CI.
+  const SEUIL_MS = 2000;
+  const chrono = (f: () => unknown) =>
+    Math.min(
+      ...[0, 1, 2].map(() => {
+        const debut = performance.now();
+        f();
+        return performance.now() - debut;
+      })
+    );
 
   it.each([...TRACEURS, ...OUTILS_CONSENTEMENT].map((t) => [t.nom, t.motif] as const))(
-    "motif %s : moins de 200 ms sur 2 Mo hostiles",
+    "motif %s : moins de 2 s sur 2 Mo hostiles",
     (_nom, motif) => {
       for (const entree of ENTREES) {
-        expect(chrono(() => motif.test(entree))).toBeLessThan(200);
+        expect(chrono(() => motif.test(entree))).toBeLessThan(SEUIL_MS);
       }
     }
   );
 
-  it("balises generator : moins de 200 ms sur 2 Mo hostiles", () => {
+  it("balises generator : moins de 2 s sur 2 Mo hostiles", () => {
     for (const entree of ENTREES) {
-      expect(chrono(() => detecterLogiciels(new Headers(), entree))).toBeLessThan(200);
+      expect(chrono(() => detecterLogiciels(new Headers(), entree))).toBeLessThan(SEUIL_MS);
     }
   });
 
-  it("en-têtes : moins de 200 ms sur une valeur hostile", () => {
+  it("en-têtes : moins de 2 s sur une valeur hostile", () => {
     const valeur = hostile("; frame-ancestors").slice(0, 64 * 1024);
     const entetes = new Headers({ "content-security-policy": valeur, "strict-transport-security": hostile("max-age=").slice(0, 64 * 1024) });
-    expect(chrono(() => analyserEntetes(entetes))).toBeLessThan(200);
+    expect(chrono(() => analyserEntetes(entetes))).toBeLessThan(SEUIL_MS);
   });
 });
