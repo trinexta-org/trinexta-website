@@ -42,6 +42,7 @@ function ChainLink({ role, spec, image }: { role: string; spec: string; image: s
                     src={image}
                     alt={role}
                     fill
+                    sizes="288px"
                     className="object-cover grayscale-[20%] brightness-90 contrast-110"
                 />
             </div>

@@ -22,7 +22,7 @@ function SearchInputContent() {
 
   return (
     <form onSubmit={handleSearch} className="px-4">
-      <h4 className="text-[10px] font-bold uppercase text-primary/50 tracking-widest mb-4">Recherche</h4>
+      <p className="font-serif text-[10px] font-bold uppercase text-primary/50 tracking-widest mb-4">Recherche</p>
       <input 
         key={currentQuery}
         defaultValue={currentQuery}
@@ -39,7 +39,7 @@ export function SearchInput() {
   return (
     <Suspense fallback={
       <div className="px-4">
-        <h4 className="text-[10px] font-bold uppercase text-primary/50 tracking-widest mb-4">Recherche</h4>
+        <p className="font-serif text-[10px] font-bold uppercase text-primary/50 tracking-widest mb-4">Recherche</p>
         <input 
           disabled 
           type="text" 

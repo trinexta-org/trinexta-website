@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation"
 import { Section } from "@/components/layout/Section"
 import { EnteteBoutique } from "@/components/boutique/EnteteBoutique"
 import { ListeArticles } from "@/components/boutique/ListeArticles"
+import { ConseilMateriel } from "@/components/boutique/ConseilMateriel"
 import { Questions } from "@/components/boutique/Questions"
 import { Repli } from "@/components/boutique/Repli"
 import { CATEGORIES_BOUTIQUE, CATEGORIES_NIVEAU, CONTENU_CATEGORIES } from "@/data/boutique"
@@ -65,6 +66,7 @@ export default async function CategoriePage(props: Props) {
           <div className="flex flex-col gap-16">
             {CATEGORIES_NIVEAU.includes(code) && aLaFonction(capacites, "niveaux") && <ComparatifNiveaux chemin={chemin} criteres={criteres} facettes={reponse.data.facettes} />}
             <ListeArticles chemin={chemin} nom={contenu.titre} criteres={criteres} reponse={reponse.data} site={SITE_URL} />
+            {contenu.conseil && <ConseilMateriel {...contenu.conseil} />}
             <Questions titre={`${contenu.titre} : vos questions`} questions={contenu.questions} />
           </div>
         </Section>

@@ -47,6 +47,7 @@ export function BlogCasClientPromo() {
                 src="/images/blog/cas-clients.webp" 
                 alt="Aperçu des cas clients Trinexta"
                 fill
+                sizes="(min-width: 480px) 448px, 100vw"
                 className="object-cover" 
               />
               

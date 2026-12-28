@@ -48,3 +48,11 @@ export const trackEvent = (name: string, params: MesureParams = {}): void => {
 export const trackLead = (params: MesureParams = {}): void => {
   trackEvent("generate_lead", params);
 };
+
+/** Événement d'un lien de contact direct. Le numéro et l'adresse ne sont jamais transmis. */
+export function evenementLien(href: string | null | undefined): "click_phone" | "click_email" | null {
+  if (!href) return null;
+  if (/^tel:/i.test(href)) return "click_phone";
+  if (/^mailto:/i.test(href)) return "click_email";
+  return null;
+}
