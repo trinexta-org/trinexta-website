@@ -87,7 +87,7 @@ export const ACCUEIL_FAQ: { question: string; answer: string }[] = [
   {
     question: "Faut-il s'engager sur une longue durée ?",
     answer:
-      "Le contrat Sérénité est conclu pour 12 mois, avec un préavis de 2 mois. Si vous résiliez par écrit dans les 30 jours qui suivent la mise en service, le premier mois est remboursé.",
+      "Le contrat Sérénité est conclu pour 12 mois, avec un préavis de 2 mois. Il est ensuite renouvelé par périodes de 12 mois.",
   },
 ]
 
