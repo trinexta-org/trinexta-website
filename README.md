@@ -14,7 +14,7 @@ Refonte du site Trinexta — Next.js 16 + Sanity + PostgreSQL + Prisma 7.
 
 ## Prerequis
 
-- Node.js >= 22 ([nvm](https://github.com/nvm-sh/nvm) recommande)
+- Node.js 26.15.1, version exacte dans `.nvmrc` ([nvm](https://github.com/nvm-sh/nvm) recommande)
 - PostgreSQL >= 17
 - Git
 

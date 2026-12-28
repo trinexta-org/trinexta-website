@@ -2,7 +2,7 @@
 
 ## Prérequis
 
-- Node.js >= 22 ([nvm](https://github.com/nvm-sh/nvm) recommandé)
+- Node.js 26.15.1, version exacte dans `.nvmrc` ([nvm](https://github.com/nvm-sh/nvm) recommandé)
 - PostgreSQL >= 17
 - Accès Sanity — demander au tech lead
 
