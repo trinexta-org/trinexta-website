@@ -137,6 +137,7 @@ export function PortableTextArticle({ value }: PortableTextArticleProps) {
                 alt={value.alt || value.legende || "Illustration"}
                 width={900}
                 height={600}
+                sizes="(min-width: 1024px) 440px, (min-width: 768px) 46vw, 92vw"
                 className="w-full object-cover hover:scale-[1.02] transition-transform duration-700"
               />
             </div>
