@@ -206,6 +206,7 @@ Code : `src/lib/boutique/api.ts`. Les pages `/boutique` lisent le catalogue dans
 
 | Date | Événement | Lien |
 |---|---|---|
+| 28/12/2026 | Mesure d'audience : événements GA4 `contact_start`, `click_phone` et `click_email` ajoutés, après accord du visiteur seulement ; ni numéro, ni adresse, ni valeur saisie transmis. Aucun nouveau traceur ni sous-traitant | PR feat/seo-conversion-cahier-des-charges |
 | 28/12/2026 | Formulaire de contact : les choix facultatifs laissés vides (nombre de postes, moment du rappel) bloquaient l'envoi sans message ; corrigé, avec un message si l'envoi est refusé. Mêmes données collectées | PR fix/formulaire-contact-envoi |
 | 06/12/2026 | Boutique : la demande de cotation passe sur la boutique (boutique.trinexta.fr/commande/cotation, espace client) : formulaire complet et compte obligatoire, traitement décrit dans le dossier de conformité de l'espace client. Le site ne transmet que le panier encodé (aucune donnée personnelle) ; le stockage de session `trinexta_boutique_cotation` et le préremplissage du formulaire de contact sont retirés | PR feat/boutique-cotation-compte |
 | 06/12/2026 | Boutique : demande de cotation à partir de 10 postes. Elle passe par le formulaire de contact existant (même route `POST /api/contact`, mêmes protections et même conservation), le panier y arrive par le stockage de session `trinexta_boutique_cotation` (ajouté à la politique cookies). Aucune nouvelle donnée personnelle | PR feat/boutique-cotation |
