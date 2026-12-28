@@ -1,5 +1,6 @@
 import type { ServicePageProps } from "@/components/services/ServicePage";
 import { DIAGNOSTIC_LIEN } from "@/data/diagnostic";
+import { casLies } from "@/data/cas-clients";
 
 // Page /cybersecurite : textes de la fiche 06 du dossier final (23/10/2026).
 // Aucun prix ici : les montants vivent uniquement sur /serenite.
@@ -14,9 +15,9 @@ export const cybersecuriteData: ServicePageProps = {
     titlePart1: "Cybersécurité pour TPE et PME",
     titlePart2: "en Essonne",
     description:
-      "Un e-mail piégé, un mot de passe réutilisé, un poste sans mises à jour : la plupart des attaques contre les petites entreprises passent par là.\n\nNous fermons ces portes, surveillons vos postes et vous accompagnons quand une alerte survient, depuis notre bureau d'Évry-Courcouronnes.",
-    ctaText: "Faire le point sur ma sécurité",
-    ctaHref: "/contact#formulaire",
+      "Un compte compromis ou un ordinateur infecté peut perturber toute une équipe. TRINEXTA protège l'informatique de votre entreprise : protection des postes, réglages de sécurité et sensibilisation de vos collaborateurs.\n\nQuand une alerte survient, une équipe basée à Évry-Courcouronnes vous accompagne.",
+    ctaText: "Échanger sur mes risques informatiques",
+    ctaHref: "/contact?besoin=cyber#formulaire",
     secondaryCta: {
       text: "Je pense avoir été piraté",
       href: "/charte-assistance",
@@ -29,6 +30,10 @@ export const cybersecuriteData: ServicePageProps = {
 
   problem: {
     subtitle: "Ce qui arrive vraiment",
+    transition: {
+      line1: "Les risques informatiques",
+      line2: "qui menacent votre entreprise",
+    },
     title: "Les attaques qui touchent vraiment les TPE et PME",
     description:
       "Les petites entreprises ne sont pas trop petites pour être visées : elles ont souvent moins de protections. Les attaques les plus courantes ne demandent aucune technique avancée, seulement une porte restée ouverte. Le jour de l'incident, la différence se fait entre une entreprise qui sait qui appeler et quoi couper, et une entreprise qui improvise.",
@@ -130,7 +135,7 @@ export const cybersecuriteData: ServicePageProps = {
         ],
         cta: {
           text: "Demander une proposition",
-          href: "/contact?type=devis&offre=serenite",
+          href: "/contact?type=devis&offre=serenite#formulaire",
         },
       },
     ],
@@ -193,8 +198,8 @@ export const cybersecuriteData: ServicePageProps = {
         desc: "Vos équipes savent-elles qui prévenir face à un e-mail douteux ?",
       },
     ],
-    ctaText: "Faire le point sur ma sécurité",
-    ctaHref: "/contact#formulaire",
+    ctaText: "Échanger sur mes risques informatiques",
+    ctaHref: "/contact?besoin=cyber#formulaire",
   },
 
   benefits: {
@@ -301,7 +306,14 @@ export const cybersecuriteData: ServicePageProps = {
     note: "Cas client anonymisé. Résultats intermédiaires au 14 octobre 2026.",
   },
 
+  relatedCases: casLies("cybersecurite-tpe-essonne", "messagerie-partagee-securisee-agence-immobiliere-corbeil-essonnes"),
+
   faq: [
+    {
+      question: "Le diagnostic gratuit de site web suffit-il à savoir si mon entreprise est protégée ?",
+      answer:
+        "Non. Le [diagnostic public de site web](/diagnostic-securite) examine des signaux visibles de l'extérieur sur votre site. Il ne regarde ni vos postes, ni vos comptes, ni vos sauvegardes : ces points relèvent d'un état des lieux de votre parc, mené avec vous.",
+    },
     {
       question: "Quelle différence entre un antivirus et un EDR ?",
       answer:
@@ -335,8 +347,8 @@ export const cybersecuriteData: ServicePageProps = {
     line3: "de votre entreprise ?",
     description:
       "Un échange avec un technicien suffit pour repérer les urgences : postes sans protection, comptes sans double authentification, sauvegarde jamais testée. Ou appelez le 09 78 25 07 46.",
-    buttonText: "Faire le point sur ma sécurité",
-    buttonHref: "/contact#formulaire",
+    buttonText: "Échanger sur mes risques informatiques",
+    buttonHref: "/contact?besoin=cyber#formulaire",
   },
 
   schemaOverride: {

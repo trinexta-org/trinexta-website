@@ -6,15 +6,31 @@ import { FaqSection } from "@/components/shared/FaqSection"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { charteAssistanceData, FAQ_CHARTE_ASSISTANCE } from "@/data/charte-assistance"
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd"
+import { OG_IMAGE } from "@/lib/seo/og"
 
 const DESCRIPTION =
   "Un compte ou un poste semble piraté ? Retrouvez les premiers gestes, les informations à conserver et les modalités de contact de TRINEXTA."
 
+const TITLE = "Compte ou ordinateur piraté : que faire ?"
+
 export const metadata: Metadata = {
-  title: "Compte ou ordinateur piraté : que faire ?",
+  title: TITLE,
   description: DESCRIPTION,
   alternates: {
     canonical: "/charte-assistance",
+  },
+  openGraph: {
+    title: `${TITLE} | TRINEXTA`,
+    description: DESCRIPTION,
+    url: "/charte-assistance",
+    type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${TITLE} | TRINEXTA`,
+    description: DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 }
 

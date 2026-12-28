@@ -23,12 +23,12 @@ export const SERENITE_DEFINITION_SANS_PRIX =
 
 export const SERENITE_HERO = {
   titlePart1: "Sérénité :",
-  titlePart2: "entretenir, protéger et suivre votre informatique",
+  titlePart2: "votre contrat de maintenance et de suivi informatique",
   accroche: "Vos postes surveillés et entretenus, vos équipes sensibilisées, votre parc suivi dans un espace client.",
   description:
-    "Une offre unique pour les TPE et PME, à partir du premier poste. L'assistance aux utilisateurs, Microsoft 365 au quotidien, la sauvegarde et les interventions sur site s'ajoutent en option, selon vos besoins.",
+    "Le socle associe supervision, maintenance préventive, protection EDR et sensibilisation, à partir du premier poste. L'assistance aux utilisateurs, Microsoft 365 au quotidien, la sauvegarde et les interventions sur site s'ajoutent en option, selon vos besoins.",
   baseline: "L'humain avant les tickets.",
-  ctaPrimary: { label: "Demander ma proposition Sérénité", href: SERENITE_DEVIS_HREF },
+  ctaPrimary: { label: "Obtenir une proposition Sérénité", href: SERENITE_DEVIS_HREF },
   ctaSecondary: { label: "Voir le contenu de l'offre", href: "#offres" },
 } as const;
 
@@ -218,7 +218,7 @@ export const SERENITE_CTA = {
   line3: "Sérénité",
   description:
     "Indiquez votre nombre de postes et les options qui vous intéressent : nous revenons vers vous avec une proposition écrite. Téléphone : 09 78 25 07 46, du lundi au vendredi, de 8 h 30 à 19 h.",
-  ctaLabel: "Demander ma proposition Sérénité",
+  ctaLabel: "Obtenir une proposition Sérénité",
   ctaHref: SERENITE_DEVIS_HREF,
 } as const;
 

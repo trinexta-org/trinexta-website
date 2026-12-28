@@ -318,9 +318,9 @@ export default async function CaseClientDetailPage({
         line1="Votre situation"
         line2="ressemble à"
         line3="ce cas ?"
-        description="Si votre situation ressemble à ce cas, on peut vous aider à poser un cadre plus propre, plus sûr et plus simple à piloter."
-        ctaLabel="Contacter TRINEXTA"
-        ctaHref="/contact"
+        description="Décrivez-nous votre situation : nous étudions ce qui peut être corrigé, puis nous vous envoyons une proposition écrite. Du lundi au vendredi, de 8 h 30 à 19 h, au 09 78 25 07 46."
+        ctaLabel="Parler de mon besoin informatique"
+        ctaHref="/contact#formulaire"
       />
     </main>
   )

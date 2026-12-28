@@ -61,7 +61,7 @@ export function TransitionTitle({
               ${isDark ? "!text-white" : "text-primary"}
             `}
           >
-            {line1}
+            {line1}{" "}
             <br />
             <span className="text-secondary-strong">
               {line2}

@@ -1,4 +1,5 @@
 import type { ServicePageProps } from "@/components/services/ServicePage";
+import { casLies } from "@/data/cas-clients";
 
 // Page /microsoft-365 : textes de la fiche 08 du dossier final (23/10/2026).
 // Aucun prix ici. Retirés : « partenaire certifié », « sans aucune coupure »,
@@ -12,9 +13,9 @@ export const microsoft365Data: ServicePageProps = {
     titlePart1: "Microsoft 365",
     titlePart2: "pour TPE et PME en Essonne",
     description:
-      "Microsoft 365 est souvent installé vite et réglé une fois pour toutes : des licences payées pour rien, des fichiers partagés sans contrôle, des comptes sans double authentification.\n\nNous migrons, sécurisons et administrons votre environnement pour qu'il serve votre travail, et qu'un collaborateur sache à qui parler quand quelque chose bloque.",
-    ctaText: "Faire le point sur mon Microsoft 365",
-    ctaHref: "/contact#formulaire",
+      "Outlook, Teams, comptes et fichiers partagés : nous migrons, sécurisons et administrons votre environnement Microsoft 365, selon le périmètre convenu.\n\nVos collaborateurs savent à qui parler quand quelque chose bloque, et vous savez quelles licences vous payez.",
+    ctaText: "Parler de Microsoft 365",
+    ctaHref: "/contact?besoin=infogerance#formulaire",
     secondaryCta: {
       text: "Découvrir l'offre Sérénité",
       href: "/serenite",
@@ -23,6 +24,10 @@ export const microsoft365Data: ServicePageProps = {
 
   problem: {
     subtitle: "Ce que nous voyons le plus souvent",
+    transition: {
+      line1: "Les problèmes Microsoft 365",
+      line2: "qui ralentissent vos équipes",
+    },
     title: "Les problèmes que nous voyons le plus souvent",
     description:
       "Microsoft 365 n'est pas un simple abonnement de messagerie : mal réglé, il coûte plus qu'il ne devrait et expose les comptes de l'entreprise. Au quotidien, vos collaborateurs passent par notre [support informatique](/support-informatique) pour leurs questions sur Outlook, Teams ou OneDrive.",
@@ -152,7 +157,7 @@ export const microsoft365Data: ServicePageProps = {
     ],
     cta: {
       text: "Préparer ma migration",
-      href: "/contact#formulaire",
+      href: "/contact?besoin=infogerance#formulaire",
     },
   },
 
@@ -206,7 +211,14 @@ export const microsoft365Data: ServicePageProps = {
     ctaHref: "/charte-assistance",
   },
 
+  relatedCases: casLies("messagerie-partagee-securisee-agence-immobiliere-corbeil-essonnes", "departs-collaborateurs-comptes-licences-cabinet-comptable-essonne"),
+
   faq: [
+    {
+      question: "Comment sécuriser les comptes Microsoft 365 de mon entreprise ?",
+      answer:
+        "Commencez par quatre points : la double authentification pour tous, des comptes d'administration séparés des comptes du quotidien, la suppression des comptes des anciens salariés et le contrôle des règles de transfert de messagerie. Nous vérifions ces réglages lors de l'état des lieux.",
+    },
     {
       question: "Risque-t-on de perdre des données pendant la migration ?",
       answer:
@@ -245,8 +257,8 @@ export const microsoft365Data: ServicePageProps = {
     line3: "est-il bien réglé ?",
     description:
       "Nous regardons avec vous vos licences, vos comptes et vos partages, et nous vous disons ce qui mérite d'être corrigé en premier. Du lundi au vendredi, de 8 h 30 à 19 h, au 09 78 25 07 46.",
-    buttonText: "Faire le point sur mon Microsoft 365",
-    buttonHref: "/contact#formulaire",
+    buttonText: "Parler de Microsoft 365",
+    buttonHref: "/contact?besoin=infogerance#formulaire",
   },
 
   schemaOverride: {

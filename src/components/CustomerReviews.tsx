@@ -21,7 +21,7 @@ const avisAncienNom = affiches.filter(ancienNom);
 const reviews = [...avisMarque, ...avisAncienNom];
 
 /**
- * `principal` : seule la liste mobile porte les titres (h4) des auteurs. Les colonnes animées
+ * `principal` : seule la liste mobile porte les titres (h3) des auteurs. Les colonnes animées
  * du bureau répètent les mêmes avis : leurs auteurs sont en simple texte, et les copies qui
  * bouclent l'animation sont masquées aux lecteurs d'écran et au clavier.
  */
@@ -46,7 +46,7 @@ function ReviewCard({ review, principal = false, copie = false }: { review: Revi
             </div>
             <div>
               {principal ? (
-                <Heading as="h4" className="text-primary text-base leading-tight">
+                <Heading as="h3" className="text-primary text-base leading-tight">
                   {author}
                 </Heading>
               ) : (

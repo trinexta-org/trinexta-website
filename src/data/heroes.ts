@@ -12,7 +12,7 @@ export type HomeHeroSlide = {
 
 // h1 fixe de l'accueil, porte la requete cible (prestataire informatique a Evry).
 // Les titres des slides tournent et ne sont que des accroches.
-export const homeHeroH1 = "Prestataire informatique pour TPE et PME à Évry-Courcouronnes"
+export const homeHeroH1 = "Votre prestataire informatique à Évry et en Essonne"
 
 // Message fixe (recommandation de la revue du 23/10) : une promesse, pas de défilement.
 // Aucun prix ici : les montants restent sur /serenite.
@@ -20,7 +20,7 @@ export const homeHeroSlides: HomeHeroSlide[] = [
   {
     title: "Votre informatique *suivie.* Une équipe qui connaît votre entreprise.",
     subtitle:
-      "Assistance aux collaborateurs, maintenance des postes et protection informatique : TRINEXTA accompagne les TPE et PME depuis Évry-Courcouronnes, à distance et sur site en Île-de-France.",
+      "Un ordinateur en panne, des fichiers inaccessibles ou des mises à jour qui s'accumulent ? TRINEXTA accompagne les TPE et PME dans le suivi, la sécurité et le dépannage de leur informatique, à distance et sur site.",
   },
 ]
 
