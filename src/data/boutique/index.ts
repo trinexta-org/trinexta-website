@@ -98,6 +98,14 @@ export interface ContenuCategorie {
   intro: string
   /** Questions qu'un acheteur pose à un moteur ou à une IA avant d'acheter. */
   questions: { question: string; reponse: string }[]
+  /** Aide au choix détaillée, sous la liste des produits. */
+  conseil?: Conseil
+}
+
+export interface Conseil {
+  titre: string
+  paragraphes: readonly string[]
+  cta: string
 }
 
 const SANS_QUESTIONS: ContenuCategorie["questions"] = []
@@ -188,9 +196,40 @@ export const CONTENU_CATEGORIES: Record<CodeCategorie, ContenuCategorie> = {
   impression: {
     titre: "Impression",
     seoTitre: "Imprimantes et impression pour entreprise",
-    description: "Imprimantes et matériel d'impression pour entreprise : prix HT et TTC.",
+    description:
+      "Imprimantes et multifonctions pour TPE et PME : comment choisir, prix HT et TTC, installation et partage sur le réseau possibles par TRINEXTA.",
     intro: "Pour un petit bureau, une imprimante réseau partagée revient souvent moins cher qu'une imprimante par poste.",
-    questions: SANS_QUESTIONS,
+    questions: [
+      {
+        question: "Laser ou jet d'encre pour un bureau ?",
+        reponse:
+          "Laser noir et blanc pour des factures, des contrats et des courriers : l'impression est rapide et le toner ne sèche pas si vous imprimez peu. Couleur si vos devis ou vos présentations en ont besoin. Comparez aussi le prix et la capacité des consommables, pas seulement celui de l'imprimante.",
+      },
+      {
+        question: "Faut-il une imprimante multifonction ?",
+        reponse:
+          "Oui si vous numérisez ou copiez des documents, par exemple des pièces signées ou des justificatifs. Une imprimante simple suffit quand vous ne faites qu'imprimer.",
+      },
+      {
+        question: "Comment partager une imprimante entre plusieurs postes ?",
+        reponse:
+          "Reliez-la au réseau du bureau, par câble ou en Wi-Fi, plutôt qu'à un seul ordinateur : chacun imprime même quand le poste du collègue est éteint. Vérifiez la connectique dans la fiche technique avant de commander.",
+      },
+      {
+        question: "Pouvez-vous installer l'imprimante dans nos locaux ?",
+        reponse:
+          "Oui, sur proposition : raccordement au réseau, installation sur les postes, réglage de la numérisation et essai avec vos équipes.",
+      },
+    ],
+    conseil: {
+      titre: "Choisir une imprimante pour votre entreprise",
+      paragraphes: [
+        "Trois questions suffisent pour écarter la plupart des modèles : combien de pages imprimez-vous par mois, avez-vous besoin de la couleur, et combien de personnes s'en serviront ? Un volume régulier justifie une laser avec des cartouches de grande capacité ; une impression de temps en temps, un modèle simple.",
+        "Regardez ensuite la numérisation. Un chargeur automatique change la journée d'un service qui scanne des liasses de factures. L'impression recto verso, elle, réduit le papier sans que personne ait à y penser.",
+        "Le modèle qu'il vous faut n'est pas dans la liste ? Décrivez-nous votre usage : nous cherchons une référence adaptée et vous envoyons une proposition.",
+      ],
+      cta: "Demander un conseil",
+    },
   },
   telephonie: {
     titre: "Téléphonie",
@@ -233,9 +272,41 @@ export const KITS_CONTENU = {
   titre: "Kits poste de travail",
   seoTitre: "Kits poste de travail pour équiper un collaborateur",
   description:
-    "Kits poste bureautique : portable, écran, station d'accueil, clavier, souris et sacoche, ou PC et écran seuls. Variantes 16 ou 32 Go, un ou deux écrans, et un Pack Entrepreneur avec imprimante.",
+    "Kits pour équiper un nouveau salarié : portable, écran, station d'accueil et accessoires. 16 ou 32 Go, un ou deux écrans, prix HT et TTC.",
   intro:
     "Un nouvel arrivant, un poste à remplacer : le kit réunit tout ce qu'il faut pour un bureau complet, choisi par nos techniciens. Vous choisissez la mémoire et le nombre d'écrans, le reste est prévu.",
+  listeTitre: "Les kits proposés",
+  conseil: {
+    titre: "Équiper un nouveau salarié sans rien oublier",
+    paragraphes: [
+      "Un poste incomplet se remarque le premier matin : pas de câble pour l'écran, pas de casque pour la visio, une station d'accueil incompatible. Un kit réunit des éléments choisis pour fonctionner ensemble, du portable à la sacoche.",
+      "Le matériel ne fait pas tout. Il reste à créer le compte et la messagerie, installer les logiciels, donner les bons accès et relier l'imprimante. TRINEXTA peut préparer le poste avant l'arrivée de votre collaborateur, puis l'installer dans vos locaux, sur proposition.",
+      "Passez commande assez tôt : la disponibilité est indiquée sur chaque kit et confirmée à la commande.",
+    ],
+    cta: "Préparer l'arrivée d'un collaborateur",
+  } satisfies Conseil,
+  questions: [
+    {
+      question: "Que contient un kit poste de travail ?",
+      reponse:
+        "Selon la formule : l'ordinateur et son ou ses écrans, ou le poste complet avec station d'accueil, clavier, souris, casque et sacoche. La composition exacte, référence par référence, figure sur la page de chaque kit.",
+    },
+    {
+      question: "Kit complet ou PC et écran seuls ?",
+      reponse:
+        "Kit complet pour un poste créé de zéro. PC et écran seuls quand le collaborateur garde son clavier, sa souris et son casque.",
+    },
+    {
+      question: "Un ou deux écrans, 16 ou 32 Go ?",
+      reponse:
+        "16 Go et un écran pour la bureautique et la messagerie. Deux écrans pour la comptabilité, la gestion et les métiers qui comparent des documents. 32 Go si un logiciel métier lourd reste ouvert toute la journée.",
+    },
+    {
+      question: "Pouvez-vous configurer le poste avant la livraison ?",
+      reponse:
+        "Oui, sur proposition : comptes, messagerie, logiciels et accès sont préparés dans nos locaux d'Évry-Courcouronnes, puis le poste est installé chez vous.",
+    },
+  ],
 }
 
 /** Aide au choix, si l'API n'en fournit pas pour un kit. */

@@ -16,6 +16,7 @@ import { AIDE_FORMULE_KIT, AIDE_KIT_PAR_DEFAUT, COTATION_TEXTES, KITS_CONTENU, l
 import { groupesChoix } from "@/lib/boutique/variantes-kit"
 import { aLaFonction, boutique } from "@/lib/boutique/api"
 import { euros, type Params } from "@/lib/boutique/format"
+import { couper } from "@/lib/boutique/identite"
 import { kitJsonLd } from "@/lib/boutique/seo"
 import { ETAPE_ACCUEIL, ETAPE_BOUTIQUE, SITE_URL } from "@/lib/boutique/site"
 import { cn } from "@/lib/utils"
@@ -34,7 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ecrans.length > 1 ? "un ou deux écrans" : ecrans.length ? "un écran" : null,
     k.variantes.some((v) => v.formule === "essentiel") ? "kit complet ou PC + écran" : null,
   ].filter(Boolean)
-  const description = `${k.nom} : ${k.description ?? "poste de travail complet."} À partir de ${euros(k.aPartirDe.ttc)} TTC${configurations.length ? `, ${configurations.join(", ")}` : ""}.`
+  const description = couper(
+    `${k.nom}, à partir de ${euros(k.aPartirDe.ttc)} TTC${configurations.length ? ` : ${configurations.join(", ")}` : ""}. ${k.description ?? "Poste de travail complet, installation possible par TRINEXTA."}`,
+    155,
+  )
   const url = `/boutique/kits/${k.slug}`
   return {
     title: k.nom,
