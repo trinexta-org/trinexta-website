@@ -99,7 +99,7 @@ export const SERENITE_PILIERS = [
 export const SERENITE_ENGAGEMENTS = [
   { title: "État des lieux offert", desc: "Nous examinons votre parc avant toute proposition." },
   { title: "0 € de mise en service", desc: "Aucun frais pour déployer les outils sur vos postes." },
-  { title: "Premier mois remboursé", desc: "Résiliation écrite dans les 30 jours suivant la mise en service : le premier mois est remboursé et le contrat s'arrête sans préavis." },
+  { title: "Conditions écrites", desc: "Engagement de 12 mois, préavis de 2 mois : tout figure dans votre proposition avant signature." },
   { title: "Réversibilité", desc: "En fin de contrat, nous vous remettons l'inventaire, la documentation et les accès." },
 ] as const;
 
@@ -251,7 +251,7 @@ export const SERENITE_FAQ: { question: string; answer: string }[] = [
   {
     question: "Et si je ne suis pas satisfait ?",
     answer:
-      "Si vous résiliez par écrit dans les 30 jours qui suivent la mise en service, nous remboursons le premier mois et le contrat s'arrête sans préavis. Les achats de matériel ou de licences restent dus.",
+      "Dites-le-nous dès le premier point qui ne va pas : nous le reprenons avec vous et nous corrigeons. Le contrat court jusqu'à son échéance, avec un préavis de 2 mois. Le matériel et les licences commandés pour vous restent dus.",
   },
   {
     question: "Que se passe-t-il à la fin du contrat ?",
