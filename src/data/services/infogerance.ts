@@ -176,7 +176,6 @@ export const infogeranceData: ServicePageProps = {
         desc: "Surveiller et entretenir, protéger, former et sensibiliser, piloter et rendre compte : une offre unique facturée par poste et par mois, l'assistance aux utilisateurs en option.",
         points: [
           "Engagement de 12 mois, préavis de 2 mois",
-          "Premier mois remboursé si vous résiliez dans les 30 jours suivant la mise en service",
           "Aucun frais de mise en service, état des lieux offert",
         ],
         cta: {
@@ -270,7 +269,7 @@ export const infogeranceData: ServicePageProps = {
     items: [
       {
         title: "Facturation et durée",
-        desc: "Par poste et par mois, prix fixé dans votre proposition, sans frais de mise en service. Engagement de 12 mois, préavis de 2 mois. Premier mois remboursé en cas de résiliation écrite dans les 30 jours suivant la mise en service. Rapport mensuel et bilan annuel.",
+        desc: "Par poste et par mois, prix fixé dans votre proposition, sans frais de mise en service. Engagement de 12 mois, préavis de 2 mois. Rapport mensuel et bilan annuel.",
       },
       {
         title: "Horaires et délais",
@@ -311,7 +310,7 @@ export const infogeranceData: ServicePageProps = {
     {
       question: "Faut-il s'engager sur une durée minimale ?",
       answer:
-        "Oui, 12 mois, avec un préavis de 2 mois. Si vous résiliez par écrit dans les 30 jours qui suivent la mise en service, le premier mois est remboursé.",
+        "Oui, 12 mois, avec un préavis de 2 mois. Le contrat est ensuite renouvelé par périodes de 12 mois. Le matériel et les licences commandés pour vous restent dus.",
     },
     {
       question: "L'infogérance est-elle adaptée à une entreprise de moins de 10 salariés ?",
