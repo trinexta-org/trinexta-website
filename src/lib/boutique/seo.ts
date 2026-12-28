@@ -1,5 +1,6 @@
 import type { JsonLdValue } from "@/components/seo/JsonLd"
 import { montantSchema } from "./format"
+import { nomComplet } from "./identite"
 import type { Article, ArticleResume, Caracteristique, Disponibilite, Kit } from "./types"
 
 // Données structurées de la boutique (schema.org). Prix : TTC en euros, tel que l'API le donne.
@@ -43,7 +44,7 @@ export function produitJsonLd(a: Article, url: string, images: string[]): Objet 
   const produit: Objet = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: a.nom,
+    name: nomComplet(a),
     url,
     category: a.categorie.libelle,
     offers: {

@@ -15,13 +15,32 @@ import { TechnicienPricing } from "@/components/technicien-sous-regie/Technicien
 import { TechnicienAssurances } from "@/components/technicien-sous-regie/TechnicienAssurances";
 import { FinalCTA } from "@/components/FinalCTA";
 import { REGIE_ALTERNATIVES, REGIE_FAQ, REGIE_HERO, TALENTERO_URL } from "@/data/technicien-sous-regie";
+import { OG_IMAGE } from "@/lib/seo/og";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
+import { serviceJsonLd } from "@/lib/seo/service";
+
+const TITLE = "Technicien informatique en régie Île-de-France";
+const DESCRIPTION =
+  "Besoin de renforcer votre équipe informatique ? Nous étudions les compétences, la durée, le lieu et les disponibilités avant de vous proposer un profil.";
 
 export const metadata: Metadata = {
-  title: "Technicien informatique en régie",
-  description:
-    "Besoin de renfort informatique dans votre organisation ? TRINEXTA étudie les missions en régie selon les compétences, le périmètre et les disponibilités.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "/technicien-sous-regie",
+  },
+  openGraph: {
+    title: `${TITLE} | TRINEXTA`,
+    description: DESCRIPTION,
+    url: "/technicien-sous-regie",
+    type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${TITLE} | TRINEXTA`,
+    description: DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -41,6 +60,16 @@ export default function TechnicienSousRegiePage() {
   return (
     <main className="bg-primary min-h-screen relative pb-24">
       <JsonLd data={faqJsonLd} />
+      <JsonLd
+        data={serviceJsonLd({
+          nom: "Technicien informatique en régie",
+          type: "Mise à disposition de techniciens informatiques",
+          description: DESCRIPTION,
+          chemin: "/technicien-sous-regie",
+          zones: ["Île-de-France"],
+        })}
+      />
+      <BreadcrumbJsonLd items={[{ name: "Accueil", url: "/" }, { name: TITLE, url: "/technicien-sous-regie" }]} />
 
       {/* =========================================================
           BLOC SOMBRE
@@ -157,8 +186,8 @@ export default function TechnicienSousRegiePage() {
         line2="pour renforcer"
         line3="votre équipe ?"
         description="Dites-nous le profil, la durée et le lieu de la mission : nous revenons vers vous avec une proposition écrite. Du lundi au vendredi, de 8 h 30 à 19 h, au 09 78 25 07 46."
-        ctaLabel="Décrire mon besoin"
-        ctaHref="/contact#formulaire"
+        ctaLabel="Échanger sur une mission"
+        ctaHref="/contact?besoin=regie#formulaire"
       />
 
       {/* =========================================================

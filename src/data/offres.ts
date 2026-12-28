@@ -18,5 +18,5 @@ export function isOffreSlug(value: string | null | undefined): value is OffreSlu
 
 /** Lien du formulaire de contact pré-qualifié pour une offre (demande de devis). */
 export function getOffreContactHref(slug: OffreSlug = "serenite") {
-  return `/contact?type=devis&offre=${slug}`;
+  return `/contact?type=devis&offre=${slug}#formulaire`;
 }

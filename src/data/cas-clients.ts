@@ -632,3 +632,26 @@ export const homeCaseClient: CaseClient | undefined = homeCase && {
       "Cinq postes sous Office 2007, 8 Go de RAM saturés et des sauvegardes sur clé USB : le parc a été modernisé sans tout remplacer, avec Microsoft 365, 16 Go de mémoire et des écrans Dell 27 pouces.",
   },
 }
+
+/** Extrait d'un cas client, juste ce qu'il faut pour le lier depuis une page service. */
+export interface CasLie {
+  href: string
+  image: string
+  contexte: string
+  titre: string
+  resultat: string
+}
+
+export function casLies(...slugs: string[]): CasLie[] {
+  return slugs.map((slug) => {
+    const cas = getCaseClientBySlug(slug)
+    if (!cas) throw new Error(`Cas client inconnu : ${slug}`)
+    return {
+      href: `/cas-clients/${cas.slug}`,
+      image: cas.cardImage,
+      contexte: `${cas.sectorLabel} · ${cas.size}`,
+      titre: cas.title,
+      resultat: cas.cardResult,
+    }
+  })
+}

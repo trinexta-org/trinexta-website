@@ -21,6 +21,9 @@ import { BreadcrumbJsonLd } from "../seo/BreadcrumbJsonLd";
 import { usePresence } from "@/hooks/usePresence";
 import { useCrossfade } from "@/hooks/useCrossfade";
 import { WaveDivider } from "@/components/ui/WaveDivider";
+import { LigneTelephone } from "@/components/shared/LigneTelephone";
+import { CasLies } from "@/components/cas-clients/CasLies";
+import type { CasLie } from "@/data/cas-clients";
 
 const bentoImageExtOverrides: Record<string, string> = {
   "infogerance/1": "webp",
@@ -248,6 +251,9 @@ export interface ServicePageProps {
     intro: string;
     items: string[];
   };
+
+  /** Cas clients qui illustrent ce service, affichés avant le CTA final. */
+  relatedCases?: CasLie[];
 
   faq: Array<{
     question: string;
@@ -636,6 +642,7 @@ export function ServicePage({
   incidentResponse,
   expertise,
   caseStudy,
+  relatedCases,
   faq,
   cta,
   schemaOverride,
@@ -820,6 +827,8 @@ export function ServicePage({
               )}
             </div>
 
+            <LigneTelephone />
+
             {hero.tertiaryLink && (
               <p className="mt-5 text-sm md:text-base">
                 <Link
@@ -908,7 +917,7 @@ export function ServicePage({
             >
               <Image
                 src={`/images/services/${serviceSlug}/problem-1.jpg`}
-                alt="Problème informatique"
+                alt=""
                 fill
                 sizes="(min-width: 1024px) 38vw, (min-width: 640px) 56vw, 75vw"
                 className="object-cover"
@@ -936,7 +945,7 @@ export function ServicePage({
             >
               <Image
                 src={`/images/services/${serviceSlug}/problem-2.jpg`}
-                alt="Frustration informatique"
+                alt=""
                 fill
                 sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 60vw"
                 className="object-cover"
@@ -1064,6 +1073,7 @@ export function ServicePage({
                         src={bentoImageSrc(serviceSlug, imageIndex)}
                         alt={feat.title}
                         fill
+                        sizes="100vw"
                         className="object-cover"
                       />
 
@@ -1145,6 +1155,7 @@ export function ServicePage({
                   src={bentoImageSrc(serviceSlug, 1)}
                   alt={offerFeatures[modalDataIndex]?.title ?? ""}
                   fill
+                  sizes="(min-width: 768px) 640px, 100vw"
                   className="object-cover opacity-30"
                 />
 
@@ -1741,6 +1752,12 @@ export function ServicePage({
               </dl>
             </div>
           </div>
+        </Section>
+      )}
+
+      {relatedCases && relatedCases.length > 0 && (
+        <Section id="cas-lies" className="bg-surface pb-16 md:pb-24">
+          <CasLies cas={relatedCases} />
         </Section>
       )}
 

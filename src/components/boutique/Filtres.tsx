@@ -10,6 +10,9 @@ const pastille = (actif: boolean) =>
     actif ? "bg-primary font-semibold text-white" : "text-primary hover:bg-accent",
   )
 
+/** Une liste filtrée ou triée n'est pas à explorer ; la page de catégorie elle-même est indexable et reste suivie. */
+const relListe = (href: string) => (href.includes("?") ? "nofollow" : undefined)
+
 /** Filtres en liens (aucun JavaScript) : chaque choix est une URL partageable. */
 export function Filtres({
   chemin,
@@ -49,7 +52,7 @@ export function Filtres({
           <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-strong">Marques</h2>
           <ul className="flex flex-col gap-1">
             <li>
-              <Link href={lienListe(chemin, criteres, { marque: null })} className={pastille(!criteres.marque)} rel="nofollow">
+              <Link href={lienListe(chemin, criteres, { marque: null })} className={pastille(!criteres.marque)} rel={relListe(lienListe(chemin, criteres, { marque: null }))}>
                 <span>Toutes les marques</span>
               </Link>
             </li>
@@ -75,7 +78,7 @@ export function Filtres({
           <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-strong">Niveau de gamme</h2>
           <ul className="flex flex-col gap-1">
             <li>
-              <Link href={lienListe(chemin, criteres, { niveau: null })} className={pastille(!criteres.niveau)} rel="nofollow">
+              <Link href={lienListe(chemin, criteres, { niveau: null })} className={pastille(!criteres.niveau)} rel={relListe(lienListe(chemin, criteres, { niveau: null }))}>
                 <span>Tous les niveaux</span>
               </Link>
             </li>
@@ -103,7 +106,7 @@ export function Filtres({
             <Link
               href={lienListe(chemin, criteres, { prixMin: null, prixMax: null })}
               className={pastille(criteres.prixMin === undefined && criteres.prixMax === undefined)}
-              rel="nofollow"
+              rel={relListe(lienListe(chemin, criteres, { prixMin: null, prixMax: null }))}
             >
               Tous les prix
             </Link>
@@ -141,7 +144,7 @@ export function Tri({ chemin, criteres }: { chemin: string; criteres: CriteresCa
             key={t.valeur || "pertinence"}
             href={lienListe(chemin, criteres, { tri: t.valeur || null })}
             aria-current={actif ? "true" : undefined}
-            rel="nofollow"
+            rel={relListe(lienListe(chemin, criteres, { tri: t.valeur || null }))}
             className={cn(
               "rounded-full border px-3 py-1 transition-colors",
               actif ? "border-primary bg-primary text-white" : "border-border text-primary hover:border-primary",

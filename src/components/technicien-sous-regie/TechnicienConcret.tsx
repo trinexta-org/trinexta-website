@@ -25,6 +25,7 @@ export function TechnicienConcret() {
                 src="/images/nos-offres/max-scaling.jpg" 
                 alt=""
                 fill
+                sizes="100vw"
                 className="object-cover object-center"
               />
               <div className="absolute inset-0 bg-black/60 z-0"></div>
@@ -34,6 +35,7 @@ export function TechnicienConcret() {
             src="/images/nos-offres/impulsion_concret.jpg" 
             alt=""
             fill
+            sizes="(min-width: 1400px) 1352px, 100vw"
             className="hidden md:block object-cover object-right"
           />
 

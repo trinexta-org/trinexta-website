@@ -5,6 +5,7 @@ import Image from "next/image"
 import { HeroCarousel } from "@/components/ui/HeroCarousel"
 import { Button } from "@/components/ui/Button"
 import { Heading, Text } from "@/components/ui/Typography"
+import { LigneTelephone } from "@/components/shared/LigneTelephone"
 
 interface OfferHeroProps {
   part1: string
@@ -28,7 +29,7 @@ export function OfferHero({ part1, part2, subtitles, imageSrc, announcement, cta
       staticBackground={
         <Image
           src={imageSrc}
-          alt="Offre Trinexta"
+          alt=""
           fill
           preload
           quality={50}
@@ -41,10 +42,11 @@ export function OfferHero({ part1, part2, subtitles, imageSrc, announcement, cta
       header={
         <Heading
           as="h1"
-          className="text-5xl sm:text-7xl lg:text-8xl font-extrabold leading-tight drop-shadow-xl"
+          className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] drop-shadow-xl"
         >
-          <span className="text-white">{part1}</span>{" "}
-          <span className="text-secondary-strong">{part2}</span>
+          {/* Une ligne par partie : le titre ne change pas de hauteur quand la police arrive (CLS). */}
+          <span className="text-white lg:block">{part1}</span>{" "}
+          <span className="text-secondary-soft lg:block">{part2}</span>
         </Heading>
       }
       renderSlide={(slide) => (
@@ -71,6 +73,7 @@ export function OfferHero({ part1, part2, subtitles, imageSrc, announcement, cta
             </Button>
           </Link>
         </div>
+        <LigneTelephone />
         </>
       }
     />

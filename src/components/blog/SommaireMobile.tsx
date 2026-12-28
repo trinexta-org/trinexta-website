@@ -84,10 +84,10 @@ export function SommaireMobile({ titres }: Props) {
         }`}
       >
         <div className="flex items-center justify-between p-6 border-b border-secondary/20">
-          <h3 className="text-lg font-bold text-primary flex items-center gap-2">
+          <p className="font-serif text-lg font-bold text-primary flex items-center gap-2">
             <List className="w-5 h-5 text-secondary-strong" />
             Sommaire
-          </h3>
+          </p>
           <button 
             onClick={() => setIsOpen(false)}
             className="p-2 text-primary/50 hover:text-primary bg-secondary/10 hover:bg-secondary/20 rounded-full transition-colors"

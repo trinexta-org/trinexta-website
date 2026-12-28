@@ -1,4 +1,5 @@
 import type { ServicePageProps } from "@/components/services/ServicePage";
+import { casLies } from "@/data/cas-clients";
 
 // Page /support-informatique : textes de la fiche 04 du dossier final (23/10/2026).
 // Aucun prix ici : les montants vivent uniquement sur /serenite.
@@ -8,12 +9,12 @@ export const supportInformatiqueData: ServicePageProps = {
   canonicalPath: "/support-informatique",
 
   hero: {
-    titlePart1: "Support informatique",
-    titlePart2: "pour TPE et PME à Évry-Courcouronnes",
+    titlePart1: "Support et assistance informatique",
+    titlePart2: "pour les entreprises en Essonne",
     description:
-      "Ordinateur bloqué, messagerie inaccessible, logiciel métier figé : vos collaborateurs appellent notre équipe au lieu de chercher le collègue « qui s'y connaît ».\n\nUn support humain, du premier appel jusqu'à la clôture de la demande.",
-    ctaText: "Mettre en place un support pour mon équipe",
-    ctaHref: "/contact#formulaire",
+      "Messagerie bloquée, ordinateur lent, accès impossible : décrivez votre problème à notre équipe. Nous étudions votre besoin et les modalités d'assistance adaptées à votre entreprise, sous contrat ou pour une intervention ponctuelle.\n\nUn support humain, du premier appel jusqu'à la clôture de la demande.",
+    ctaText: "Décrire mon problème",
+    ctaHref: "/contact?besoin=support#formulaire",
     secondaryCta: {
       text: "Découvrir l'offre Sérénité",
       href: "/serenite",
@@ -228,7 +229,7 @@ export const supportInformatiqueData: ServicePageProps = {
       },
     ],
     ctaText: "Être rappelé",
-    ctaHref: "/contact#formulaire",
+    ctaHref: "/contact?besoin=support#formulaire",
   },
 
   benefits: {
@@ -258,7 +259,14 @@ export const supportInformatiqueData: ServicePageProps = {
     ],
   },
 
+  relatedCases: casLies("pc-en-panne-devis-recuperes-entreprise-batiment-evry", "arrivee-nouveau-salarie-poste-pret-cabinet-conseil-paris"),
+
   faq: [
+    {
+      question: "Que faire si un poste tombe en panne ?",
+      answer:
+        "Notez le message affiché, le poste concerné et ce qui a changé récemment, puis appelez le 09 78 25 07 46, du lundi au vendredi de 8 h 30 à 19 h. Précisez combien de personnes sont bloquées : cela fixe la priorité. Nous commençons par un diagnostic à distance et nous nous déplaçons si la panne l'exige.",
+    },
     {
       question: "Quelle différence entre support informatique et infogérance ?",
       answer:
@@ -301,8 +309,8 @@ export const supportInformatiqueData: ServicePageProps = {
     line3: "qui les connaît",
     description:
       "Appelez le 09 78 25 07 46, du lundi au vendredi de 8 h 30 à 19 h, ou laissez vos coordonnées : nous vous rappelons.",
-    buttonText: "Mettre en place un support pour mon équipe",
-    buttonHref: "/contact#formulaire",
+    buttonText: "Décrire mon problème",
+    buttonHref: "/contact?besoin=support#formulaire",
   },
 
   schemaOverride: {

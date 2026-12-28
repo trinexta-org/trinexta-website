@@ -19,6 +19,16 @@ const texteFacultatif = (max: number) =>
     .transform((v) => v || undefined);
 
 /**
+ * Choix facultatif (boutons-radio). Sans sélection, react-hook-form transmet `null` (ou une chaîne vide), que
+ * `.optional()` refuse : le formulaire ne partait pas, sans aucun message. Traité comme « non renseigné ».
+ */
+const choixFacultatif = <const T extends readonly [string, ...string[]]>(valeurs: T) =>
+  z
+    .union([z.enum(valeurs), z.literal(""), z.null()])
+    .optional()
+    .transform((v) => (v ? (v as T[number]) : undefined));
+
+/**
  * Formulaire de contact TRINEXTA (même principe que Studio).
  * Toujours obligatoires : profil, besoin, prénom, nom, e-mail, téléphone (10 chiffres), suite.
  * Entreprise obligatoire seulement pour une entreprise existante ; SIRET et taille du parc facultatifs.
@@ -48,13 +58,13 @@ export const contactFormSchema = z
       .transform((v) => v?.replace(/\s/g, "") || undefined)
       .refine((v) => !v || /^\d{14}$/.test(v), "Le SIRET compte 14 chiffres"),
     ville: texteFacultatif(120),
-    postes: z.enum(POSTES_VALUES).optional(),
+    postes: choixFacultatif(POSTES_VALUES),
     offre: z.enum(OFFRE_SLUGS).optional(),
     message: texteFacultatif(5000),
     suite: z.enum(SUITE_VALUES, { message: "Rappel, rendez-vous ou message ?" }),
-    moment: z.enum(MOMENT_VALUES).optional(),
+    moment: choixFacultatif(MOMENT_VALUES),
     rdvDate: z.string().max(10).optional(),
-    rdvFormat: z.enum(RDV_FORMAT_VALUES).optional(),
+    rdvFormat: choixFacultatif(RDV_FORMAT_VALUES),
   })
   // `when` : ces vérifications tournent même si d'autres champs sont en erreur,
   // pour afficher toutes les erreurs du formulaire d'un coup.

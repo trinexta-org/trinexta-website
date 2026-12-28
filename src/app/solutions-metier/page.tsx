@@ -1,23 +1,24 @@
 import type { Metadata } from "next"
 import { ServicePage } from "@/components/services/ServicePage"
+import { casLies } from "@/data/cas-clients"
 
 export const metadata: Metadata = {
-  title: "Logiciels métier et réseau en Essonne",
-  description: "Logiciel métier inaccessible, réseau instable, téléphonie à organiser : TRINEXTA étudie les besoins de votre entreprise et coordonne les intervenants.",
+  title: "Réseau et logiciels métier en Essonne",
+  description: "Réseau instable, logiciel inaccessible, téléphonie à organiser : nous cherchons la cause et coordonnons éditeur, opérateur et fournisseur à votre place.",
   alternates: {
     canonical: "/solutions-metier",
   },
   openGraph: {
-    title: "Logiciels métier et réseau en Essonne | TRINEXTA",
-    description: "Logiciel métier inaccessible, réseau instable, téléphonie à organiser : TRINEXTA étudie les besoins de votre entreprise et coordonne les intervenants.",
+    title: "Réseau et logiciels métier en Essonne | TRINEXTA",
+    description: "Réseau instable, logiciel inaccessible, téléphonie à organiser : nous cherchons la cause et coordonnons éditeur, opérateur et fournisseur à votre place.",
     url: "/solutions-metier",
     type: "website",
     images: [{ url: "/images/og-default.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Logiciels métier et réseau en Essonne | TRINEXTA",
-    description: "Logiciel métier inaccessible, réseau instable, téléphonie à organiser : TRINEXTA étudie les besoins de votre entreprise et coordonne les intervenants.",
+    title: "Réseau et logiciels métier en Essonne | TRINEXTA",
+    description: "Réseau instable, logiciel inaccessible, téléphonie à organiser : nous cherchons la cause et coordonnons éditeur, opérateur et fournisseur à votre place.",
     images: ["/images/og-default.png"],
   },
 }
@@ -26,17 +27,21 @@ const solutionsData = {
   serviceSlug: "solutions-metier",
 
   hero: {
-    titlePart1: "Logiciels métier,",
-    titlePart2: "réseau et téléphonie",
-    description: "TRINEXTA aide les entreprises de l'Essonne et d'Île-de-France à comprendre ce qui bloque entre leurs logiciels métier, leur réseau et leur téléphonie, puis coordonne les intervenants concernés : éditeur, opérateur, fournisseur de matériel.",
+    titlePart1: "Réseau, logiciels métier et téléphonie",
+    titlePart2: "pour entreprises",
+    description: "Un réseau instable ou un logiciel inaccessible ralentit vos équipes. Nous étudions votre environnement, cherchons d'où vient le blocage et coordonnons les intervenants concernés : éditeur, opérateur, fournisseur de matériel. En Essonne et en Île-de-France.",
     ctaText: "Décrire mon environnement",
-    ctaHref: "/contact"
+    ctaHref: "/contact?besoin=support#formulaire"
   },
 
   problem: {
     subtitle: "Les situations que nous rencontrons",
+    transition: {
+      line1: "Quand vos logiciels et votre réseau",
+      line2: "vous font perdre du temps",
+    },
     title: "Quand personne ne sait d'où vient le problème",
-    description: "Le logiciel de facturation ne s'ouvre plus le lundi matin. Le Wi-Fi coupe plusieurs fois par jour. La connexion au serveur du bureau est lente depuis la maison. L'éditeur dit que le problème vient du réseau, l'opérateur dit que tout fonctionne de son côté, et c'est le dirigeant qui passe ses journées au téléphone. Notre rôle : établir d'où vient la panne, puis faire intervenir la bonne personne.",
+    description: "Le logiciel de facturation ne s'ouvre plus le lundi matin. Le Wi-Fi coupe plusieurs fois par jour. La connexion au serveur du bureau est lente depuis la maison. L'éditeur dit que le problème vient du réseau, l'opérateur dit que tout fonctionne de son côté, et c'est le dirigeant qui passe ses journées au téléphone. Notre rôle : établir d'où vient la panne, puis faire intervenir la bonne personne. Pour les blocages du quotidien sur les postes, voyez notre [support informatique](/support-informatique).",
     painPoints: [
       "Un logiciel métier qui ne s'ouvre plus ou devient très lent, sans explication claire.",
       "Un réseau ou un Wi-Fi qui coupe à répétition et interrompt le travail des équipes.",
@@ -97,6 +102,8 @@ const solutionsData = {
     ]
   },
 
+  relatedCases: casLies("pannes-reseau-repetees-pme-services-carre-senart"),
+
   faq: [
     {
       question: "Intervenez-vous avec l'éditeur de mon logiciel ?",
@@ -116,7 +123,7 @@ const solutionsData = {
     },
     {
       question: "Ces prestations sont-elles incluses dans Sérénité ?",
-      answer: "L'offre Sérénité couvre la supervision, la maintenance et la protection des postes. La coordination avec les éditeurs, les interventions sur le réseau et la téléphonie sont des options définies dans votre proposition."
+      answer: "L'[offre Sérénité](/serenite) couvre la supervision, la maintenance et la protection des postes. La coordination avec les éditeurs, les interventions sur le réseau et la téléphonie sont des options définies dans votre proposition."
     }
   ],
 
@@ -126,7 +133,7 @@ const solutionsData = {
     line3: "votre journée ?",
     description: "Décrivez-nous le logiciel, le réseau ou la téléphonie qui pose problème. Nous commençons par un état des lieux offert, puis nous vous proposons une intervention adaptée.",
     buttonText: "Décrire mon environnement",
-    buttonHref: "/contact"
+    buttonHref: "/contact?besoin=support#formulaire"
   }
 }
 

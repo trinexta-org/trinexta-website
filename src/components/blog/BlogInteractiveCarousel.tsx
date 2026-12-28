@@ -128,6 +128,7 @@ export function BlogInteractiveCarousel({ articles, categoryLabel }: Props) {
                       src={urlForImage(article.imageUne).width(800).url()}
                       alt={article.titre}
                       fill
+                      sizes="(min-width: 768px) 800px, 100vw"
                       className="object-cover transition-transform duration-1000 group-hover:scale-105"
                     />
                   ) : (
@@ -196,7 +197,7 @@ export function BlogInteractiveCarousel({ articles, categoryLabel }: Props) {
                       <div className="w-full h-full bg-background flex flex-col relative pt-8 px-4 pb-4">
                         {article.imageUne ? (
                           <div className="w-full h-24 rounded-xl relative overflow-hidden mb-3 shadow-sm">
-                            <Image src={urlForImage(article.imageUne).width(300).url()} alt="preview" fill className="object-cover" />
+                            <Image src={urlForImage(article.imageUne).width(300).url()} alt="" fill sizes="300px" className="object-cover" />
                           </div>
                         ) : (
                           <div className="w-full h-24 rounded-xl bg-slate-200 mb-3 animate-pulse" />

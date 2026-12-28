@@ -9,10 +9,10 @@ import type { FaqItem } from "@/components/shared/FaqSection"
 
 export const SA_HERO = {
   part1: "Dépannage et interventions",
-  part2: "informatiques sur devis",
-  cta: { label: "Demander un devis", href: "/contact#formulaire" },
+  part2: "informatiques pour entreprises",
+  cta: { label: "Demander une intervention", href: "/contact?besoin=intervention#formulaire" },
   subtitles: [
-    "À Évry et en Essonne, avec ou sans contrat d'infogérance : chaque intervention fait l'objet d'un devis préalable.",
+    "Besoin d'une intervention ponctuelle sans contrat de maintenance ? Décrivez le problème, les équipements concernés et votre localisation : nous étudions la faisabilité et vous proposons un devis.",
     "Un poste qui ne démarre plus, dix ordinateurs à remplacer, un déménagement : certaines demandes ne justifient pas un contrat.",
     "Nous analysons le besoin, vous remettons un devis clair et intervenons à distance ou sur site.",
   ],

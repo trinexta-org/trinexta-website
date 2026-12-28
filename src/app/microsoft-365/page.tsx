@@ -3,9 +3,9 @@ import { ServicePage } from "@/components/services/ServicePage"
 import { getServiceData } from "@/data/services"
 
 const TITLE =
-  "Assistance Microsoft 365 en Essonne"
+  "Prestataire Microsoft 365 en Essonne"
 const DESCRIPTION =
-  "Outlook, Teams, comptes et fichiers partagés : TRINEXTA accompagne l'usage de Microsoft 365 dans votre TPE ou PME, en option sur proposition."
+  "Outlook, Teams, comptes et fichiers partagés : migration, sécurité et gestion de Microsoft 365 pour les TPE et PME. État des lieux de vos licences offert."
 
 export const metadata: Metadata = {
   title: TITLE,

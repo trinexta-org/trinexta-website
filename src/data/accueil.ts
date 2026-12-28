@@ -97,7 +97,7 @@ export const ACCUEIL_CTA = {
   line3: "informatique",
   description:
     "Un premier échange suffit pour savoir si nous pouvons vous aider. L'état des lieux de votre parc est offert. Téléphone : 09 78 25 07 46, du lundi au vendredi, de 8 h 30 à 19 h.",
-  ctaLabel: "Être rappelé",
+  ctaLabel: "Parler de mon besoin informatique",
   ctaHref: "/contact#formulaire",
 } as const
 

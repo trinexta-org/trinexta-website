@@ -152,8 +152,8 @@ export function FinalCTA({
               as="h2"
               className="text-3xl sm:text-5xl md:text-8xl text-white tracking-normal leading-[0.9] lowercase flex flex-col items-center"
             >
-              <span className="cta-word-1">{line1}</span>
-              <span className="cta-word-2">{line2}</span>
+              <span className="cta-word-1">{line1}</span>{" "}
+              <span className="cta-word-2">{line2}</span>{" "}
               <span className="cta-word-3">{line3}</span>
             </Heading>
 
