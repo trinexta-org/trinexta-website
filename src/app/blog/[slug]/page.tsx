@@ -28,6 +28,7 @@ import {
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { NewsletterCTA } from "@/components/blog/NewsletterCTA";
 import { SommaireMobile } from "@/components/blog/SommaireMobile";
+import { serviceArticle } from "@/data/blog-services";
 import { titreArticle } from "@/lib/seo/titre-article";
 
 type ArticlePageProps = {
@@ -214,9 +215,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <SearchInput />
 
                   <div className="px-4">
-                    <h4 className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest mb-4">
+                    <p className="font-serif text-[10px] font-bold uppercase text-muted-foreground tracking-widest mb-4">
                       Articles populaires
-                    </h4>
+                    </p>
                     <div className="space-y-4">
                       {populaires.map((post) => (
                         <Link
@@ -243,7 +244,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <PortableTextArticle value={article.contenu} />
                 </div>
                 <ShareButtons title={article.titre} url={`/blog/${article.slug.current}`} />
-                <CtaAudit />
+                <CtaAudit service={serviceArticle(slug, article.categorie)} />
               </article>
             </div>
           </Container>

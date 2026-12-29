@@ -20,7 +20,7 @@ import { boutiqueVisible } from "@/data/boutique/ouverture"
 
 const TITRE = "Boutique de matériel informatique professionnel"
 const DESCRIPTION =
-  "Portables, postes fixes, écrans, stations d'accueil et kits poste de travail pour entreprises : prix HT et TTC, installation possible par TRINEXTA à Évry-Courcouronnes."
+  "Portables, postes fixes, écrans, stations d'accueil et kits pour entreprises : prix HT et TTC, installation possible par TRINEXTA à Évry."
 
 export const revalidate = 300
 

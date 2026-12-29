@@ -87,7 +87,7 @@ export const ACCUEIL_FAQ: { question: string; answer: string }[] = [
   {
     question: "Faut-il s'engager sur une longue durée ?",
     answer:
-      "Le contrat Sérénité est conclu pour 12 mois, avec un préavis de 2 mois. Si vous résiliez par écrit dans les 30 jours qui suivent la mise en service, le premier mois est remboursé.",
+      "Le contrat Sérénité est conclu pour 12 mois, avec un préavis de 2 mois. Il est ensuite renouvelé par périodes de 12 mois.",
   },
 ]
 
@@ -97,7 +97,7 @@ export const ACCUEIL_CTA = {
   line3: "informatique",
   description:
     "Un premier échange suffit pour savoir si nous pouvons vous aider. L'état des lieux de votre parc est offert. Téléphone : 09 78 25 07 46, du lundi au vendredi, de 8 h 30 à 19 h.",
-  ctaLabel: "Être rappelé",
+  ctaLabel: "Parler de mon besoin informatique",
   ctaHref: "/contact#formulaire",
 } as const
 

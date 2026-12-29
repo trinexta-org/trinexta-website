@@ -4,12 +4,30 @@ import { LegalContent } from "@/components/legal/LegalContent"
 import { FinalCTA } from "@/components/FinalCTA"
 import { slaData } from "@/data/sla"
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd"
+import { OG_IMAGE } from "@/lib/seo/og"
+
+const TITLE = "Horaires et niveaux de service"
+const DESCRIPTION =
+  "Horaires du support, qualification des incidents et objectifs de prise en charge : consultez les engagements applicables selon votre proposition."
 
 export const metadata: Metadata = {
-  title: "Horaires et niveaux de service",
-  description: "Horaires du support, qualification des incidents et objectifs de prise en charge : consultez les engagements applicables selon votre proposition.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "/niveau-de-service",
+  },
+  openGraph: {
+    title: `${TITLE} | TRINEXTA`,
+    description: DESCRIPTION,
+    url: "/niveau-de-service",
+    type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${TITLE} | TRINEXTA`,
+    description: DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 }
 

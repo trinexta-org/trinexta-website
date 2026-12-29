@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { trackEvent, trackLead } from "./mesure";
+import { evenementLien, trackEvent, trackLead } from "./mesure";
 
 // L'env de test est "node" : on simule window/gtag a la main.
 const stubWindow = (gtag?: unknown) =>
@@ -42,5 +42,14 @@ describe("trackLead", () => {
     expect(gtag).toHaveBeenCalledWith("event", "generate_lead", {
       form_id: "contact_principal",
     });
+  });
+});
+
+describe("evenementLien", () => {
+  it("reconnaît téléphone et e-mail, et rien d'autre", () => {
+    expect(evenementLien("tel:+33978250746")).toBe("click_phone");
+    expect(evenementLien("mailto:contact@trinexta.fr")).toBe("click_email");
+    expect(evenementLien("/contact#formulaire")).toBeNull();
+    expect(evenementLien(null)).toBeNull();
   });
 });

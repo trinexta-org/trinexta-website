@@ -8,6 +8,7 @@ import { Text } from "@/components/ui/Typography";
 import { Button } from "@/components/ui/Button";
 import { homeHeroH1, homeHeroSlides } from "@/data/heroes";
 import { ACCUEIL_CTA } from "@/data/accueil";
+import { LigneTelephone } from "@/components/shared/LigneTelephone";
 import { CoffeeShield } from "@/components/serenite/CoffeeShield";
 
 export function HeroSection() {
@@ -124,7 +125,7 @@ export function HeroSection() {
               size="lg"
               className="w-full sm:w-auto text-center shadow-lg hover:shadow-xl transition-all"
             >
-              <Link href={ACCUEIL_CTA.ctaHref}>Être rappelé</Link>
+              <Link href={ACCUEIL_CTA.ctaHref}>{ACCUEIL_CTA.ctaLabel}</Link>
             </Button>
 
             <Button
@@ -136,6 +137,8 @@ export function HeroSection() {
               <Link href="/serenite">Découvrir l&apos;offre Sérénité</Link>
             </Button>
           </div>
+
+          <LigneTelephone className="drop-shadow-md" />
 
           <div className="mt-8 md:mt-10">
 

@@ -27,9 +27,9 @@ import { WaveDivider } from "@/components/ui/WaveDivider"
 import { InterventionMap } from "@/components/InterventionMap"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-const title = "Prestataire informatique à Évry pour TPE et PME | TRINEXTA";
+const title = "Prestataire informatique à Évry et en Essonne | TRINEXTA";
 const description =
-  "Support, maintenance et sécurité informatique des TPE et PME d'Évry-Courcouronnes et de l'Essonne. Joignable du lundi au vendredi, de 8 h 30 à 19 h.";
+  "Ordinateur en panne, fichiers inaccessibles, mises à jour en retard ? TRINEXTA suit, sécurise et dépanne l'informatique des TPE et PME à Évry et en Essonne.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

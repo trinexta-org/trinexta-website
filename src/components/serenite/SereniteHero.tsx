@@ -4,6 +4,7 @@ import { ViewportHero } from "@/components/layout/ViewportHero"
 import { Container } from "@/components/layout/Container"
 import { Button } from "@/components/ui/Button"
 import { Heading, Text } from "@/components/ui/Typography"
+import { LigneTelephone } from "@/components/shared/LigneTelephone"
 import { SERENITE_HERO as hero, SERENITE_PRIX as prix } from "@/data/serenite"
 
 export function SereniteHero() {
@@ -57,6 +58,8 @@ export function SereniteHero() {
               <Link href={hero.ctaSecondary.href}>{hero.ctaSecondary.label}</Link>
             </Button>
           </div>
+
+          <LigneTelephone />
 
           <p className="mt-6 text-sm text-white/60 italic">{hero.baseline}</p>
         </div>

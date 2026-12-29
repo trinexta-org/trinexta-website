@@ -19,6 +19,9 @@ import { categoriePoste } from "@/lib/boutique/cotation"
 import { aLaFonction, boutique } from "@/lib/boutique/api"
 import { baseApi } from "@/lib/boutique/constantes"
 import { urlImage } from "@/lib/boutique/format"
+import { configuration, descriptionProduit, nomComplet, nomProduit, titreProduit } from "@/lib/boutique/identite"
+import { OG_IMAGE } from "@/lib/seo/og"
+import { titreArticle } from "@/lib/seo/titre-article"
 import { produitJsonLd } from "@/lib/boutique/seo"
 import { ETAPE_ACCUEIL, ETAPE_BOUTIQUE, SITE_URL } from "@/lib/boutique/site"
 import type { Caracteristique, ImageArticle } from "@/lib/boutique/types"
@@ -51,23 +54,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const res = await boutique().article(slug)
   if (!res.ok) return { title: "Produit de la boutique" }
   const a = res.data
-  const titre = a.marque && !a.nom.toLowerCase().startsWith(a.marque.libelle.toLowerCase()) ? `${a.marque.libelle} ${a.nom}` : a.nom
-  const description =
-    resume(a.description ?? a.presentation ?? a.designation) ??
-    `${titre} : ${CONTENU_CATEGORIES[a.categorie.code].titre.toLowerCase()} professionnel, prix HT et TTC, installation possible par TRINEXTA.`
+  const titre = titreArticle(titreProduit(a))
+  const description = descriptionProduit(a, a.description ?? a.presentation ?? a.designation)
   const image = urlImage(a.image?.grande, baseApi())
   const url = `/boutique/produit/${a.slug}`
   return {
-    title: titre,
+    title: { absolute: titre },
     description,
     alternates: { canonical: url },
     openGraph: {
-      title: `${titre} | TRINEXTA`,
+      title: titre,
       description,
       url,
       type: "website",
-      images: image ? [{ url: image, width: 960, height: 960, alt: titre }] : [{ url: "/images/og-default.png", width: 1200, height: 630 }],
+      images: [image ? { url: image, width: 960, height: 960, alt: nomComplet(a) } : OG_IMAGE],
     },
+    twitter: { card: "summary_large_image", title: titre, description, images: [image ?? OG_IMAGE.url] },
   }
 }
 
@@ -88,6 +90,8 @@ export default async function ProduitPage({ params }: Props) {
   const groupes = grouper(a.caracteristiques)
   const contenuCategorie = CONTENU_CATEGORIES[a.categorie.code]
   const texte = a.description ?? a.presentation
+  const nom = nomProduit(a)
+  const config = configuration(a).join(", ")
 
   return (
     <div>
@@ -99,14 +103,14 @@ export default async function ProduitPage({ params }: Props) {
               ETAPE_ACCUEIL,
               ETAPE_BOUTIQUE,
               { nom: contenuCategorie.titre, url: `/boutique/${a.categorie.code === "kit" ? "kits" : a.categorie.code}` },
-              { nom: a.nom, url: `/boutique/produit/${a.slug}` },
+              { nom, url: `/boutique/produit/${a.slug}` },
             ]}
           />
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
             {images.length > 0 ? (
-              <Galerie images={images} alt={a.nom} />
+              <Galerie images={images} alt={nomComplet(a)} />
             ) : (
-              <ImageProduit image={null} alt={a.nom} categorie={a.categorie.code} className="rounded-2xl" />
+              <ImageProduit image={null} alt={nom} categorie={a.categorie.code} className="rounded-2xl" />
             )}
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-3">
@@ -114,7 +118,15 @@ export default async function ProduitPage({ params }: Props) {
                 {a.marque && (
                   <p className="text-sm font-bold uppercase tracking-[0.14em] text-secondary-strong">{a.marque.libelle}</p>
                 )}
-                <h1 className="text-3xl font-black leading-tight text-primary md:text-4xl">{a.nom}</h1>
+                <h1 className="text-3xl font-black leading-tight text-primary md:text-4xl">
+                  {nom}
+                  {config && (
+                    <>
+                      {" "}
+                      <span className="mt-2 block font-sans text-lg font-bold text-secondary-strong md:text-xl">{config}</span>
+                    </>
+                  )}
+                </h1>
                 {a.designation && a.designation !== a.nom && (
                   <p className="text-base leading-relaxed text-muted-foreground">{a.designation}</p>
                 )}

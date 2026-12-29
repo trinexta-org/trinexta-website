@@ -95,12 +95,14 @@ export function TechnicienIntro() {
               src={img2}
               alt=""
               fill
+              sizes="(max-width: 1024px) 100vw, 45vw"
               className={`object-cover transition-opacity duration-1000 ease-in-out ${swapped ? "opacity-0" : "opacity-100"}`}
             />
             <Image
               src={img1}
               alt=""
               fill
+              sizes="(max-width: 1024px) 100vw, 45vw"
               className={`object-cover transition-opacity duration-1000 ease-in-out ${swapped ? "opacity-100" : "opacity-0"}`}
             />
           </div>
@@ -133,6 +135,7 @@ export function TechnicienIntro() {
               src={img2}
               alt=""
               fill
+              sizes="(max-width: 1024px) 100vw, 45vw"
               className={`object-cover transition-opacity duration-1000 ease-in-out ${swapped ? "opacity-100" : "opacity-0"}`}
             />
             <div

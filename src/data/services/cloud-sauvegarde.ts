@@ -1,112 +1,166 @@
 import type { ServicePageProps } from "@/components/services/ServicePage";
+import { casLies } from "@/data/cas-clients";
+
+// Page /cloud-sauvegarde. Aucun prix, aucune fréquence ni durée de restauration chiffrée : elles
+// sont fixées dans la proposition. Retirés le 28/12/2026 : « disponibilité totale », « résilience à
+// toute épreuve », « ne jamais perdre vos données », « sécurité totale », « continuité permanente »,
+// contrôle quotidien et alerte immédiate (aucun justificatif).
 
 export const cloudData: ServicePageProps = {
   serviceSlug: "cloud-sauvegarde",
+  canonicalPath: "/cloud-sauvegarde",
 
   hero: {
-    titlePart1: "Cloud & sauvegarde",
-    titlePart2: "pour TPE et PME en Essonne",
-    description: "La donnée est le moteur de votre entreprise : si elle s'arrête, vous vous arrêtez. Trinexta modernise votre infrastructure pour vous offrir une disponibilité totale et une résilience à toute épreuve. Que ce soit via des solutions de stockage sécurisées, des accès distants optimisés ou des stratégies de sauvegarde avancées, nous construisons un socle numérique sur lequel vous pouvez bâtir votre croissance en toute confiance.",
-    ctaText: "Sécuriser mes données",
-    ctaHref: "/contact",
+    titlePart1: "Sauvegarder et restaurer",
+    titlePart2: "les données de votre entreprise",
+    description:
+      "Une sauvegarde utile doit pouvoir être restaurée. Nous étudions vos fichiers, vos usages et vos besoins de restauration pour vous proposer une solution adaptée, avec des données hébergées en France.\n\nPour les TPE et PME d'Évry, de l'Essonne et d'Île-de-France.",
+    ctaText: "Étudier mes sauvegardes",
+    ctaHref: "/contact?besoin=infogerance#formulaire",
+    secondaryCta: {
+      text: "Découvrir l'offre Sérénité",
+      href: "/serenite",
+    },
   },
 
   problem: {
-    subtitle: "Ne jouez pas avec votre survie numérique",
-    title: "La perte de données est le risque numéro un des TPE et PME.",
-    description: "Une suppression accidentelle, une défaillance matérielle imprévue ou une cyberattaque ciblée… sans stratégie de sauvegarde solide, l'incident devient une catastrophe. De nombreuses entreprises pensent être protégées par une simple copie de fichier, mais découvrent trop tard qu'elles ne peuvent pas restaurer leur activité. Le problème n'est pas seulement de stocker, mais de faire en sorte que vos données restent accessibles et intègrent le cœur de votre stratégie de survie.",
+    subtitle: "Ce que nous rencontrons",
+    transition: {
+      line1: "Quand la perte de données",
+      line2: "menace votre activité",
+    },
+    title: "Le jour où il faut restaurer, il est trop tard pour vérifier",
+    description:
+      "Un fichier supprimé, un disque qui lâche, un ordinateur volé, un rançongiciel : l'incident est banal. Ce qui ne l'est pas, c'est de découvrir ce jour-là que la dernière copie date de plusieurs mois, ou qu'elle était branchée sur le poste chiffré.\n\nLa sauvegarde va avec la [protection des postes](/cybersecurite) : l'une réduit le risque d'incident, l'autre prépare la reprise.",
     painPoints: [
-      "Absence de stratégie de sauvegarde permettant une restauration rapide en cas de sinistre.",
-      "Risque d'interruption totale d'activité lors d'une panne serveur ou d'un incident réseau.",
-      "Difficultés à accéder à vos fichiers de travail en situation de télétravail ou de mobilité.",
-      "Complexité à gérer des infrastructures de stockage locales coûteuses et souvent obsolètes.",
+      "Un disque externe branché en permanence, sans que personne regarde la date des copies.",
+      "Des devis ou une comptabilité qui n'existent que sur un seul ordinateur.",
+      "OneDrive ou Google Drive pris pour une sauvegarde.",
+      "Aucune restauration jamais essayée.",
     ],
   },
 
   offer: {
-    subtitle: "Infrastructure résiliente et collaborative",
-    title: "Ce que l'on fait concrètement",
-    description: "Nous ne nous contentons pas de louer du stockage. Nous concevons une infrastructure hybride intelligente qui combine la performance du stockage local avec la sécurité et la flexibilité du cloud. Chaque solution est pensée pour respecter la souveraineté de vos données et préserver votre agilité. Cette infrastructure s'inscrit dans notre [assistance informatique de proximité](/support-informatique) au quotidien.",
+    subtitle: "Ce que nous étudions avec vous",
+    title: "De la liste de vos données à l'essai de restauration",
+    description:
+      "La sauvegarde est une option de Sérénité, ou un projet sur proposition. Nous partons de ce que vous ne pouvez pas perdre, puis du temps pendant lequel vous pouvez vous en passer. Au quotidien, votre équipe garde le même contact : notre [support informatique](/support-informatique).",
     features: [
       {
-        title: "Stratégie de sauvegarde 3-2-1",
-        desc: "La règle d'or pour ne jamais perdre vos données : nous mettons en place 3 copies, sur 2 supports différents, dont 1 hors-site (cloud sécurisé). Cette règle vise à ce qu'en cas d'incendie, de vol ou de crypto-virus, une copie saine de vos données reste disponible pour la restauration.",
+        title: "Ce qu'il faut sauvegarder",
+        desc: "Postes, dossiers partagés, NAS, messagerie et fichiers Microsoft 365 : nous listons avec vous les données utiles, l'endroit où elles se trouvent et qui s'en sert.",
       },
       {
-        title: "Stockage NAS et serveurs locaux",
-        desc: "Pour les besoins de haute performance et de rapidité, nous optimisons vos serveurs de fichiers locaux (NAS). Ils permettent un accès instantané à vos données au bureau, tout en étant synchronisés automatiquement vers le cloud pour une sécurité totale.",
+        title: "Plusieurs copies, dont une hors de vos locaux",
+        desc: "La règle dite 3-2-1 sert de repère : trois copies, sur deux supports différents, dont une à l'extérieur. En cas de vol, d'incendie ou de rançongiciel, une copie séparée garde ses chances d'être saine.",
       },
       {
-        title: "VPN et Accès Distant Sécurisé",
-        desc: "Le Cloud, c'est aussi pouvoir travailler partout. Nous configurons des tunnels VPN (Virtual Private Network) sécurisés pour que vos collaborateurs accèdent à leurs dossiers et applications d'entreprise depuis n'importe où, comme s'ils étaient au bureau, avec un chiffrement de bout en bout.",
+        title: "Fréquence et durée de conservation",
+        desc: "Une comptabilité saisie tous les jours et des archives ne demandent pas le même rythme. La fréquence des copies et leur durée de conservation sont fixées dans votre proposition.",
       },
       {
-        title: "Plan de Reprise d'Activité (PRA)",
-        desc: "Anticiper l'imprévisible, c'est ce qui différencie une TPE qui survit d'une TPE qui disparaît après un incident. Nous définissons ensemble un protocole clair : combien de temps pouvez-vous rester à l'arrêt ? Nous mettons en œuvre les mécanismes pour minimiser ce délai et redémarrer au plus vite.",
+        title: "Restauration",
+        desc: "Qui demande une restauration, par quel canal, dans quel ordre de priorité : nous l'écrivons avec vous avant l'incident. Un essai sur quelques fichiers montre si la copie est lisible.",
       },
       {
-        title: "Hébergement et Cloud Souverain",
-        desc: "Nous privilégions des solutions d'hébergement respectueuses de vos données. Nous évitons la dépendance totale aux solutions étrangères quand cela est possible, en favorisant des infrastructures robustes et conformes aux exigences de sécurité européennes.",
+        title: "Accès à distance et NAS",
+        desc: "Accès sécurisé à vos dossiers depuis l'extérieur, NAS au bureau quand les volumes le justifient : ces éléments sont étudiés à part et chiffrés dans la proposition.",
       },
     ],
   },
 
+  keyFacts: [
+    {
+      label: "Dans Sérénité",
+      value: "La sauvegarde n'est pas comprise dans le socle. Elle s'ajoute en option, après étude de vos données et de votre activité.",
+    },
+    {
+      label: "Hébergement",
+      value: "Les données sauvegardées sont hébergées en France.",
+    },
+    {
+      label: "Fixé dans la proposition",
+      value: "Postes et données couverts, fréquence des copies, durée de conservation, modalités de restauration.",
+    },
+    {
+      label: "Limite",
+      value: "Une sauvegarde réduit les conséquences d'un incident. Elle ne remplace ni les mises à jour, ni la protection des postes et des comptes.",
+    },
+  ],
+
   benefits: {
-    subtitle: "La différence Trinexta",
-    title: "Une infrastructure qui vous rend plus agile",
+    subtitle: "Ce qui change avec TRINEXTA",
+    title: "Vous savez ce qui est copié, et comment le retrouver",
     items: [
       {
-        title: "Haute disponibilité",
-        desc: "Vos données sont accessibles quand vous en avez besoin. Nos architectures sont conçues pour éliminer les points de défaillance uniques et assurer une continuité permanente.",
+        title: "Un périmètre écrit",
+        desc: "La proposition dit quelles données sont couvertes et lesquelles ne le sont pas. Pas de mauvaise surprise le jour de l'incident.",
       },
       {
-        title: "Sécurité et conformité",
-        desc: "Nous intégrons des protocoles de chiffrement et des politiques de gestion des droits d'accès pour que vos fichiers sensibles ne soient accessibles qu'aux bonnes personnes.",
+        title: "Des accès limités",
+        desc: "Les droits sur les fichiers et sur les copies sont réservés aux personnes concernées, et retirés au départ d'un collaborateur.",
       },
       {
-        title: "Économie de ressources",
-        desc: "Nous optimisons vos investissements matériels. Avant de recommander un serveur coûteux, nous vérifions si des solutions cloud ou de virtualisation ne seraient pas plus efficaces et économiques pour vous.",
+        title: "Un matériel choisi selon l'usage",
+        desc: "Avant de recommander un serveur ou un NAS, nous regardons si vos volumes et votre connexion le justifient.",
       },
       {
-        title: "Sérénité totale",
-        desc: "Vous n'avez plus à vous soucier des sauvegardes qui tournent (ou non) dans votre coin. Nous monitorons l'intégrité de vos données chaque jour, nous gérons les restaurations et nous vous alertons immédiatement en cas de doute.",
+        title: "Un interlocuteur pour restaurer",
+        desc: "Vous appelez une équipe qui connaît votre environnement, du lundi au vendredi de 8 h 30 à 19 h.",
       },
     ],
   },
+
+  relatedCases: casLies(
+    "sauvegardes-verifiees-entreprise-maintenance-sainte-genevieve-des-bois",
+    "pc-en-panne-devis-recuperes-entreprise-batiment-evry",
+  ),
 
   faq: [
     {
       question: "Quelle est la différence entre une sauvegarde et une synchronisation ?",
-      answer: "C'est une confusion fréquente. La synchronisation (comme avec Dropbox ou OneDrive) reflète vos fichiers : si vous supprimez un fichier par erreur, il est aussi supprimé dans le cloud. La sauvegarde est une copie immuable de vos données à un instant T. Seule la sauvegarde permet de revenir en arrière après une erreur humaine ou une attaque.",
+      answer:
+        "La synchronisation (OneDrive, Dropbox, Google Drive) recopie l'état actuel de vos fichiers : une suppression ou un chiffrement se répercute partout, avec un retour en arrière limité dans le temps. La sauvegarde conserve des versions séparées, à des dates différentes, pour revenir avant l'erreur ou l'attaque.",
     },
     {
       question: "Où sont stockées mes données ?",
-      answer: "Nous privilégions des solutions de stockage géographiquement sécurisées. En fonction de vos besoins en souveraineté, nous choisissons des centres de données dont les exigences de confidentialité et de sécurité correspondent à vos contraintes.",
+      answer: "Les données sauvegardées sont hébergées en France. Le lieu et le prestataire d'hébergement vous sont précisés dans la proposition.",
     },
     {
-      question: "Le cloud, est-ce vraiment sécurisé ?",
-      answer: "Le cloud est souvent bien plus sécurisé que des serveurs physiques gérés manuellement dans un bureau. Nos solutions cloud intègrent des couches de sécurité (chiffrement au repos, MFA, détection d'anomalies) impossibles à mettre en place soi-même.",
+      question: "La sauvegarde est-elle comprise dans Sérénité ?",
+      answer:
+        "Non. Le socle [Sérénité](/serenite) couvre la supervision, la maintenance préventive, la protection des postes et la sensibilisation. La sauvegarde s'ajoute en option, après étude.",
     },
     {
       question: "Combien de temps faut-il pour restaurer mes données ?",
-      answer: "Cela dépend du volume de données et de la méthode de restauration. Dans le cadre de votre Plan de Reprise d'Activité (PRA), nous définissons des objectifs de temps (RTO) pour que vous puissiez redémarrer votre activité le plus rapidement possible.",
+      answer:
+        "Cela dépend du volume, de votre connexion et de ce qu'il faut remettre en route : un fichier isolé ne demande pas le même travail qu'un poste entier. Nous définissons avec vous les données à restaurer en premier.",
     },
     {
-      question: "Puis-je accéder à mes fichiers sans connexion internet ?",
-      answer: "Grâce à notre approche hybride, les fichiers critiques peuvent être conservés en cache local sur vos machines ou votre serveur. Vous conservez ainsi un accès minimal à vos documents de travail, même en cas de coupure réseau temporaire.",
+      question: "Microsoft 365 sauvegarde-t-il déjà mes e-mails et mes fichiers ?",
+      answer:
+        "Microsoft fait fonctionner le service et garde les éléments supprimés pendant une durée limitée. Au-delà, un e-mail ou un fichier effacé peut ne plus être récupérable. Une sauvegarde dédiée de [Microsoft 365](/microsoft-365) conserve une copie indépendante, en option sur étude.",
     },
     {
-      question: "Quelle est la différence avec Office 365 OneDrive/SharePoint ?",
-      answer: "OneDrive et SharePoint sont des outils de collaboration formidables, mais ils ne remplacent pas une stratégie de sauvegarde externalisée. Nous utilisons ces outils pour le quotidien, tout en les complétant avec des solutions de sauvegarde professionnelles conçues pour la restauration à long terme.",
+      question: "Comment savoir si ma sauvegarde actuelle fonctionne ?",
+      answer:
+        "Regardez la date de la dernière copie, puis restaurez un fichier au hasard et ouvrez-le. Si vous ne savez pas comment faire, ou si la date vous surprend, décrivez-nous votre installation : nous faisons le point avec vous.",
     },
   ],
 
   cta: {
-    line1: "Vos données,",
-    line2: "votre capital.",
-    line3: "Protégez-les.",
-    description: "Ne laissez pas votre avenir dépendre d'une simple panne matérielle. Nos experts sont là pour concevoir une infrastructure cloud et une stratégie de sauvegarde taillées pour la résilience de votre entreprise.",
-    buttonText: "Sécuriser mes données",
-    buttonHref: "/contact",
+    line1: "Votre dernière",
+    line2: "sauvegarde",
+    line3: "date de quand ?",
+    description:
+      "Dites-nous où sont vos fichiers et ce que vous ne pouvez pas perdre : nous étudions vos sauvegardes et vous envoyons une proposition écrite. Du lundi au vendredi, de 8 h 30 à 19 h, au 09 78 25 07 46.",
+    buttonText: "Étudier mes sauvegardes",
+    buttonHref: "/contact?besoin=infogerance#formulaire",
+  },
+
+  schemaOverride: {
+    name: "Sauvegarde informatique pour TPE et PME",
+    serviceType: "Sauvegarde et restauration de données",
+    areaServed: ["Essonne", "Île-de-France"],
   },
 };

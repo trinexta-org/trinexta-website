@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd, trinextaOrganization } from "@/components/seo/JsonLd";
 import { CookieBanner } from "@/components/seo/CookieBanner";
+import { MesureClics } from "@/components/seo/MesureClics";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { CircuitBorders } from "@/components/layout/CircuitBorders";
 import { isIndexable } from "@/lib/site";
@@ -67,6 +68,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <CookieBanner />
+        <MesureClics />
         <ScrollToTop />
         <Script
           src="https://leadsynch-api.onrender.com/api/public/forms/chat.js"

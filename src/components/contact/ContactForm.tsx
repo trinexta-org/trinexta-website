@@ -156,6 +156,14 @@ export default function ContactForm() {
     }
   };
 
+  // Première saisie du visiteur : une seule fois par affichage, sans aucune valeur saisie.
+  const debutSignale = useRef(false);
+  const signalerDebut = () => {
+    if (debutSignale.current) return;
+    debutSignale.current = true;
+    trackEvent("contact_start", { form_id: "contact_principal", besoin: getValues("besoin") || undefined });
+  };
+
   const telephone = register("telephone");
   const siret = register("siret");
 
@@ -180,6 +188,9 @@ export default function ContactForm() {
     }
   };
 
+  // Filet de sécurité : si un champ sans message visible bloque l'envoi, le visiteur le sait et garde un moyen de nous joindre.
+  const onInvalid = () => setServerError("Votre demande n'est pas partie : vérifiez les champs signalés, ou contactez-nous directement.");
+
   if (serverMessage) {
     return (
       <div role="status" className="flex flex-col gap-4 py-6">
@@ -200,7 +211,7 @@ export default function ContactForm() {
     suite === "message" ? "Envoyer mon message" : suite === "rdv" ? "Demander mon rendez-vous" : "Être rappelé";
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-8 text-left">
+    <form onSubmit={handleSubmit(onSubmit, onInvalid)} onChange={signalerDebut} noValidate className="flex flex-col gap-8 text-left">
         <ChampPiege ref={piegeRef} />
       {offre && (
         <div className="flex items-center justify-between gap-4 rounded-xl border border-secondary bg-secondary/10 px-4 py-3">

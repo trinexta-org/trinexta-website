@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { FaqSection } from "@/components/shared/FaqSection";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
@@ -29,9 +30,9 @@ import {
   SERENITE_LOCAL,
 } from "@/data/serenite";
 
-const TITLE = "Sérénité : suivi informatique des TPE et PME | TRINEXTA";
+const TITLE = "Contrat de maintenance informatique PME | TRINEXTA";
 const DESCRIPTION =
-  "Sérénité dès 37 € HT/poste/mois : maintenance, EDR et sensibilisation. Assistance en option. Engagement 12 mois, préavis 2 mois.";
+  "Sérénité, dès 37 € HT par poste et par mois : supervision, maintenance, EDR, sensibilisation. Assistance en option. Engagement 12 mois, préavis 2 mois.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -132,6 +133,7 @@ export default function SerenitePage() {
     <main className="bg-primary min-h-screen relative pb-24">
       <JsonLd data={faqJsonLd} />
       <JsonLd data={serviceJsonLd} />
+      <BreadcrumbJsonLd items={[{ name: "Accueil", url: "/" }, { name: "Offre Sérénité", url: "/serenite" }]} />
 
       <section className="relative bg-primary">
         <SereniteHero />
@@ -159,7 +161,7 @@ export default function SerenitePage() {
               <SereniteComparatif />
               <div className="flex justify-center">
                 <Button asChild variant="secondary" size="lg" className="text-white">
-                  <Link href={SERENITE_DEVIS_HREF}>Demander ma proposition Sérénité</Link>
+                  <Link href={SERENITE_DEVIS_HREF}>Obtenir une proposition Sérénité</Link>
                 </Button>
               </div>
             </Container>
@@ -189,6 +191,8 @@ export default function SerenitePage() {
             <SereniteEtapes />
             <Text className="mt-10 text-center text-primary/75 text-base md:text-lg leading-relaxed">
               Nos conditions sont écrites : horaires, périmètre, objectifs de prise en charge et conditions de résiliation sont publiés avant toute signature.{" "}
+              <Link href="/infogerance" className="text-primary font-bold underline decoration-secondary underline-offset-4">Notre infogérance en détail</Link>
+              {" · "}
               <Link href="/niveau-de-service" className="text-primary font-bold underline decoration-secondary underline-offset-4">Nos niveaux de service</Link>
               {" · "}
               <Link href="/cgv" className="text-primary font-bold underline decoration-secondary underline-offset-4">Conditions générales de vente</Link>
@@ -202,7 +206,7 @@ export default function SerenitePage() {
               <SereniteOptions />
               <div className="flex justify-center">
                 <Button asChild variant="outline" size="lg">
-                  <Link href={SERENITE_DEVIS_HREF}>Demander ma proposition Sérénité</Link>
+                  <Link href={SERENITE_DEVIS_HREF}>Obtenir une proposition Sérénité</Link>
                 </Button>
               </div>
             </div>

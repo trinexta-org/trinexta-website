@@ -12,10 +12,10 @@ export const TALENTERO_URL = "https://talentero.fr"
 
 export const REGIE_HERO = {
   part1: "Technicien informatique",
-  part2: "en régie",
-  cta: { label: "Décrire mon besoin", href: "/contact#formulaire" },
+  part2: "en régie pour les entreprises",
+  cta: { label: "Échanger sur une mission", href: "/contact?besoin=regie#formulaire" },
   subtitles: [
-    "Un pic d'activité, un collaborateur absent, un déploiement à mener : un technicien qualifié pour une période donnée, sans recrutement en CDI.",
+    "Besoin de renforcer votre équipe informatique ? Nous étudions les compétences, la durée de mission, le lieu et les disponibilités avant de vous proposer un profil.",
     "Un technicien support ou réseau en régie, recruté et suivi par Talentero, notre plateforme dédiée aux techniciens informatiques.",
     "Pour les entreprises d'Île-de-France. Le prix figure dans la proposition écrite, selon le profil et la durée.",
   ],

@@ -5,12 +5,12 @@ export const infogeranceData: ServicePageProps = {
   canonicalPath: "/infogerance",
 
   hero: {
-    titlePart1: "Infogérance informatique",
+    titlePart1: "Infogérance et maintenance informatique",
     titlePart2: "pour TPE et PME à Évry et en Essonne",
     description:
-      "Votre informatique fonctionne, votre entreprise avance. Depuis notre bureau d'Évry-Courcouronnes, TRINEXTA gère, maintient et sécurise le parc informatique des TPE et PME de l'agglomération Grand Paris Sud, de l'Essonne et d'Île-de-France, avec un technicien titulaire qui connaît votre entreprise.\n\nL'humain avant les tickets.",
-    ctaText: "Demander un état des lieux de mon parc",
-    ctaHref: "/contact#formulaire",
+      "Évitez que les petits problèmes informatiques deviennent des interruptions de travail. Nous surveillons et entretenons vos postes, suivons les mises à jour et vous aidons à anticiper les risques, depuis notre bureau d'Évry-Courcouronnes.\n\nL'humain avant les tickets.",
+    ctaText: "Étudier la maintenance de mon parc",
+    ctaHref: "/contact?besoin=infogerance#formulaire",
     secondaryCta: {
       text: "Découvrir l'offre Sérénité",
       href: "/serenite",
@@ -176,7 +176,6 @@ export const infogeranceData: ServicePageProps = {
         desc: "Surveiller et entretenir, protéger, former et sensibiliser, piloter et rendre compte : une offre unique facturée par poste et par mois, l'assistance aux utilisateurs en option.",
         points: [
           "Engagement de 12 mois, préavis de 2 mois",
-          "Premier mois remboursé si vous résiliez dans les 30 jours suivant la mise en service",
           "Aucun frais de mise en service, état des lieux offert",
         ],
         cta: {
@@ -197,7 +196,7 @@ export const infogeranceData: ServicePageProps = {
         ],
         cta: {
           text: "Obtenir une proposition personnalisée",
-          href: "/contact",
+          href: "/contact?besoin=infogerance#formulaire",
         },
       },
     ],
@@ -229,7 +228,7 @@ export const infogeranceData: ServicePageProps = {
     ],
     cta: {
       text: "Préparer ma reprise de parc",
-      href: "/contact#formulaire",
+      href: "/contact?besoin=infogerance#formulaire",
     },
   },
 
@@ -256,8 +255,8 @@ export const infogeranceData: ServicePageProps = {
         desc: "Il connaît vos locaux, vos postes et vos collaborateurs ; les appels et incidents sont traités par l'équipe support, du lundi au vendredi de 8 h 30 à 19 h.",
       },
     ],
-    ctaText: "Demander un état des lieux de mon parc",
-    ctaHref: "/contact#formulaire",
+    ctaText: "Étudier la maintenance de mon parc",
+    ctaHref: "/contact?besoin=infogerance#formulaire",
   },
 
   benefits: {
@@ -270,7 +269,7 @@ export const infogeranceData: ServicePageProps = {
     items: [
       {
         title: "Facturation et durée",
-        desc: "Par poste et par mois, prix fixé dans votre proposition, sans frais de mise en service. Engagement de 12 mois, préavis de 2 mois. Premier mois remboursé en cas de résiliation écrite dans les 30 jours suivant la mise en service. Rapport mensuel et bilan annuel.",
+        desc: "Par poste et par mois, prix fixé dans votre proposition, sans frais de mise en service. Engagement de 12 mois, préavis de 2 mois. Rapport mensuel et bilan annuel.",
       },
       {
         title: "Horaires et délais",
@@ -311,7 +310,7 @@ export const infogeranceData: ServicePageProps = {
     {
       question: "Faut-il s'engager sur une durée minimale ?",
       answer:
-        "Oui, 12 mois, avec un préavis de 2 mois. Si vous résiliez par écrit dans les 30 jours qui suivent la mise en service, le premier mois est remboursé.",
+        "Oui, 12 mois, avec un préavis de 2 mois. Le contrat est ensuite renouvelé par périodes de 12 mois. Le matériel et les licences commandés pour vous restent dus.",
     },
     {
       question: "L'infogérance est-elle adaptée à une entreprise de moins de 10 salariés ?",
@@ -361,8 +360,8 @@ export const infogeranceData: ServicePageProps = {
     line3: "équipe proche",
     description:
       "Quelques postes ou un parc plus important : parlons de votre environnement, de vos difficultés et de vos priorités. Téléphone : 09 78 25 07 46, du lundi au vendredi, de 8 h 30 à 19 h.",
-    buttonText: "Demander un état des lieux de mon parc",
-    buttonHref: "/contact#formulaire",
+    buttonText: "Étudier la maintenance de mon parc",
+    buttonHref: "/contact?besoin=infogerance#formulaire",
   },
 
   schemaOverride: {
