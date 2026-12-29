@@ -1,6 +1,6 @@
 import { createServer, type Server } from "node:http";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { avecDispatcherPublic } from "./dispatcher";
+import { fetchPublic } from "./dispatcher";
 
 // L'agent refait le contrôle d'adresse à la connexion : même si une requête
 // passait le premier contrôle, une adresse locale est refusée au moment de se connecter.
@@ -24,6 +24,8 @@ describe("dispatcherPublic", () => {
   });
 
   it("refuse localhost à la connexion", async () => {
-    await expect(fetch(`http://localhost:${port}/`, avecDispatcherPublic({}))).rejects.toThrow();
+    await expect(fetchPublic(`http://localhost:${port}/`)).rejects.toMatchObject({
+      cause: { message: "Adresse non autorisée" },
+    });
   });
 });

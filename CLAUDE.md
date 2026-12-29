@@ -34,6 +34,6 @@ npx prisma studio    # UI base de données locale
 ## Points d'attention
 
 - PostgreSQL doit tourner localement avant `npm run dev` (sinon Prisma crashe)
-- Node.js >= 22 requis (VPS encore sur v20 en attente de mise à jour admin)
+- Node.js 26.15.1 requis (`.nvmrc`) ; VPS encore sur v20 jusqu'à la bascule (trinexta-fondations#47)
 - Ne pas committer `.env.local` — les valeurs sont dans `.env.example`
 - Accès Sanity Studio : demander au tech lead (hyosua) si pas d'accès au projet `93ztl6y7`
