@@ -4,7 +4,7 @@ import {
   type PortableTextComponents,
   type PortableTextBlock,
 } from "@portabletext/react";
-import { type CorpsArticle, type ImageArticle, urlForImage } from "@/lib/sanity";
+import { type CorpsArticle, type ImageArticle, type VideoArticle, urlForImage } from "@/lib/sanity";
 import { generateSlug } from "@/lib/utils";
 
 const extractTextFromBlock = (block: PortableTextBlock | undefined): string => {
@@ -145,6 +145,42 @@ export function PortableTextArticle({ value }: PortableTextArticleProps) {
               <figcaption className="text-sm text-center italic leading-6 text-muted-foreground mt-3">
                 {value.legende}
               </figcaption>
+            ) : null}
+          </figure>
+        );
+      },
+      video: ({ value }: { value: VideoArticle }) => {
+        if (!value.url) return null;
+        const affiche = value.affiche?.asset?._ref
+          ? urlForImage(value.affiche).width(1280).height(720).fit("crop").auto("format").url()
+          : undefined;
+        return (
+          <figure className="clear-both my-10">
+            <div className="relative w-full overflow-hidden rounded-2xl border border-border bg-primary shadow-md">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster={affiche}
+                className="block aspect-video w-full"
+                aria-label={value.titre || "Vidéo"}
+              >
+                <source src={value.url} type={value.mimeType || "video/mp4"} />
+                {value.sousTitresUrl ? (
+                  <track kind="captions" src={value.sousTitresUrl} srcLang="fr" label="Français" default />
+                ) : null}
+              </video>
+            </div>
+            {value.titre ? (
+              <figcaption className="mt-3 text-center text-sm italic leading-6 text-muted-foreground">
+                {value.titre}
+              </figcaption>
+            ) : null}
+            {value.transcription ? (
+              <details className="mt-4 rounded-xl border border-border bg-surface-strong px-5 py-3 text-base text-foreground/80">
+                <summary className="cursor-pointer font-medium text-primary">Lire la transcription de la vidéo</summary>
+                <div className="mt-3 whitespace-pre-line leading-relaxed">{value.transcription}</div>
+              </details>
             ) : null}
           </figure>
         );

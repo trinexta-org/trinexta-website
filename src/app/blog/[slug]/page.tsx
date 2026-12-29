@@ -23,7 +23,8 @@ import {
   LIBELLES_CATEGORIES,
   formatDatePublication,
   ResumeArticle,
-  HeadingTOC
+  HeadingTOC,
+  type VideoArticle
 } from "@/lib/sanity";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { NewsletterCTA } from "@/components/blog/NewsletterCTA";
@@ -111,6 +112,22 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         .url()
     : undefined;
 
+  // Vidéos du corps de l'article, décrites en VideoObject (résultats vidéo des moteurs)
+  const videos = (article.contenu || [])
+    .filter((b): b is VideoArticle => (b as { _type?: string })._type === "video" && Boolean((b as VideoArticle).url))
+    .map((v) => ({
+      "@type": "VideoObject",
+      name: v.titre || article.titre,
+      description: v.description || article.extrait || article.titre,
+      ...(v.affiche?.asset?._ref
+        ? { thumbnailUrl: [urlForImage(v.affiche).width(1280).height(720).fit("crop").auto("format").url()] }
+        : imageUrl ? { thumbnailUrl: [imageUrl] } : {}),
+      uploadDate: new Date(article.datePublication).toISOString(),
+      ...(v.dureeSecondes ? { duration: `PT${Math.floor(v.dureeSecondes / 60)}M${Math.round(v.dureeSecondes % 60)}S` } : {}),
+      contentUrl: v.url as string,
+      inLanguage: "fr-FR",
+    }));
+
   const publisherNode = Object.fromEntries(
     Object.entries(trinextaOrganization).filter(([key]) => key !== "@context")
   );
@@ -128,6 +145,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       url: "https://trinexta.fr",
     },
     publisher: publisherNode,
+    ...(videos.length ? { video: videos } : {}),
   };
 
 

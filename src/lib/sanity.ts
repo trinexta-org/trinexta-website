@@ -55,7 +55,30 @@ export type ImageArticle = {
   };
 };
 
-export type CorpsArticle = PortableTextBlock | ImageArticle;
+export type VideoArticle = {
+  _type: "video";
+  _key: string;
+  titre?: string;
+  description?: string;
+  dureeSecondes?: number;
+  transcription?: string;
+  url?: string | null;
+  mimeType?: string | null;
+  sousTitresUrl?: string | null;
+  affiche?: { asset?: { _ref: string; _type: "reference" } };
+};
+
+export type CorpsArticle = PortableTextBlock | ImageArticle | VideoArticle;
+
+/** Projection GROQ du corps d'article : résout les fichiers des blocs vidéo. */
+export const PROJECTION_CONTENU = `contenu[]{
+  ...,
+  _type == "video" => {
+    "url": fichier.asset->url,
+    "mimeType": fichier.asset->mimeType,
+    "sousTitresUrl": sousTitres.asset->url
+  }
+}`;
 
 export const sanityClient = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
@@ -66,7 +89,7 @@ export const sanityClient = createClient({
 
 const imageBuilder = createImageUrlBuilder(sanityClient);
 
-export function urlForImage(source: ImageArticle) {
+export function urlForImage(source: ImageArticle | NonNullable<VideoArticle["affiche"]>) {
   return imageBuilder.image(source);
 }
 
@@ -167,7 +190,7 @@ export async function getArticleBySlug(slug: string): Promise<ArticleComplet | n
       imageUne,
       seoTitre,
       seoDescription,
-      contenu,
+      ${PROJECTION_CONTENU},
       "related": *[_type == "article" && ${HORS_REDIRIGES} && categorie == ^.categorie && slug.current != $slug && datePublication <= now()] | order(datePublication desc)[0...3] {
         _id,
         titre,

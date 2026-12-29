@@ -79,7 +79,7 @@ Déclarés dans `next.config.ts`. Vérifiés sur staging le 25/10/2026 avant #35
 
 | En-tête | Valeur | Vérifié le |
 |---|---|---|
-| Content-Security-Policy | `default-src 'self'`, `base-uri 'self'`, `form-action 'self'`, `object-src 'none'`, domaines tiers commentés (Google, Sanity, LeadSynch, jsDelivr) ; `'unsafe-inline'` encore présent (E6) | 25/10/2026 |
+| Content-Security-Policy | `default-src 'self'`, `base-uri 'self'`, `form-action 'self'`, `object-src 'none'`, domaines tiers commentés (Google, Sanity, LeadSynch, jsDelivr), `media-src 'self' cdn.sanity.io` pour les vidéos des articles (29/12/2026) ; `'unsafe-inline'` encore présent (E6) | 25/10/2026 |
 | Strict-Transport-Security | `max-age=63072000; includeSubDomains` | 25/10/2026 |
 | X-Frame-Options | `DENY` | 25/10/2026 |
 | X-Content-Type-Options | `nosniff` | 25/10/2026 |
