@@ -31,6 +31,9 @@ jobs:
             git fetch origin
             git checkout ${{ github.ref_name }}
             git pull origin ${{ github.ref_name }}
+            # Node de ce projet, lu dans .nvmrc. Le Node système reste celui des autres applications.
+            export PATH="/opt/node-$(cat .nvmrc)/bin:$PATH"
+            [ "$(node -v)" = "v$(cat .nvmrc)" ] || { echo "Node $(cat .nvmrc) absent de /opt" >&2; exit 1; }
             npm ci
             npx prisma migrate deploy
             npx prisma generate
