@@ -47,6 +47,8 @@ const nextConfig: NextConfig = {
               "form-action 'self'",
               "object-src 'none'",
               `img-src 'self' cdn.sanity.io data: ${GA4_IMG}`,
+              // cdn.sanity.io : vidéos des articles du blog (bloc « Vidéo » de Sanity).
+              "media-src 'self' cdn.sanity.io",
               `script-src 'self' 'unsafe-inline' cdn.jsdelivr.net ${GA4_SCRIPT} leadsynch-api.onrender.com`,
               "style-src 'self' 'unsafe-inline' cdn.jsdelivr.net",
               "font-src 'self'",
