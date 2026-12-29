@@ -1,5 +1,5 @@
 import { lookup, type LookupAddress } from "node:dns";
-import { Agent } from "undici";
+import { Agent, fetch as fetchUndici } from "undici";
 import { isPrivateIp } from "./assert-public-url";
 
 /**
@@ -33,7 +33,9 @@ export const dispatcherPublic = new Agent({
   },
 });
 
-/** Options de fetch avec l'agent anti-rebinding (option `dispatcher` de l'undici embarqué par Node). */
-export function avecDispatcherPublic(init: RequestInit): RequestInit {
-  return { ...init, dispatcher: dispatcherPublic } as RequestInit;
-}
+/**
+ * fetch avec l'agent anti-rebinding. Le fetch et l'Agent viennent du même paquet
+ * undici : le fetch global de Node 26 (undici 8) rejette un Agent undici 6.
+ */
+export const fetchPublic = ((url: string | URL, init?: RequestInit) =>
+  fetchUndici(url, { ...init, dispatcher: dispatcherPublic } as Parameters<typeof fetchUndici>[1])) as unknown as typeof fetch;

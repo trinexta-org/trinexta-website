@@ -1,5 +1,5 @@
 import { assertPublicUrl, type AssertPublicUrlOptions } from "./assert-public-url";
-import { avecDispatcherPublic } from "./dispatcher";
+import { fetchPublic } from "./dispatcher";
 
 // Requête bridée vers le site analysé, adaptée de trinexta-studio (audit-seo/fetch.ts) :
 // adresse publique contrôlée avant la requête et à la connexion (agent undici),
@@ -88,7 +88,7 @@ async function lirePlafonne(reponse: Response, maxOctets: number): Promise<{ cor
  * redirection) n'est pas publique, RequeteError si le site ne répond pas.
  */
 export async function requeteBridee(url: string, options: OptionsRequete = {}): Promise<ReponseBridee> {
-  const fetchImpl = options.fetchImpl ?? fetch;
+  const fetchImpl = options.fetchImpl ?? fetchPublic;
   const maxRedirections = options.maxRedirections ?? MAX_REDIRECTIONS;
   const signaux = [AbortSignal.timeout(options.delaiMs ?? DELAI_MS)];
   if (options.signal) signaux.push(options.signal);
@@ -99,15 +99,12 @@ export async function requeteBridee(url: string, options: OptionsRequete = {}): 
   for (;;) {
     let reponse: Response;
     try {
-      reponse = await fetchImpl(
-        courante,
-        avecDispatcherPublic({
-          method: options.methode ?? "GET",
-          redirect: "manual",
-          signal,
-          headers: { "User-Agent": USER_AGENT, Accept: options.accept ?? "*/*" },
-        })
-      );
+      reponse = await fetchImpl(courante, {
+        method: options.methode ?? "GET",
+        redirect: "manual",
+        signal,
+        headers: { "User-Agent": USER_AGENT, Accept: options.accept ?? "*/*" },
+      });
     } catch {
       throw new RequeteError(signal.aborted ? "Délai dépassé" : "Site injoignable");
     }
