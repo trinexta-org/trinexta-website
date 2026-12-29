@@ -1,4 +1,4 @@
-import { createClient } from "next-sanity";
+import { createClient } from "@sanity/client";
 
 // Lectures Sanity de la newsletter : sans CDN, pour voir un article dès sa
 // publication et sa date de mise en ligne à jour.

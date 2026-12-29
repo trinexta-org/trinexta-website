@@ -1,5 +1,6 @@
 import { createImageUrlBuilder } from '@sanity/image-url';
-import { createClient, type PortableTextBlock } from "next-sanity";
+import { createClient } from "@sanity/client";
+import type { PortableTextBlock } from "@portabletext/types";
 import { type CategorieArticle, LIBELLES_CATEGORIES } from "@/data/categories";
 import { ARTICLES_REDIRIGES } from "@/data/articles-rediriges";
 export type { CategorieArticle };
