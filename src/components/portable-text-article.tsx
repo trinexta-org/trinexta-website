@@ -3,7 +3,7 @@ import {
   PortableText,
   type PortableTextComponents,
   type PortableTextBlock,
-} from "next-sanity";
+} from "@portabletext/react";
 import { type CorpsArticle, type ImageArticle, urlForImage } from "@/lib/sanity";
 import { generateSlug } from "@/lib/utils";
 

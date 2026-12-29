@@ -142,7 +142,7 @@ Code : `src/lib/boutique/api.ts`. Les pages `/boutique` lisent le catalogue dans
 
 | Contrôle | Résultat | Date |
 |---|---|---|
-| `npm audit --omit=dev` | 1 critique et 22 hautes, toutes dans l'outillage Sanity et Prisma installé en production (`next-sanity`) ; aucune dans Next.js (E7) | 25/10/2026 |
+| `npm audit --omit=dev` | Site : 0 vulnérabilité. Studio (`studio/`, lockfile séparé) : 45, dont 3 critiques, non traitées. Site : (`next-sanity` retiré, Prisma 7.10.1, `effect` et `mysql2` forcés par `overrides`) | 29/12/2026 |
 | Version de Next.js | 16.4.3 | 25/10/2026 |
 | Secrets dans le dépôt | Aucun trouvé (audit du 25/10/2026) | 25/10/2026 |
 | `.env.example` sans valeurs réelles | Oui | 25/10/2026 |
@@ -168,7 +168,7 @@ Code : `src/lib/boutique/api.ts`. Les pages `/boutique` lisent le catalogue dans
 | T3 | Règles de revue | Auto (CI) | `npm run check:review-rules` | Chaque PR | OK (règle `WHITE_ON_SECONDARY` ajoutée) | 25/10/2026 |
 | T4 | Tests unitaires | Auto | `npx vitest run` | Chaque PR | 206 tests OK, dont ceux du diagnostic (`src/lib/diagnostic/*.test.ts`) ; **pas lancés par la CI** (E9) | 25/10/2026 |
 | T5 | Build | Auto (CI) | `npm run build` | Chaque PR | OK en CI | 25/10/2026 |
-| T6 | Vulnérabilités | Manuel | `npm audit --omit=dev` | Chaque PR (à automatiser, E9) | voir section 6 | 25/10/2026 |
+| T6 | Vulnérabilités | Manuel | `npm audit --omit=dev` | Chaque PR (à automatiser, E9) | voir section 6 | 29/12/2026 |
 | T7 | En-têtes de sécurité | Manuel | `curl -sI https://trinexta.fr/` | Trimestriel | OK sur staging | 25/10/2026 |
 | T8 | Lighthouse mobile | Manuel | Lighthouse 12, 12 pages | Trimestriel | Moyennes staging : perf 94, accessibilité 95,5, bonnes pratiques 95,5 ; accueil 88 en perf (vidéo du hero) | 25/10/2026 |
 | T9 | Accessibilité axe | Manuel | axe-core, 375 et 1280 px | Trimestriel | 0 violation sur 16 pages (local, après #357) ; /blog non testé faute d'accès Sanity en local | 25/10/2026 |
@@ -193,7 +193,7 @@ Code : `src/lib/boutique/api.ts`. Les pages `/boutique` lisent le catalogue dans
 | E4 | CGV : article 23 « acheteurs non professionnels » ajouté le 17/11/2026 (structure des CGV consommateurs de LDLC, alignée sur les textes de la boutique). Reste : relecture par un juriste ; **médiateur de la consommation à désigner** (`MEDIATEUR_CONSOMMATION`, obligatoire avant la première vente à un particulier) ; reprise gratuite des équipements usagés (un pour un) à trancher | Important | Valoux (juriste, médiateur) | Avant la première vente à un particulier | En cours |
 | E5 | Bandeau cookies servi par jsDelivr (IP des visiteurs transmise, CSP élargie) | Mineur | Claude | Décembre 2026 | Ouvert |
 | E6 | `'unsafe-inline'` dans la CSP des scripts | Mineur | Hyosua (`@trinexta/core`, nonces) | Avec le socle | Ouvert |
-| E7 | `next-sanity` installe l'outillage Sanity en production (vulnérabilités) | Important | Claude | Novembre 2026 | Ouvert |
+| E7 | `next-sanity` installe l'outillage Sanity en production (vulnérabilités) | Important | Claude | Novembre 2026 | Corrigé le 29/12/2026 : remplacé par `@sanity/client` et `@portabletext/react` |
 | E8 | Article « Pourquoi externaliser votre support IT » (24/7, montants, cas fictif) encore publié ; redirection 301 dans la PR #354 | Bloquant (règle interne) | Valoux (dépublier dans Sanity, merger #354) | Dès que possible | Ouvert |
 | E9 | La CI ne lance ni les tests, ni `npm audit`, ni Lighthouse, axe, en-têtes ; déploiement possible CI rouge, pas de retour arrière en production | Important | Claude (workflow commun), Hyosua | Novembre 2026 | Ouvert |
 | E10 | Nginx : transmission de `X-Real-IP` à confirmer sur le VPS | Important | Valoux | 26/10/2026 | Corrigé le 26/10/2026 : `proxy_set_header X-Real-IP` ajouté sur trinexta.fr et staging, `server_tokens off` sur le serveur ; limite par visiteur vérifiée par T18 |
