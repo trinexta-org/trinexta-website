@@ -620,7 +620,7 @@ export const caseClients: CaseClient[] = [
     cardChallenge:
       "Quinze postes, un vieux serveur, des comptes en double et des fichiers répartis entre Google et Microsoft.",
     cardResult:
-      "Serveur remplacé par un NAS, Microsoft configuré, postes de plus de 5 ans renouvelés et deux sauvegardes en place.",
+      "Serveur remplacé par un NAS, sauvegarde 3-2-1 avec deux copies en ligne, Microsoft configuré et postes de plus de 5 ans renouvelés.",
     title: "Une partie des dossiers chez Google, l'autre chez Microsoft. Et un vieux serveur au milieu.",
     context: [
       "Ce cabinet d'avocats parisien travaille sur quinze postes. Son informatique reposait sur un vieux serveur, des ordinateurs d'âges et de modèles différents et des comptes en double.",
@@ -638,7 +638,7 @@ export const caseClients: CaseClient[] = [
         label: "Sauvegarde",
         href: "/cloud-sauvegarde",
         content:
-          "Remplacement du vieux serveur par un NAS, mise en place d'une vraie sauvegarde, complétée par une seconde.",
+          "Remplacement du vieux serveur par un NAS et sauvegarde selon la règle 3-2-1, avec deux copies en ligne en plus du NAS. Les dossiers que le cabinet ne veut pas mettre en ligne restent sur un disque séparé, dans ses locaux.",
       },
       {
         label: "Microsoft 365",
@@ -652,13 +652,14 @@ export const caseClients: CaseClient[] = [
       },
     ],
     benefits: [
-      "Deux sauvegardes organisées pour les données du cabinet.",
+      "Deux copies en ligne, hors du cabinet, en plus du NAS.",
+      "Les dossiers à garder en local ne quittent pas le cabinet.",
       "Plus aucun poste de plus de 5 ans dans le parc.",
       "Un investissement pour travailler l'esprit tranquille.",
     ],
     metrics: [
       { indicator: "Stockage des dossiers", before: "Vieux serveur", after: "NAS" },
-      { indicator: "Sauvegardes", before: "Google ou Microsoft, selon la personne", after: "Deux sauvegardes organisées" },
+      { indicator: "Sauvegardes", before: "Google ou Microsoft, selon la personne", after: "NAS et deux copies en ligne" },
       { indicator: "Postes de plus de 5 ans", before: "En service", after: "Remplacés" },
     ],
   },
