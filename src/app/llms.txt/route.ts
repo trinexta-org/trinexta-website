@@ -2,6 +2,7 @@ import { PRODUCTION_URL } from "@/lib/site"
 import { ACCUEIL_ADRESSE, ACCUEIL_FAITS, ACCUEIL_FAQ, ACCUEIL_IDENTITE } from "@/data/accueil"
 import { PIED_MARQUES, PIED_RESSOURCES, PIED_SERVICES } from "@/data/footer"
 import { DIAGNOSTIC_LIEN } from "@/data/diagnostic"
+import { caseClients } from "@/data/cas-clients"
 import { BOUTIQUE_LIEN } from "@/data/boutique"
 import { boutiqueVisible } from "@/data/boutique/ouverture"
 import { SERENITE_DEFINITION_SANS_PRIX, SERENITE_EN_OPTION, SERENITE_PILIERS } from "@/data/serenite"
@@ -38,6 +39,10 @@ export function GET() {
     ...PIED_SERVICES.map(lien),
     "",
     ...(boutiqueVisible ? ["## Boutique de matériel professionnel", "", lien(BOUTIQUE_LIEN), ""] : []),
+    "## Cas clients (anonymisés)",
+    "",
+    ...caseClients.map((c) => lien({ name: c.seoTitle ?? c.title, href: `/cas-clients/${c.slug}`, desc: c.cardResult })),
+    "",
     "## Outils gratuits",
     "",
     lien(DIAGNOSTIC_LIEN),
