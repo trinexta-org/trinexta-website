@@ -605,6 +605,63 @@ export const caseClients: CaseClient[] = [
       { indicator: "Alerte en cas d'échec", before: "Aucune", after: "En place" },
     ],
   },
+  {
+    slug: "serveur-vieillissant-sauvegardes-cabinet-avocats-paris",
+    label: "Cas n°11",
+    clientName: "Cabinet d'avocats",
+    sector: "cabinet",
+    sectorLabel: "Avocats",
+    size: "Paris",
+    heroImage: "/images/services/cloud-sauvegarde/hero.avif",
+    cardImage: "/images/services/solutions-metier/benefit-3.jpg",
+    seoTitle: "Informatique d'un cabinet d'avocats à Paris",
+    metaDescription:
+      "Quinze postes, un vieux serveur, des fichiers chez Google et chez Microsoft : comment un cabinet d'avocats parisien a remis son informatique en ordre.",
+    cardChallenge:
+      "Quinze postes, un vieux serveur, des comptes en double et des fichiers répartis entre Google et Microsoft.",
+    cardResult:
+      "Serveur remplacé par un NAS, Microsoft configuré, postes de plus de 5 ans renouvelés et deux sauvegardes en place.",
+    title: "Une partie des dossiers chez Google, l'autre chez Microsoft. Et un vieux serveur au milieu.",
+    context: [
+      "Ce cabinet d'avocats parisien travaille sur quinze postes. Son informatique reposait sur un vieux serveur, des ordinateurs d'âges et de modèles différents et des comptes en double.",
+      "Certains collaborateurs sauvegardaient leurs fichiers chez Google, d'autres chez Microsoft. Un indépendant passait de temps en temps.",
+    ],
+    challenges: [
+      "Un serveur vieillissant.",
+      "Des comptes utilisateurs en double.",
+      "Des fichiers sauvegardés chez Google pour les uns, chez Microsoft pour les autres.",
+      "Un parc hétérogène, avec des postes de plus de 5 ans.",
+      "Un indépendant présent de temps en temps seulement.",
+    ],
+    solutions: [
+      {
+        label: "Sauvegarde",
+        href: "/cloud-sauvegarde",
+        content:
+          "Remplacement du vieux serveur par un NAS, mise en place d'une vraie sauvegarde, complétée par une seconde.",
+      },
+      {
+        label: "Microsoft 365",
+        href: "/microsoft-365",
+        content: "Configuration de l'environnement Microsoft du cabinet.",
+      },
+      {
+        label: "Infogérance",
+        href: "/infogerance",
+        content: "Remise en ordre du parc et remplacement de tous les postes de plus de 5 ans.",
+      },
+    ],
+    benefits: [
+      "Deux sauvegardes organisées pour les données du cabinet.",
+      "Plus aucun poste de plus de 5 ans dans le parc.",
+      "Un investissement pour travailler l'esprit tranquille.",
+    ],
+    metrics: [
+      { indicator: "Stockage des dossiers", before: "Vieux serveur", after: "NAS" },
+      { indicator: "Sauvegardes", before: "Google ou Microsoft, selon la personne", after: "Deux sauvegardes organisées" },
+      { indicator: "Postes de plus de 5 ans", before: "En service", after: "Remplacés" },
+    ],
+  },
 ]
 
 export const featuredCaseClient = caseClients.find((item) => item.featured)
