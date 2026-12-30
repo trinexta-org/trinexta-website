@@ -99,7 +99,7 @@ export const SERENITE_PILIERS = [
 export const SERENITE_ENGAGEMENTS = [
   { title: "État des lieux offert", desc: "Nous examinons votre parc avant toute proposition." },
   { title: "0 € de mise en service", desc: "Aucun frais pour déployer les outils sur vos postes." },
-  { title: "Conditions écrites", desc: "Engagement de 12 mois, préavis de 2 mois : tout figure dans votre proposition avant signature." },
+  { title: "Conditions écrites", desc: "Engagement de 12 mois, préavis de 2 mois. Pas satisfait et pas de solution : nous arrêtons le contrat avant son terme." },
   { title: "Réversibilité", desc: "En fin de contrat, nous vous remettons l'inventaire, la documentation et les accès." },
 ] as const;
 
@@ -246,12 +246,12 @@ export const SERENITE_FAQ: { question: string; answer: string }[] = [
   {
     question: "Comment fonctionnent l'engagement et le préavis ?",
     answer:
-      "Le contrat est conclu pour 12 mois, puis renouvelé par périodes de 12 mois. Pour y mettre fin, il suffit de nous prévenir par écrit 2 mois avant l'échéance.",
+      "Le contrat est conclu pour 12 mois, puis renouvelé par périodes de 12 mois. Pour y mettre fin, il suffit de nous prévenir par écrit 2 mois avant l'échéance. Si notre service ne répond pas à vos besoins et que nous n'arrivons pas à le corriger, vous n'attendez pas l'échéance : le préavis de 2 mois démarre.",
   },
   {
     question: "Et si je ne suis pas satisfait ?",
     answer:
-      "Dites-le-nous dès le premier point qui ne va pas : nous le reprenons avec vous et nous corrigeons. Le contrat court jusqu'à son échéance, avec un préavis de 2 mois. Le matériel et les licences commandés pour vous restent dus.",
+      "Vous n'êtes pas bloqué chez nous. Dites-le-nous par écrit dès le premier point qui ne va pas : nous le reprenons avec vous et nous corrigeons. Si le problème est avéré et que nous n'arrivons pas à le régler, nous nous engageons à arrêter le contrat d'un commun accord, sans attendre les 12 mois : le préavis de 2 mois démarre. Nos clients doivent rester parce que le service tient, pas parce qu'un contrat les retient. Le matériel et les licences déjà commandés pour vous restent dus.",
   },
   {
     question: "Que se passe-t-il à la fin du contrat ?",
