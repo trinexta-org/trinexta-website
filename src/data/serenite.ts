@@ -50,7 +50,7 @@ export const SERENITE_PILIERS = [
       "Suivi des mises à jour",
       "Suivi des performances des postes",
     ],
-    note: "La supervision fonctionne en continu ; les alertes sont traitées par un technicien aux horaires du support.",
+    note: "La supervision fonctionne en continu. Les alertes techniques sont traitées aux horaires du support ; en cas d'alerte de sécurité, le poste est isolé même en dehors.",
     image: "/images/nos-offres/pilier_maintenance.jpg",
   },
   {
@@ -59,7 +59,7 @@ export const SERENITE_PILIERS = [
     desc: "L'EDR SentinelOne analyse les comportements suspects sur chaque poste compatible et peut bloquer ou isoler un poste selon sa configuration. Nous vérifions aussi les réglages qui ferment les portes les plus courantes.",
     inclusions: [
       "EDR SentinelOne",
-      "Alertes traitées pendant les horaires du support",
+      "Poste isolé en cas d'alerte de sécurité, même hors horaires",
       "Contrôle des réglages de sécurité et du chiffrement",
       "Détection des logiciels obsolètes",
       "Double authentification",
@@ -145,7 +145,7 @@ export const SERENITE_SUPPORT = {
       desc: "Création et fermeture des comptes, des accès et des postes, pour préparer l'arrivée d'un collaborateur et fermer ses accès à son départ.",
     },
   ],
-  note: "La supervision est automatisée et fonctionne en continu ; les alertes sont traitées par un technicien aux horaires du support. Pour un incident critique signalé pendant les heures d'ouverture, notre objectif est une prise en charge sous 30 minutes : il s'agit du début du traitement, pas d'un délai de résolution.",
+  note: "La supervision est automatisée et fonctionne en continu ; les alertes techniques sont traitées aux horaires du support. En cas d'alerte de sécurité hors horaires, nous isolons le poste concerné. Pour un incident critique signalé pendant les heures d'ouverture, notre objectif est une prise en charge sous 30 minutes : il s'agit du début du traitement, pas d'un délai de résolution.",
   link: { label: "Découvrir l'assistance informatique TRINEXTA", href: "/support-informatique" },
 } as const;
 
@@ -264,9 +264,14 @@ export const SERENITE_FAQ: { question: string; answer: string }[] = [
       "De courtes vidéos d'environ 15 minutes dans votre espace client, suivies d'un quiz. Chaque collaborateur reçoit une attestation de sensibilisation, et l'entreprise une attestation collective vérifiable en ligne, valable 12 mois.",
   },
   {
+    question: "Que se passe-t-il si une alerte de sécurité arrive la nuit ou le week-end ?",
+    answer:
+      "Sur les postes que nous protégeons, nous la recevons quelle que soit l'heure. Notre pôle cyber isole le poste concerné du réseau : il ne reste pas en ligne jusqu'au lundi matin. Nous prenons contact avec vous à l'ouverture, ou avant si la gravité le demande. L'analyse complète et la remise en état se font ensuite aux horaires du support.",
+  },
+  {
     question: "EDR, RMM, MDR : que couvre Sérénité ?",
     answer:
-      "L'EDR (SentinelOne) analyse les comportements suspects sur chaque poste et peut bloquer ou isoler un poste selon sa configuration. Le RMM (NinjaOne) supervise et entretient les postes à distance. Le MDR désigne une surveillance humaine dédiée en continu : il n'est pas inclus dans Sérénité.",
+      "L'EDR (SentinelOne) analyse les comportements suspects sur chaque poste et peut bloquer ou isoler un poste selon sa configuration. Le RMM (NinjaOne) supervise et entretient les postes à distance. Le MDR désigne une équipe qui surveille des écrans en permanence : il n'est pas inclus dans Sérénité. Hors horaires, nous recevons les alertes de sécurité et isolons le poste concerné.",
   },
   {
     question: "Les licences Microsoft 365 sont-elles incluses ?",

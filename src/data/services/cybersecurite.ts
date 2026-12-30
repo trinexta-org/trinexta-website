@@ -208,11 +208,11 @@ export const cybersecuriteData: ServicePageProps = {
     items: [
       {
         title: "Une détection continue",
-        desc: "L'EDR surveille vos postes en continu. Face à un comportement suspect, il peut bloquer le programme ou isoler le poste, selon la configuration retenue avec vous. C'est un logiciel qui réagit, pas une équipe qui veille la nuit.",
+        desc: "L'EDR surveille vos postes en continu. Face à un comportement suspect, il peut bloquer le programme ou isoler le poste, selon la configuration retenue avec vous. Chaque alerte nous est envoyée.",
       },
       {
-        title: "Des techniciens qui analysent",
-        desc: "Du lundi au vendredi, de 8 h 30 à 19 h : analyse de l'alerte, levée de doute, appel à la personne concernée, remise en état. Hors horaires, l'alerte est traitée à la reprise du support, selon nos niveaux de service.",
+        title: "Un poste isolé, même la nuit et le week-end",
+        desc: "Notre pôle cyber reçoit l'alerte quelle que soit l'heure et isole le poste concerné. Vous êtes prévenu à l'ouverture, ou avant si c'est grave. Analyse et remise en état du lundi au vendredi, de 8 h 30 à 19 h.",
       },
       {
         title: "Aucune console à surveiller",
@@ -323,6 +323,11 @@ export const cybersecuriteData: ServicePageProps = {
       question: "Nos logiciels métier restent-ils utilisables ?",
       answer:
         "Oui. Si l'EDR bloque à tort un logiciel de comptabilité ou de caisse, nous ajoutons une exclusion après vérification, en lien avec l'éditeur si besoin.",
+    },
+    {
+      question: "Et si nous sommes piratés un vendredi soir ?",
+      answer:
+        "Sur un poste que nous protégeons, l'alerte nous parvient même en dehors de nos horaires. Notre pôle cyber isole le poste du réseau : il ne reste pas en ligne tout le week-end. Nous vous contactons à l'ouverture, ou avant si la gravité le demande, puis nous analysons et remettons le poste en état.",
     },
     {
       question: "Que faire si je pense avoir été piraté ?",

@@ -77,7 +77,12 @@ export const ACCUEIL_FAQ: { question: string; answer: string }[] = [
   {
     question: "Êtes-vous joignables le soir et le week-end ?",
     answer:
-      "Notre équipe répond du lundi au vendredi, de 8 h 30 à 19 h. La protection EDR et la supervision fonctionnent en continu de façon automatisée ; les alertes reçues hors horaires sont traitées par nos techniciens à la reprise du support.",
+      "Notre équipe répond du lundi au vendredi, de 8 h 30 à 19 h. En dehors de ces horaires, l'assistance est fermée, mais les alertes de sécurité restent suivies.",
+  },
+  {
+    question: "Que se passe-t-il si une alerte de sécurité arrive la nuit ou le week-end ?",
+    answer:
+      "Sur les postes que nous protégeons, nous la recevons quelle que soit l'heure. Notre pôle cyber isole le poste concerné du réseau : il ne reste pas en ligne jusqu'au lundi matin. Nous prenons contact avec vous à l'ouverture, ou avant si la gravité le demande. L'analyse complète et la remise en état se font ensuite aux horaires du support.",
   },
   {
     question: "Intervenez-vous dans nos locaux ?",
