@@ -101,8 +101,8 @@ export const ACCUEIL_CTA = {
   ctaHref: "/contact#formulaire",
 } as const
 
-// Note Google relevée le 23/10/2026 : à mettre à jour à chaque intégration.
-export const GOOGLE_NOTE = { note: "5/5", avis: 12 } as const
+// Note Google relevée le 30/12/2026 : à mettre à jour à chaque intégration.
+export const GOOGLE_NOTE = { note: "5/5", avis: 15 } as const
 
 // Avis Google non affichés : l'auteur y cite le nom d'une entreprise cliente.
 export const AVIS_EXCLUS: readonly string[] = [
