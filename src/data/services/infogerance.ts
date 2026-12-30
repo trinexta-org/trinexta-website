@@ -1,4 +1,5 @@
 import type { ServicePageProps } from "@/components/services/ServicePage";
+import { casLies } from "@/data/cas-clients";
 
 export const infogeranceData: ServicePageProps = {
   serviceSlug: "infogerance",
@@ -215,7 +216,7 @@ export const infogeranceData: ServicePageProps = {
       },
       {
         title: "État des lieux, offert",
-        desc: "Inventaire, versions des systèmes, accès administrateurs, protections et sauvegardes ; anomalies documentées et classées par priorité.",
+        desc: "Vous recevez l'inventaire de vos postes, l'état de vos protections, de vos accès et de vos sauvegardes, et les points à corriger, classés par priorité.",
       },
       {
         title: "Accès, documentation et outils",
@@ -234,21 +235,21 @@ export const infogeranceData: ServicePageProps = {
 
   localSeo: {
     subtitle: "Proximité en Essonne",
-    title: "Infogérance à Évry-Courcouronnes et dans l'agglomération Grand Paris Sud",
+    title: "Infogérance à Évry-Courcouronnes et dans toute l'Essonne",
     description:
       "Notre bureau est au 7 rue Montespan, à Évry-Courcouronnes. Interventions sur site dans toute l'Île-de-France. Les modalités des interventions sur site figurent dans votre proposition.\n\nPour les incidents du quotidien, notre [support informatique](/support-informatique) complète votre contrat d'infogérance.",
     items: [
       {
         title: "Communes couvertes",
-        desc: "Évry-Courcouronnes, Corbeil-Essonnes, Ris-Orangis, Bondoufle, Lisses, Grigny et communes voisines, puis le reste de l'Essonne et de l'Île-de-France.",
+        desc: "Autour de notre bureau, dans l'agglomération Grand Paris Sud : Évry-Courcouronnes, Corbeil-Essonnes, Ris-Orangis, Bondoufle, Lisses, Grigny. Nous intervenons aussi à Sainte-Geneviève-des-Bois, Brétigny-sur-Orge, Savigny-sur-Orge, Viry-Châtillon, Massy, Palaiseau et aux Ulis, ainsi qu'à Paris et dans toute l'Île-de-France.",
       },
       {
         title: "À distance d'abord, sur site quand il le faut",
         desc: "La plupart des demandes, la supervision et les mises à jour se traitent à distance. Poste qui ne démarre plus, nouveau collaborateur, matériel à vérifier : votre technicien titulaire vient dans vos locaux.",
       },
       {
-        title: "Des PME aux réalités différentes",
-        desc: "Un cabinet comptable, un commerce ou une entreprise du bâtiment n'ont pas les mêmes contraintes. Nous adaptons l'accompagnement.",
+        title: "Un vrai bureau en Essonne",
+        desc: "Certains prestataires ont une page Essonne sans y avoir de bureau. Le nôtre est au 7 rue Montespan, à Évry-Courcouronnes : vous pouvez nous y rencontrer.",
       },
       {
         title: "Un technicien titulaire",
@@ -285,6 +286,13 @@ export const infogeranceData: ServicePageProps = {
       },
     ],
   },
+
+  relatedCases: casLies(
+    "pc-en-panne-devis-recuperes-entreprise-batiment-evry",
+    "messagerie-partagee-securisee-agence-immobiliere-corbeil-essonnes",
+    "sauvegardes-verifiees-entreprise-maintenance-sainte-genevieve-des-bois",
+    "arrivee-nouveau-salarie-poste-pret-cabinet-conseil-paris",
+  ),
 
   faq: [
     {
@@ -328,6 +336,21 @@ export const infogeranceData: ServicePageProps = {
         "Oui. Votre technicien titulaire se déplace quand une intervention l'exige. Les modalités figurent dans votre proposition.",
     },
     {
+      question: "Dans quelles villes de l'Essonne intervenez-vous ?",
+      answer:
+        "Dans toute l'Essonne, depuis notre bureau d'Évry-Courcouronnes : Corbeil-Essonnes, Ris-Orangis, Sainte-Geneviève-des-Bois, Brétigny-sur-Orge, Savigny-sur-Orge, Viry-Châtillon, Massy, Palaiseau, Les Ulis et les communes voisines. La plupart des demandes se traitent à distance ; un technicien se déplace quand il le faut.",
+    },
+    {
+      question: "Accompagnez-vous aussi des entreprises à Paris et à La Défense ?",
+      answer:
+        "Oui. Nous intervenons à Paris, à La Défense, à Boulogne-Billancourt et dans toute l'Île-de-France. La supervision et l'assistance se font à distance ; les déplacements sont prévus dans votre proposition. [Exemple : l'arrivée d'un salarié dans un cabinet de conseil à Paris 15e](/cas-clients/arrivee-nouveau-salarie-poste-pret-cabinet-conseil-paris).",
+    },
+    {
+      question: "Que comprend l'état des lieux offert ?",
+      answer:
+        "L'inventaire de vos postes, l'état de vos protections, de vos accès et de vos sauvegardes, et les points à corriger, classés par priorité. Il sert ensuite à établir votre proposition.",
+    },
+    {
       question: "Pouvez-vous reprendre un parc déjà géré par un autre prestataire ?",
       answer:
         "Oui. Nous étudions d'abord l'existant : équipements, services essentiels, accès administratifs et responsabilités de chaque intervenant. L'objectif est une reprise maîtrisée qui limite les perturbations.",
@@ -367,6 +390,20 @@ export const infogeranceData: ServicePageProps = {
   schemaOverride: {
     name: "Infogérance et maintenance informatique",
     serviceType: "Infogérance informatique",
-    areaServed: ["Évry-Courcouronnes", "Corbeil-Essonnes", "Essonne", "Île-de-France"],
+    areaServed: [
+      "Évry-Courcouronnes",
+      "Corbeil-Essonnes",
+      "Ris-Orangis",
+      "Sainte-Geneviève-des-Bois",
+      "Brétigny-sur-Orge",
+      "Savigny-sur-Orge",
+      "Viry-Châtillon",
+      "Massy",
+      "Palaiseau",
+      "Les Ulis",
+      "Essonne",
+      "Paris",
+      "Île-de-France",
+    ],
   },
 };
