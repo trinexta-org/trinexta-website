@@ -285,7 +285,7 @@ export const supportInformatiqueData: ServicePageProps = {
     {
       question: "Quels sont vos horaires ?",
       answer:
-        "Du lundi au vendredi, de 8 h 30 à 19 h. La supervision des postes fonctionne en continu de façon automatisée ; les alertes reçues hors horaires sont traitées par un technicien à la reprise du support.",
+        "Du lundi au vendredi, de 8 h 30 à 19 h. La supervision des postes fonctionne en continu de façon automatisée ; les alertes techniques reçues hors horaires sont traitées à la reprise du support. En cas d'alerte de sécurité, nous isolons le poste concerné sans attendre l'ouverture.",
     },
     {
       question: "Prenez-vous en charge les Mac ?",

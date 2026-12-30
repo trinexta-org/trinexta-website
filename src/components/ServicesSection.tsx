@@ -28,7 +28,7 @@ const services = [
   {
     id: 3,
     title: "Cybersécurité",
-    description: "Protection **EDR SentinelOne** sur chaque poste couvert : elle analyse les comportements suspects et peut **bloquer ou isoler** un poste selon sa configuration.",
+    description: "Protection **EDR SentinelOne** sur chaque poste couvert : son intelligence artificielle repère les comportements anormaux et peut **bloquer ou isoler** un poste selon sa configuration.",
     image: "/images/services/cybersecurite-v2.webp",
     fillDir: "ltr",
     alt: "Écrans de supervision de la sécurité des postes, illustrant la protection EDR SentinelOne."
