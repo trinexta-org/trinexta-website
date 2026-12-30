@@ -62,7 +62,7 @@ export const cybersecuriteData: ServicePageProps = {
     features: [
       {
         title: "EDR SentinelOne sur chaque poste",
-        desc: "L'EDR analyse le comportement des programmes : un logiciel qui chiffre des fichiers en série peut être bloqué même s'il est inconnu, et le poste peut être isolé du réseau selon la configuration retenue avec vous. Inclus dans le socle Sérénité.",
+        desc: "Notre EDR s'appuie sur l'intelligence artificielle. Il ne cherche pas seulement les virus déjà connus : il repère les comportements anormaux, peut mettre le fichier en quarantaine et isoler le poste du réseau, selon la configuration retenue avec vous. Inclus dans le socle Sérénité.",
       },
       {
         title: "Mises à jour et inventaire du parc",
@@ -208,11 +208,11 @@ export const cybersecuriteData: ServicePageProps = {
     items: [
       {
         title: "Une détection continue",
-        desc: "L'EDR surveille vos postes en continu. Face à un comportement suspect, il peut bloquer le programme ou isoler le poste, selon la configuration retenue avec vous. C'est un logiciel qui réagit, pas une équipe qui veille la nuit.",
+        desc: "L'EDR surveille vos postes en continu. Face à un comportement suspect, il peut bloquer le programme ou isoler le poste, selon la configuration retenue avec vous. Chaque alerte nous est envoyée.",
       },
       {
-        title: "Des techniciens qui analysent",
-        desc: "Du lundi au vendredi, de 8 h 30 à 19 h : analyse de l'alerte, levée de doute, appel à la personne concernée, remise en état. Hors horaires, l'alerte est traitée à la reprise du support, selon nos niveaux de service.",
+        title: "Un poste isolé, même la nuit et le week-end",
+        desc: "Notre pôle cyber reçoit l'alerte quelle que soit l'heure et isole le poste concerné. Vous êtes prévenu à l'ouverture, ou avant si c'est grave. Analyse et remise en état du lundi au vendredi, de 8 h 30 à 19 h.",
       },
       {
         title: "Aucune console à surveiller",
@@ -317,12 +317,17 @@ export const cybersecuriteData: ServicePageProps = {
     {
       question: "Quelle différence entre un antivirus et un EDR ?",
       answer:
-        "Un antivirus compare les fichiers à une liste de menaces connues. Un EDR observe aussi le comportement des programmes : un logiciel qui chiffre des fichiers en série peut être bloqué même s'il est inconnu. Il complète la double authentification et la [sauvegarde](/cloud-sauvegarde), il ne les remplace pas.",
+        "Un antivirus classique compare les fichiers à une liste de menaces connues. Notre EDR, SentinelOne, utilise l'intelligence artificielle pour analyser aussi le comportement des programmes. Un virus encore inconnu qui se met à chiffrer vos fichiers en série peut ainsi être repéré, bloqué et mis en quarantaine. Aucun outil ne détecte tout : l'EDR complète la double authentification et la [sauvegarde](/cloud-sauvegarde), il ne les remplace pas.",
     },
     {
       question: "Nos logiciels métier restent-ils utilisables ?",
       answer:
         "Oui. Si l'EDR bloque à tort un logiciel de comptabilité ou de caisse, nous ajoutons une exclusion après vérification, en lien avec l'éditeur si besoin.",
+    },
+    {
+      question: "Et si nous sommes piratés un vendredi soir ?",
+      answer:
+        "Sur un poste que nous protégeons, l'alerte nous parvient même en dehors de nos horaires. Notre pôle cyber isole le poste du réseau : il ne reste pas en ligne tout le week-end. Nous vous contactons à l'ouverture, ou avant si la gravité le demande, puis nous analysons et remettons le poste en état.",
     },
     {
       question: "Que faire si je pense avoir été piraté ?",

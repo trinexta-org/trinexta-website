@@ -49,6 +49,7 @@ export const slaData: LegalData = {
       title: "Article 3 - Horaires de support standard",
       paragraphs: [
         "Sauf contrat spécifique, le support à distance est assuré du lundi au vendredi, de 8 h 30 à 19 h, hors jours fériés. Les demandes peuvent être effectuées par téléphone, e-mail, portail client ou ticket d'assistance.",
+        "Alertes de sécurité hors horaires : lorsqu'un poste couvert par la protection EDR déclenche une alerte de sécurité, TRINEXTA isole le poste concerné du réseau et prévient le Client à la reprise du support, ou avant selon la gravité. Cette mesure de protection n'est pas assortie d'un délai chiffré ; l'analyse et la remise en état sont réalisées pendant les horaires du support.",
       ],
     },
     {
