@@ -290,7 +290,7 @@ export const infogeranceData: ServicePageProps = {
   relatedCases: casLies(
     "pc-en-panne-devis-recuperes-entreprise-batiment-evry",
     "messagerie-partagee-securisee-agence-immobiliere-corbeil-essonnes",
-    "sauvegardes-verifiees-entreprise-maintenance-sainte-genevieve-des-bois",
+    "serveur-vieillissant-sauvegardes-cabinet-avocats-paris",
     "arrivee-nouveau-salarie-poste-pret-cabinet-conseil-paris",
   ),
 
@@ -348,7 +348,7 @@ export const infogeranceData: ServicePageProps = {
     {
       question: "Accompagnez-vous aussi des entreprises à Paris et à La Défense ?",
       answer:
-        "Oui. Nous intervenons à Paris, à La Défense, à Boulogne-Billancourt et dans toute l'Île-de-France. La supervision et l'assistance se font à distance ; les déplacements sont prévus dans votre proposition. [Exemple : l'arrivée d'un salarié dans un cabinet de conseil à Paris 15e](/cas-clients/arrivee-nouveau-salarie-poste-pret-cabinet-conseil-paris).",
+        "Oui. Nous intervenons à Paris, à La Défense, à Boulogne-Billancourt et dans toute l'Île-de-France. La supervision et l'assistance se font à distance ; les déplacements sont prévus dans votre proposition. Deux exemples : [la remise en ordre de l'informatique d'un cabinet d'avocats](/cas-clients/serveur-vieillissant-sauvegardes-cabinet-avocats-paris) et [l'arrivée d'un salarié dans un cabinet de conseil](/cas-clients/arrivee-nouveau-salarie-poste-pret-cabinet-conseil-paris).",
     },
     {
       question: "Que comprend l'état des lieux offert ?",
