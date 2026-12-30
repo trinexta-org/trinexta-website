@@ -56,7 +56,7 @@ export const SERENITE_PILIERS = [
   {
     num: "02",
     title: "Protéger",
-    desc: "L'EDR SentinelOne analyse les comportements suspects sur chaque poste compatible et peut bloquer ou isoler un poste selon sa configuration. Nous vérifions aussi les réglages qui ferment les portes les plus courantes.",
+    desc: "L'EDR SentinelOne utilise l'intelligence artificielle pour repérer les comportements anormaux, que la menace soit connue ou non. Il peut bloquer un programme, le mettre en quarantaine ou isoler le poste, selon sa configuration. Nous vérifions aussi les réglages qui ferment les portes les plus courantes.",
     inclusions: [
       "EDR SentinelOne",
       "Poste isolé en cas d'alerte de sécurité, même hors horaires",
@@ -271,7 +271,7 @@ export const SERENITE_FAQ: { question: string; answer: string }[] = [
   {
     question: "EDR, RMM, MDR : que couvre Sérénité ?",
     answer:
-      "L'EDR (SentinelOne) analyse les comportements suspects sur chaque poste et peut bloquer ou isoler un poste selon sa configuration. Le RMM (NinjaOne) supervise et entretient les postes à distance. Le MDR désigne une équipe qui surveille des écrans en permanence : il n'est pas inclus dans Sérénité. Hors horaires, nous recevons les alertes de sécurité et isolons le poste concerné.",
+      "L'EDR (SentinelOne) analyse par intelligence artificielle les comportements suspects sur chaque poste, connus ou inconnus, et peut bloquer ou isoler un poste selon sa configuration. Le RMM (NinjaOne) supervise et entretient les postes à distance. Le MDR désigne une équipe qui surveille des écrans en permanence : il n'est pas inclus dans Sérénité. Hors horaires, nous recevons les alertes de sécurité et isolons le poste concerné.",
   },
   {
     question: "Les licences Microsoft 365 sont-elles incluses ?",

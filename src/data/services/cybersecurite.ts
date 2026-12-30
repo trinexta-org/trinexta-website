@@ -62,7 +62,7 @@ export const cybersecuriteData: ServicePageProps = {
     features: [
       {
         title: "EDR SentinelOne sur chaque poste",
-        desc: "L'EDR analyse le comportement des programmes : un logiciel qui chiffre des fichiers en série peut être bloqué même s'il est inconnu, et le poste peut être isolé du réseau selon la configuration retenue avec vous. Inclus dans le socle Sérénité.",
+        desc: "Notre EDR s'appuie sur l'intelligence artificielle. Il ne cherche pas seulement les virus déjà connus : il repère les comportements anormaux, peut mettre le fichier en quarantaine et isoler le poste du réseau, selon la configuration retenue avec vous. Inclus dans le socle Sérénité.",
       },
       {
         title: "Mises à jour et inventaire du parc",
@@ -317,7 +317,7 @@ export const cybersecuriteData: ServicePageProps = {
     {
       question: "Quelle différence entre un antivirus et un EDR ?",
       answer:
-        "Un antivirus compare les fichiers à une liste de menaces connues. Un EDR observe aussi le comportement des programmes : un logiciel qui chiffre des fichiers en série peut être bloqué même s'il est inconnu. Il complète la double authentification et la [sauvegarde](/cloud-sauvegarde), il ne les remplace pas.",
+        "Un antivirus classique compare les fichiers à une liste de menaces connues. Notre EDR, SentinelOne, utilise l'intelligence artificielle pour analyser aussi le comportement des programmes. Un virus encore inconnu qui se met à chiffrer vos fichiers en série peut ainsi être repéré, bloqué et mis en quarantaine. Aucun outil ne détecte tout : l'EDR complète la double authentification et la [sauvegarde](/cloud-sauvegarde), il ne les remplace pas.",
     },
     {
       question: "Nos logiciels métier restent-ils utilisables ?",
