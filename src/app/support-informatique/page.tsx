@@ -3,22 +3,22 @@ import { ServicePage } from "@/components/services/ServicePage"
 import { supportInformatiqueData } from "@/data/services/support-informatique"
 
 export const metadata: Metadata = {
-  title: "Support informatique TPE et PME en Essonne",
-  description: "Messagerie bloquée, ordinateur lent, accès impossible : décrivez votre problème. Assistance à distance et sur site, du lundi au vendredi, 8 h 30 à 19 h.",
+  title: "Dépannage et support informatique à Évry",
+  description: "Ordinateur en panne, messagerie bloquée ? Dépannage informatique pour les entreprises à Évry et en Essonne, à distance ou sur site, avec ou sans contrat.",
   alternates: {
     canonical: "/support-informatique",
   },
   openGraph: {
-    title: "Support informatique TPE et PME en Essonne | TRINEXTA",
-    description: "Messagerie bloquée, ordinateur lent, accès impossible : décrivez votre problème. Assistance à distance et sur site, du lundi au vendredi, 8 h 30 à 19 h.",
+    title: "Dépannage et support informatique à Évry | TRINEXTA",
+    description: "Ordinateur en panne, messagerie bloquée ? Dépannage informatique pour les entreprises à Évry et en Essonne, à distance ou sur site, avec ou sans contrat.",
     url: "/support-informatique",
     type: "website",
     images: [{ url: "/images/og-default.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Support informatique TPE et PME en Essonne | TRINEXTA",
-    description: "Messagerie bloquée, ordinateur lent, accès impossible : décrivez votre problème. Assistance à distance et sur site, du lundi au vendredi, 8 h 30 à 19 h.",
+    title: "Dépannage et support informatique à Évry | TRINEXTA",
+    description: "Ordinateur en panne, messagerie bloquée ? Dépannage informatique pour les entreprises à Évry et en Essonne, à distance ou sur site, avec ou sans contrat.",
     images: ["/images/og-default.png"],
   },
 }
