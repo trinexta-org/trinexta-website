@@ -323,7 +323,7 @@ export const infogeranceData: ServicePageProps = {
     {
       question: "Faut-il s'engager sur une durée minimale ?",
       answer:
-        "Oui, 12 mois, avec un préavis de 2 mois. Le contrat est ensuite renouvelé par périodes de 12 mois. Le matériel et les licences commandés pour vous restent dus.",
+        "Oui, 12 mois, avec un préavis de 2 mois. Le contrat est ensuite renouvelé par périodes de 12 mois. Si un problème avéré persiste malgré nos corrections, nous arrêtons le contrat d'un commun accord avant son terme, avec le même préavis. Le matériel et les licences commandés pour vous restent dus.",
     },
     {
       question: "L'infogérance est-elle adaptée à une entreprise de moins de 10 salariés ?",

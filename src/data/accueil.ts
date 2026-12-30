@@ -92,7 +92,7 @@ export const ACCUEIL_FAQ: { question: string; answer: string }[] = [
   {
     question: "Faut-il s'engager sur une longue durée ?",
     answer:
-      "Le contrat Sérénité est conclu pour 12 mois, avec un préavis de 2 mois. Il est ensuite renouvelé par périodes de 12 mois.",
+      "Le contrat Sérénité est conclu pour 12 mois, avec un préavis de 2 mois. Il est ensuite renouvelé par périodes de 12 mois. Mais un client insatisfait n'est pas bloqué : si nous n'arrivons pas à corriger un problème avéré, nous arrêtons le contrat d'un commun accord, avec ce même préavis.",
   },
 ]
 

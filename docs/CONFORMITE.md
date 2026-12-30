@@ -206,6 +206,7 @@ Code : `src/lib/boutique/api.ts`. Les pages `/boutique` lisent le catalogue dans
 
 | Date | Événement | Lien |
 |---|---|---|
+| 30/12/2026 | CGV, article Sérénité : engagement de satisfaction ajouté (décision du président du 30/12/2026) : insatisfaction avérée et non corrigée, fin anticipée d'un commun accord avec préavis de 2 mois ; matériel et licences commandés toujours dus. Accueil, `/serenite` et `/infogerance` alignés. Relecture par un juriste à faire (E4) | PR feat/engagement-satisfaction |
 | 30/12/2026 | CGV et niveaux de service : isolement du poste en cas d'alerte de sécurité hors horaires (pratique confirmée par le président le 30/12/2026), sans engagement de délai ; surveillance humaine permanente et MDR toujours exclus. Accueil, `/serenite`, `/cybersecurite` et `/support-informatique` alignés | PR feat/alertes-hors-horaires |
 | 28/12/2026 | CGV, article 9 : clause « premier mois remboursé » retirée (décision du président du 07/12/2026), matériel et licences commandés toujours dus ; version datée du 28/12/2026, contrats antérieurs inchangés. Accueil, `/serenite` et `/infogerance` alignés. Relecture par un juriste toujours à faire (E4) | PR fix/retrait-premier-mois-rembourse |
 | 28/12/2026 | Mesure d'audience : événements GA4 `contact_start`, `click_phone` et `click_email` ajoutés, après accord du visiteur seulement ; ni numéro, ni adresse, ni valeur saisie transmis. Aucun nouveau traceur ni sous-traitant | PR feat/seo-conversion-cahier-des-charges |
