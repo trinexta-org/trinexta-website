@@ -237,7 +237,7 @@ export const infogeranceData: ServicePageProps = {
     subtitle: "Proximité en Essonne",
     title: "Infogérance à Évry-Courcouronnes et dans toute l'Essonne",
     description:
-      "Notre bureau est au 7 rue Montespan, à Évry-Courcouronnes. Interventions sur site dans toute l'Île-de-France. Les modalités des interventions sur site figurent dans votre proposition.\n\nPour les incidents du quotidien, notre [support informatique](/support-informatique) complète votre contrat d'infogérance.",
+      "Notre bureau est au 7 rue Montespan, à Évry-Courcouronnes. Interventions sur site dans toute l'Île-de-France. Les modalités des interventions sur site figurent dans votre proposition.\n\nPour les incidents du quotidien, notre [dépannage et support informatique](/support-informatique) complète votre contrat d'infogérance.",
     items: [
       {
         title: "Communes couvertes",
@@ -309,6 +309,11 @@ export const infogeranceData: ServicePageProps = {
       question: "Infogérance, contrat de maintenance, dépannage : que choisir ?",
       answer:
         "Le dépannage ponctuel intervient quand quelque chose casse, à l'intervention et sur devis : ce sont nos [interventions sur devis](/services-annexes). L'infogérance suit votre parc en continu, par poste et par mois : c'est Sérénité, avec l'assistance aux demandes de vos collaborateurs en option.",
+    },
+    {
+      question: "Proposez-vous un contrat de maintenance informatique en Île-de-France ?",
+      answer:
+        "Oui, pour les TPE et PME de toute l'Île-de-France. Le contrat couvre la surveillance des postes, les mises à jour, les corrections à distance et la protection EDR, facturés par poste et par mois. L'assistance à vos collaborateurs et les interventions sur site s'ajoutent en option.",
     },
     {
       question: "Combien coûte une prestation d'infogérance pour une PME ?",

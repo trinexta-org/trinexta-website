@@ -9,8 +9,8 @@ export const supportInformatiqueData: ServicePageProps = {
   canonicalPath: "/support-informatique",
 
   hero: {
-    titlePart1: "Support et assistance informatique",
-    titlePart2: "pour les entreprises en Essonne",
+    titlePart1: "Dépannage et support informatique",
+    titlePart2: "pour les entreprises à Évry et en Essonne",
     description:
       "Messagerie bloquée, ordinateur lent, accès impossible : décrivez votre problème à notre équipe. Nous étudions votre besoin et les modalités d'assistance adaptées à votre entreprise, sous contrat ou pour une intervention ponctuelle.\n\nUn support humain, du premier appel jusqu'à la clôture de la demande.",
     ctaText: "Décrire mon problème",
@@ -262,6 +262,11 @@ export const supportInformatiqueData: ServicePageProps = {
   relatedCases: casLies("pc-en-panne-devis-recuperes-entreprise-batiment-evry", "arrivee-nouveau-salarie-poste-pret-cabinet-conseil-paris"),
 
   faq: [
+    {
+      question: "Faites-vous du dépannage informatique à Évry pour les entreprises ?",
+      answer:
+        "Oui. Notre bureau est au 7 rue Montespan, à Évry-Courcouronnes. Nous dépannons les entreprises d'Évry, de l'Essonne et d'Île-de-France, avec ou sans contrat. Nous commençons par un diagnostic à distance et nous nous déplaçons si la panne l'exige.",
+    },
     {
       question: "Que faire si un poste tombe en panne ?",
       answer:
