@@ -22,5 +22,7 @@ export const PRESSE_SECTION = {
     { titre: "Activateur France Num", texte: "Référencée par le programme public qui aide les TPE et PME dans le numérique." },
     { titre: "Charte Emploi et Territoire", texte: "Signée avec la Maison de l'Emploi et de la Formation Grand Paris Sud." },
   ],
+  image: "/images/a-propos/valoux-prince.webp",
+  imageAlt: "Valoux Prince, fondateur de TRINEXTA",
   ctaLabel: "Lire le portrait sur grandparissud.fr",
 } as const
