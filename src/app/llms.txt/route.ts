@@ -1,4 +1,5 @@
 import { PRODUCTION_URL } from "@/lib/site"
+import { PORTRAIT_GRAND_PARIS_SUD } from "@/data/presse"
 import { ACCUEIL_ADRESSE, ACCUEIL_FAITS, ACCUEIL_FAQ, ACCUEIL_IDENTITE } from "@/data/accueil"
 import { PIED_MARQUES, PIED_RESSOURCES, PIED_SERVICES } from "@/data/footer"
 import { DIAGNOSTIC_LIEN } from "@/data/diagnostic"
@@ -42,6 +43,10 @@ export function GET() {
     "## Cas clients (anonymisés)",
     "",
     ...caseClients.map((c) => lien({ name: c.seoTitle ?? c.title, href: `/cas-clients/${c.slug}`, desc: c.cardResult })),
+    "",
+    "## On parle de TRINEXTA",
+    "",
+    lien({ name: PORTRAIT_GRAND_PARIS_SUD.titre, href: PORTRAIT_GRAND_PARIS_SUD.url, desc: `${PORTRAIT_GRAND_PARIS_SUD.resume} Publié par ${PORTRAIT_GRAND_PARIS_SUD.media}.` }),
     "",
     "## Outils gratuits",
     "",
