@@ -1,3 +1,5 @@
+import { PORTRAIT_GRAND_PARIS_SUD } from "@/data/presse"
+
 export type JsonLdValue = string | number | boolean | null | JsonLdValue[] | { [key: string]: JsonLdValue }
 
 export function JsonLd({ data }: { data: { [key: string]: JsonLdValue } }) {
@@ -43,8 +45,15 @@ export const trinextaOrganization = {
     "https://www.linkedin.com/company/trinexta",
     "https://www.instagram.com/trinexta/",
     "https://www.tiktok.com/@trinexta",
-    "https://www.facebook.com/Trinexta/"
-  ]
+    "https://www.facebook.com/Trinexta/",
+    "https://www.francenum.gouv.fr/activateurs/trinexta"
+  ],
+  "subjectOf": {
+    "@type": "Article",
+    "headline": PORTRAIT_GRAND_PARIS_SUD.titre,
+    "url": PORTRAIT_GRAND_PARIS_SUD.url,
+    "publisher": { "@type": "Organization", "name": PORTRAIT_GRAND_PARIS_SUD.media, "url": PORTRAIT_GRAND_PARIS_SUD.mediaUrl }
+  }
 };
 
 // Bureau d'activité d'Évry, rattaché à l'Organization. Seule adresse publique hors pages légales (décision du 28/11/2026). Pas d'aggregateRating ni de review : les avis
