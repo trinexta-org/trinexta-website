@@ -4,6 +4,7 @@ import { TransitionTitle } from "@/components/TransitionTitle";
 import { AProposHero } from "@/components/a-propos/AProposHero";
 import { TrinextaMeaning } from "@/components/a-propos/TrinextaMeaning";
 import { OurValues } from "@/components/a-propos/OurValues";
+import { OnParleDeNous } from "@/components/a-propos/OnParleDeNous";
 import { OurNetwork } from "@/components/a-propos/OurNetwork";
 import { PartnersSection } from "@/components/PartnersSection";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
@@ -54,6 +55,9 @@ export default async function AProposPage() {
 
       {/* WAVE - SORTIE DU HERO */}
       <WaveDivider from="primary" to="surface" amplitude="ample" crossing={1} />
+
+      {/* PORTRAIT PUBLIÉ PAR GRAND PARIS SUD */}
+      <OnParleDeNous />
 
       {/* TRANSITION TITLE */}
       <TransitionTitle
